@@ -1,0 +1,2136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREAKIT Eurorack · 1.0.1 Public Beta 1 · Manual</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#202427;background:#f8f8f5;font:16px/1.6 system-ui,sans-serif}
+a{color:#993018;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #993018;outline-offset:3px}
+header,main{max-width:1120px;margin:auto;padding:0 24px}
+header{border-top:5px solid #202427;padding-block:28px 20px}
+header span,code{font:600 .9em/1.5 ui-monospace,monospace;color:#993018}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.35em 0}
+h2{font-size:1.8rem;margin:0 0 1em}
+h3{font-size:1.25rem;margin:1.6em 0 .6em}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:44px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+nav a{display:block;color:inherit;text-decoration:none;padding:5px 0;font-size:.91rem}
+nav a:hover,nav a:focus-visible{color:#993018;text-decoration:underline}
+section{padding:32px 0;border-top:1px solid #b9bdbb;scroll-margin-top:12px}
+article{min-width:0;overflow-wrap:anywhere}
+li{margin:.35em 0}ul,ol{padding-left:1.45em}
+table{width:100%;border-collapse:collapse;font-size:.9em;margin:1.25em 0}
+th,td{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #d5d9d7}
+th{background:#242b2e;color:white}
+tr:nth-child(even){background:#ecefeb}
+summary{cursor:pointer;font-weight:650}
+@media(min-width:781px){summary{display:none}details:not([open])::details-content{content-visibility:visible}}
+@media(max-width:780px){main{display:block}header,main{padding-inline:16px}nav{position:static;max-height:none}nav a{padding:9px 0}details{margin-bottom:20px}td,th{padding:5px;font-size:.84em}code{font-size:.92em}section{padding:24px 0}}
+@media print{body{background:white}main{display:block}details{display:none}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+<header id="top">
+<span>FREAKIT EURORACK / 1.0.1 Public Beta 1</span>
+<h1>Firmware Manual</h1>
+<a href="FREAKIT_Menu.html">Parameter Guide</a> · <a href="pdf/FREAKIT_Parameter_Guide.pdf">PDF</a> · <a href="https://www.freaksaver.cz/pages/freakit">Freaksaver</a>
+</header>
+<main>
+<nav aria-label="Manual chapters"><details open><summary>Contents</summary><a href="#installation-recovery">Installation & Recovery</a>
+<a href="#sound-engines">Sound Engines</a>
+<a href="#modulation-lfo">Modulation & LFO</a>
+<a href="#mixer-routing">Mixer & Routing</a>
+<a href="#send-fx">Send FX</a>
+<a href="#master-fx">Master FX</a>
+<a href="#ducking">Ducking</a>
+<a href="#performance-scenes-morphing">Performance Scenes & Morphing</a>
+<a href="#randomizer">Randomizer</a>
+<a href="#kits-presets">Kits & Presets</a>
+<a href="#freakit-editor">Freakit Editor</a>
+<a href="#shortcuts">Shortcuts</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<a href="#release-notes">Release Notes</a>
+<a href="#credits-license">Credits & License</a></details></nav>
+<article><section id="installation-recovery"><h2>Installation & Recovery</h2><p>For the <strong>Erica Synths LXR DRUM Eurorack</strong>.</p>
+<h3>Prepare the card</h3>
+<p>FREAKIT is experimental firmware. Install and use it at your own risk. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.</p>
+<ol>
+<li>Back up everything on your original SD card.</li>
+<li>Unzip the FREAKIT firmware download.</li>
+<li>Open <code>SD_CARD</code>. Copy its contents to an empty FAT32 SD card.</li>
+</ol>
+<p>Copy the two folders and the update file directly onto the card.</p>
+<table>
+<thead>
+<tr>
+<th>On the card</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PROJ00</code></td>
+<td>Drum kits</td>
+</tr>
+<tr>
+<td><code>SAMPLES</code></td>
+<td>Add your WAV samples here.</td>
+</tr>
+<tr>
+<td><code>.img</code> file</td>
+<td>FREAKIT firmware update</td>
+</tr>
+</tbody></table>
+<h3>Install</h3>
+<ol>
+<li>Turn the module off and insert the card.</li>
+<li>Hold <strong>DATA</strong> while turning it on. Release at <strong>LXR Updater</strong>.</li>
+<li>Keep the power on and the card inserted until <strong>Update OK!</strong> appears.</li>
+<li>Restart if prompted. Look for <code>FREAKIT Eurorack</code> and <code>1.0.1 Public B1</code>.</li>
+</ol>
+<h3>Recovery</h3>
+<ol>
+<li>Download the <a href="https://www.ericasynths.lv/news/lxr-module-15">official Eurorack firmware</a>.</li>
+<li>Copy just the official update file to a separate empty FAT32 card.</li>
+<li>Repeat the installation steps. Check the original version on startup.</li>
+<li>Turn the module off. Insert your original card or restore your backup.</li>
+</ol>
+<p>The original firmware cannot load kits saved by FREAKIT. Contact Erica Synths if the updater fails to start or repeatedly fails with the official file.</p>
+<p><a href="https://www.ericasynths.lv/media/LXR_eurorack_manual.pdf#page=20">Erica Synths update procedure</a></p>
+<p><a href="https://github.com/erica-synths/lxr-eurorack-app#installing-the-update">Official update instructions</a></p>
+</section>
+<section id="sound-engines"><h2>Sound Engines</h2><ul>
+<li><strong>Six slots, seven triggers.</strong> CL HH and OP HH share slot 6, its mixer and matrix.</li>
+<li><strong>LXR Hi-Hat and AV Hi-Hat</strong> both have separate decay controls for closed and open hits.</li>
+<li><strong>AV Hi-Hat</strong> also has separate volume controls for closed and open hits.</li>
+<li><strong>Simultaneous triggers</strong> play the open hit on both engines. The next closed hit cuts it off.</li>
+</ul>
+<h3>Assign an engine</h3>
+<ol>
+<li>Press <strong>EDIT</strong>. Hold <strong>DRUM</strong> and tap a lower button.</li>
+<li>Press <strong>MIX</strong> until <code>Eng</code> appears. Use the knob or <strong>DATA</strong>.</li>
+<li>Choose an engine. This resets the slot’s sound controls and changes its pages.</li>
+<li>Save the kit. For <code>N/A</code>, choose an available engine.</li>
+</ol>
+<p>The menu accounts for the other five voices. The table shows all possible positions. On voice 6, Cymbal uses both hat inputs for the same sound.</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Voices</th>
+<th>Maximum per kit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BD, Drum 2, Drum 3</td>
+<td>1–3</td>
+<td>One each</td>
+</tr>
+<tr>
+<td>Snare (Snr)</td>
+<td>2–5</td>
+<td>One, independent of AV Snare</td>
+</tr>
+<tr>
+<td>Cymbal</td>
+<td>4–6</td>
+<td>One</td>
+</tr>
+<tr>
+<td>Hi-Hat</td>
+<td>6</td>
+<td>One</td>
+</tr>
+<tr>
+<td>AV Kick</td>
+<td>1–3</td>
+<td>Two on 1 and 2</td>
+</tr>
+<tr>
+<td>AV Snare (ASN)</td>
+<td>1–5</td>
+<td>One, independent of Snare</td>
+</tr>
+<tr>
+<td>AV Clap (ACP)</td>
+<td>1–5</td>
+<td>Two without snares, one with either or both snares</td>
+</tr>
+<tr>
+<td>AV Hi-Hat</td>
+<td>1–6</td>
+<td>Two</td>
+</tr>
+<tr>
+<td>AV Sample</td>
+<td>1–5</td>
+<td>One stream</td>
+</tr>
+<tr>
+<td>AV Simple Bass (ASB)</td>
+<td>1–5</td>
+<td>One</td>
+</tr>
+</tbody></table>
+<p>Snare on voice 4 can play alongside AV Snare on 1, 2, 3 or 5. Each has its own trigger. You can add one AV Clap.</p>
+<h3>Instrument names</h3>
+<table>
+<thead>
+<tr>
+<th><code>Eng</code></th>
+<th>Engine</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BD</code>, <code>Dr2</code>, <code>Dr3</code></td>
+<td>LXR drum voices</td>
+<td>Kicks, toms, FM percussion and two-oscillator sounds.</td>
+</tr>
+<tr>
+<td><code>Snr</code></td>
+<td>LXR snare</td>
+<td>Blend a pitched body and filtered noise. Use envelope repeats for claps.</td>
+</tr>
+<tr>
+<td><code>Cym</code></td>
+<td>LXR cymbal</td>
+<td>Use three oscillators for metallic percussion or repeated envelopes for claps.</td>
+</tr>
+<tr>
+<td><code>Hat</code></td>
+<td>LXR hi-hat</td>
+<td>Synthesized hats. On slot 6, the two hat triggers share a voice and cut each other off.</td>
+</tr>
+<tr>
+<td><code>AKK</code></td>
+<td>AV Kick</td>
+<td>Dedicated kick with pitch sweep, amplitude shape and a tunable click. Use <strong>MIX</strong> <code>drv</code> for additional drive.</td>
+</tr>
+<tr>
+<td><code>ACP</code></td>
+<td>AV Clap</td>
+<td>Shape the bursts, tone and room level.</td>
+</tr>
+<tr>
+<td><code>ASN</code></td>
+<td>AV Snare</td>
+<td>Shape the body, wires and snap.</td>
+</tr>
+<tr>
+<td><code>AHH</code></td>
+<td>AV Hi-Hat</td>
+<td>Built-in 808 and 909 hat sources. Shape the hit and tail separately. Slot 6 gives access to both articulations.</td>
+</tr>
+<tr>
+<td><code>ASB</code></td>
+<td>AV Simple Bass</td>
+<td>Monophonic oscillator, ADSR and a pitch bend from the played note.</td>
+</tr>
+<tr>
+<td><code>ASP</code></td>
+<td>AV Sample</td>
+<td>One-shot WAV streaming from SD with pitch, start/end trim and envelopes.</td>
+</tr>
+</tbody></table>
+<h3>LXR sound pages</h3>
+<p>The tables use the short LCD labels. Press <strong>DATA</strong> for the detail name and category. The ranges are the displayed control values.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OSC</strong></td>
+<td><code>coa</code></td>
+<td>−60…+67</td>
+<td>Coarse oscillator pitch in semitones.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong></td>
+<td><code>fin</code></td>
+<td>−63…+64</td>
+<td>Fine oscillator tuning.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong></td>
+<td><code>wav</code></td>
+<td>Oscillator waveforms below</td>
+<td>Main oscillator waveform.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong></td>
+<td><code>pwm</code></td>
+<td>0–127</td>
+<td>Width of the <code>PWM</code> waveform. On the stock hat, edit this from <strong>CL HH</strong>.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong>, <code>Snr</code></td>
+<td><code>noi</code></td>
+<td>0–127</td>
+<td>Noise generator rate.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong>, <code>Snr</code></td>
+<td><code>mix</code></td>
+<td>0–127</td>
+<td>Blend from tonal oscillator to noise.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong></td>
+<td><code>atk</code></td>
+<td>0–127</td>
+<td>Time for the hit to rise. With repeats active, sets the spacing of the short attack bursts.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong></td>
+<td><code>dec</code></td>
+<td>0–127</td>
+<td>Time for the sound to fade.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong>, <code>Hat</code> on slot 6</td>
+<td><code>d1</code>, <code>d2</code></td>
+<td>0–127 each</td>
+<td><code>Dcy Clsd</code> on <strong>CL HH</strong> and <code>Dcy Open</code> on <strong>OP HH</strong>.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong></td>
+<td><code>slp</code></td>
+<td>0–127</td>
+<td>Shape of the amplitude envelope.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong>, <code>Snr</code> and <code>Cym</code></td>
+<td><code>rpt</code></td>
+<td>0–127</td>
+<td>Number of short envelope bursts before the main decay. Zero gives an ordinary attack.</td>
+</tr>
+<tr>
+<td>Lower <strong>MOD</strong>, drums and <code>Snr</code></td>
+<td><code>dec</code>, <code>slp</code>, <code>mod</code></td>
+<td>0–127 each</td>
+<td>Pitch envelope decay, curve and sweep amount.</td>
+</tr>
+<tr>
+<td>Lower <strong>MOD</strong></td>
+<td><code>vol</code></td>
+<td><code>off</code>, <code>on</code></td>
+<td><code>Accent Vol mod</code>. Enables the hardwired accent-to-volume response.</td>
+</tr>
+<tr>
+<td><strong>FM</strong>, drums</td>
+<td><code>amt</code></td>
+<td>0–127</td>
+<td>FM depth or second-oscillator blend, depending on <code>mod</code>.</td>
+</tr>
+<tr>
+<td><strong>FM</strong>, drums</td>
+<td><code>frq</code></td>
+<td>−60…+67</td>
+<td>Second oscillator tuning.</td>
+</tr>
+<tr>
+<td><strong>FM</strong>, drums</td>
+<td><code>wav</code>, <code>mod</code></td>
+<td>Oscillator waveforms, <code>FM</code> or <code>Mix</code></td>
+<td>Choose the second wave and use it to modulate or combine with the main oscillator.</td>
+</tr>
+<tr>
+<td><strong>FM</strong>, <code>Cym</code> and <code>Hat</code></td>
+<td><code>f1</code>, <code>f2</code></td>
+<td>−60…+67 each</td>
+<td>Tune the two extra oscillators.</td>
+</tr>
+<tr>
+<td><strong>FM</strong>, <code>Cym</code> and <code>Hat</code></td>
+<td><code>g1</code>, <code>g2</code>, <code>wav</code>, <code>wav</code></td>
+<td>0–127 per gain, oscillator waveforms</td>
+<td>Set the amount and wave of each extra oscillator.</td>
+</tr>
+<tr>
+<td><strong>CLICK</strong></td>
+<td><code>wav</code></td>
+<td><code>Snp</code>, <code>Ofs</code>, <code>Clk</code>, <code>Ck2</code>, <code>Tik</code>, <code>Kik</code>, <code>Rim</code>, <code>Drp</code>, <code>Hat</code>, <code>Clp</code>, <code>Kk2</code>, <code>Snr</code>, <code>Tom</code>, <code>Sp2</code></td>
+<td>Add a synthesized snap, oscillator phase offset or built-in attack sample.</td>
+</tr>
+<tr>
+<td><strong>CLICK</strong></td>
+<td><code>vol</code>, <code>frq</code></td>
+<td>0–127 each</td>
+<td>Snap level and speed, or sample level and playback pitch. With <code>Ofs</code>, <code>vol</code> sets the starting phase.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong></td>
+<td><code>frq</code>, <code>res</code></td>
+<td>0–127 each</td>
+<td>Cutoff or center frequency, and resonance. For <code>Snr</code>, the filter shapes the noise component.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong></td>
+<td><code>typ</code></td>
+<td><code>LP</code>, <code>HP</code>, <code>BP</code>, <code>UBP</code>, <code>Nch</code>, <code>Pek</code>, <code>LP2</code>, <code>off</code></td>
+<td>Low-pass, high-pass, band-pass, unity-gain band-pass, notch, peak, alternate two-pole low-pass or bypass.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong>, LXR engines</td>
+<td><code>drv</code></td>
+<td>0–127</td>
+<td>Drive in the filter.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong>, second screen</td>
+<td><code>atk</code>, <code>dec</code></td>
+<td>0–127 each</td>
+<td>Filter envelope rise and fall. Each voice hit starts its own envelope.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong>, second screen</td>
+<td><code>amt</code></td>
+<td>−100…+100%</td>
+<td>Depth and direction of the cutoff envelope. Zero disables the sweep.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong>, second screen</td>
+<td><code>Ofs</code></td>
+<td>−100…+100%</td>
+<td><code>Cut Offs</code>. Moves cutoff around the main <code>frq</code> value and combines with the envelope.</td>
+</tr>
+</tbody></table>
+<p><strong>Oscillator waveforms</strong> — <code>Sin</code> sine, <code>Tri</code> triangle, <code>Saw</code> sawtooth, <code>Rec</code> rectangle, <code>Noi</code> noise, <code>PWM</code> variable pulse width. The <strong>FM</strong> page is empty for <code>Snr</code>.</p>
+<ul>
+<li><strong>Stock positions</strong> · Use the signed tuning ranges above.</li>
+<li><strong>Reassigned LXR engines</strong> · Tuning can show −63…+64.</li>
+<li><strong>Slot 6</strong> · Select <strong>CL HH</strong> or <strong>OP HH</strong> for each stock hat decay.</li>
+</ul>
+<p><strong>LP and HP</strong> use optimized feedback in all kits. High resonance may sound slightly different. Saved values, LP2 and the internal AV Hi-Hat filter stay the same.</p>
+<h3>AV Simple Bass</h3>
+<p>Select <strong>ASB</strong> under <strong>MIX 2 → Eng</strong> on one of voices 1–5. A kit can have one AV Simple Bass.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Knob 1</th>
+<th>Knob 2</th>
+<th>Knob 3</th>
+<th>Knob 4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OSC</td>
+<td><code>coa</code> −64…+63, center 0 (52 Hz)</td>
+<td>Sine, Saw or Square</td>
+<td>Octave 0 to +3</td>
+<td>SUB −12 to +6 dB</td>
+</tr>
+<tr>
+<td>AEG</td>
+<td>Attack 0–500 ms</td>
+<td>Decay 80–1800 ms</td>
+<td>Sustain 0–100%</td>
+<td>Release 0–1000 ms</td>
+</tr>
+<tr>
+<td>MOD</td>
+<td>Bnd · Bend depth 0–12 semitones</td>
+<td>Time 0–3000 ms</td>
+<td>Curve</td>
+<td>Direction Down or Up</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>SUB</strong> boosts or cuts around 70 Hz. It sits between MIX Drive and the voice filter.</li>
+<li><strong>Center</strong> is 0 dB. Older kits without SUB use this value. The old ASB high-pass setting is ignored.</li>
+<li><strong>Clipping</strong> after a boost? Lower the channel level.</li>
+<li><strong>Attack</strong> has the strongest onset at 0 ms. The emphasis fades by 25 ms.</li>
+<li><strong>Bnd</strong> glides from the played note. The center curve gives a linear frequency change.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Panel or drum hit</td>
+<td>After Attack + Decay</td>
+</tr>
+<tr>
+<td>Pitched gate</td>
+<td>At gate end. Assign pitch CV to <strong>1V/Oct</strong> and patch the trigger. Gate length sets Sustain.</td>
+</tr>
+<tr>
+<td>Editor or VST3</td>
+<td>Chromatic Note Off releases the last note. Drum MIDI and sequencer steps use timed hits.</td>
+</tr>
+</tbody></table>
+<p>Use a new slot when testing with earlier firmware.</p>
+<p><strong>coa</strong> spans −64 to +63 on ASB and AHH. Zero is the center. On ASB this is 52 Hz. Turn <strong>DATA</strong> past filter knob 3 for FILTER 2 on AV voices.</p>
+<h3>AV Kick</h3>
+<p>Choose <strong>AKK</strong> in <strong>MIX 2 → Eng</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Sound</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Weight</td>
+<td><code>coa</code> and AEG <code>dec</code></td>
+</tr>
+<tr>
+<td>Pitch sweep</td>
+<td>Lower MOD → <code>mod</code>, <code>dec</code>, <code>PCv</code></td>
+</tr>
+<tr>
+<td>Attack</td>
+<td>CLICK</td>
+</tr>
+<tr>
+<td>Transient</td>
+<td>AEG → <code>Trn</code></td>
+</tr>
+<tr>
+<td>FM</td>
+<td><code>*** EMPTY ***</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>New voices</strong> · Fuller, shorter envelope. Older ATK kits keep their envelope.</li>
+<li><strong>All kits</strong> · +3 dB before limiting and transient shaping. Same velocity curve.</li>
+<li>Check the mix with strong transients or Drive.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OSC</strong></td>
+<td><code>coa</code>, <code>wav</code></td>
+<td>0–127 (30–90 Hz before pitch CV), <code>Sin</code> / <code>Saw</code> / <code>Squ</code></td>
+<td>Base pitch and waveform.</td>
+</tr>
+<tr>
+<td>Lower <strong>MOD</strong></td>
+<td><code>mod</code>, <code>dec</code>, <code>PCv</code></td>
+<td>0–100, 0–95, 0–127</td>
+<td>Pitch sweep depth, duration (5–100 ms) and curve.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong></td>
+<td><code>dec</code>, <code>ACv</code>, <code>Trn</code></td>
+<td>0–127, 0–127, −100…+100%</td>
+<td>Decay (80–1800 ms), amplitude curve and transient shaping. The overview shows <code>Min</code> at −100%.</td>
+</tr>
+<tr>
+<td><strong>CLICK</strong></td>
+<td><code>atk</code>, <code>ATy</code></td>
+<td>0–100, <code>Sof</code> / <code>Pun</code> / <code>Sna</code> / <code>Tic</code> / <code>Noi</code></td>
+<td>Click amount and character.</td>
+</tr>
+<tr>
+<td><strong>CLICK</strong></td>
+<td><code>APt</code></td>
+<td>−24…+24 st</td>
+<td>Click tuning.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong></td>
+<td><code>frq</code>, <code>res</code>, <code>typ</code></td>
+<td>0–127, 0–127, filter choices above</td>
+<td>Kick filter. Press <strong>FILTER</strong> again for the envelope and cutoff offset.</td>
+</tr>
+</tbody></table>
+<h3>AV Hi-Hat</h3>
+<p>Choose <strong>AHH</strong> in <strong>MIX 2 → Eng</strong>. Open lower <strong>MOD</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Body <code>Bdy</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Closed volume <code>cVl</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open volume <code>oVl</code></td>
+</tr>
+</tbody></table>
+<p>Both levels span 0–100%. Changes apply on the next matching hit. <strong>MIX</strong> sets overall volume. <strong>AEG</strong> groups hold, decay and open decay.</p>
+<p>On voice 6, use CL HH for closed hits and OP HH for open hits. On voices 1–5, each AV Hi-Hat has a single trigger.</p>
+<p>Try <code>808</code> and <code>909</code> with the same rhythm. Shorten <code>Hld</code> for a tighter body and adjust <code>dec</code> for the metallic tail.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OSC</strong></td>
+<td><code>Src</code></td>
+<td><code>808</code>, <code>909</code></td>
+<td>Select the built-in recording. 808 uses <code>HH1.wav</code> and 909 uses <code>HH2.wav</code>.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong></td>
+<td><code>coa</code>, <code>ton</code></td>
+<td>−64…+63, 0–127</td>
+<td>Pitch offset −64…+63 (±5 semitones, center 0) and brightness.</td>
+</tr>
+<tr>
+<td><strong>OSC</strong></td>
+<td><code>hpf</code></td>
+<td>0–127</td>
+<td>High-pass the whole hat, including Body. The cutoff rises from 20 Hz through 900 Hz at 15 to 4500 Hz at 127.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong></td>
+<td><code>Hld</code>, <code>dec</code>, <code>oDc</code></td>
+<td>0–127, 0–100, 0–127</td>
+<td>Hold, decay and Open Decay. Open Decay affects only open hi-hat triggers. At zero it follows <code>dec</code>, as in older kits. Values 1–127 set 4–508 ms of fade.</td>
+</tr>
+<tr>
+<td>Lower <strong>MOD</strong></td>
+<td><code>Bdy</code></td>
+<td>0–60</td>
+<td>Body adds low boost (0–6 dB) and a noise layer. Zero leaves the recording unboosted.</td>
+</tr>
+<tr>
+<td>Lower <strong>MOD</strong></td>
+<td><code>cVl</code>, <code>oVl</code></td>
+<td>0–100% each</td>
+<td>Closed and open hit levels. Older kits and presets start at 100% for both.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong></td>
+<td><code>frq</code>, <code>res</code>, <code>typ</code></td>
+<td>0–127, 0–127, filter choices above</td>
+<td>Filter the hat.</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Older sounds</strong> keep their curve, including bypass at 127 where supported.</li>
+<li><strong>hpf</strong> switches to the continuous curve on the next hit.</li>
+<li><strong>Bdy</strong> enables whole-hat processing on early kits with the old curve.</li>
+<li>Save the kit or sound to keep the change.</li>
+</ul>
+<h3>AV Clap and AV Snare</h3>
+<p>Choose <strong>MIX 2 → Eng</strong> on voices 1–5.</p>
+<ul>
+<li><strong>No snare</strong> · Up to two claps.</li>
+<li><strong>Snr, ASN or both</strong> · One clap.</li>
+<li>Each engine has its own controls, scene targets, modulation and randomization.</li>
+</ul>
+<p>Knobs run left to right. A dash marks an unused knob.</p>
+<table>
+<thead>
+<tr>
+<th><a href="FREAKIT_Menu.html#acp">AV Clap (ACP)</a></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OSC</td>
+<td><code>CpP</code> Clap pitch</td>
+<td><code>Spc</code> Burst spacing</td>
+<td><code>Acc</code> Accent</td>
+<td><code>CpT</code> Clap tone</td>
+</tr>
+<tr>
+<td>AEG</td>
+<td><code>Dec</code> Decay</td>
+<td><code>Rom</code> Room level</td>
+<td><code>GtT</code> Gate time</td>
+<td><code>GtA</code> Gate amount</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><a href="FREAKIT_Menu.html#asn">AV Snare (ASN)</a></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OSC</td>
+<td><code>Bdy</code> Snare body</td>
+<td><code>BdP</code> Body pitch</td>
+<td><code>Hed</code> Head shape</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AEG</td>
+<td><code>Dec</code> Decay</td>
+<td>—</td>
+<td><code>GtT</code> Gate time</td>
+<td><code>GtA</code> Gate amount</td>
+</tr>
+<tr>
+<td>Lower MOD</td>
+<td><code>NsP</code> Noise pitch</td>
+<td><code>Wir</code> Wires</td>
+<td><code>Snp</code> Snare snap</td>
+<td><code>SnT</code> Snare tone</td>
+</tr>
+</tbody></table>
+<h3>AV Sample</h3>
+<table>
+<thead>
+<tr>
+<th>WAV setup</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Folder</td>
+<td><code>/SAMPLES</code> on FAT32</td>
+</tr>
+<tr>
+<td>Filename</td>
+<td>8.3, e.g. <code>SNARE01.WAV</code></td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>44.1 or 48 kHz. PCM 16/24-bit or 32-bit float. Stereo averages to mono.</td>
+</tr>
+<tr>
+<td>Voices</td>
+<td>One ASP per kit on voices 1–5</td>
+</tr>
+<tr>
+<td>Playback</td>
+<td>Up to 8,192 frames from Start in RAM. About 186 ms at neutral pitch. Remaining audio streams at 44,140 Hz, 16-bit mono.</td>
+</tr>
+</tbody></table>
+<h3>Selecting a WAV file</h3>
+<ol>
+<li>In <strong>EDIT</strong>, select a voice, press <strong>MIX</strong> until <code>Eng</code> appears and choose <code>ASP</code>.</li>
+<li>Press <strong>OSC</strong>. Select <code>WAV</code> and press <strong>DATA</strong>. Browse the first 128 files.</li>
+<li>Pause on a file. The previous WAV plays until the preview is ready. An empty voice prepares the first file automatically.</li>
+<li>Audition with a trigger or the lower voice button.</li>
+<li>Press <strong>DATA</strong> to assign. Press <strong>EDIT</strong> to cancel.</li>
+<li>Save the kit or sound preset to keep the relative path. Copy the WAV with it. The editor uses <code>SAMPLES</code> at the Virtual SD root.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OSC</strong></td>
+<td><code>WAV</code>, pitch (center 64), start and end trim. After a Start adjustment, the previous start remains playable while the new start loads. The defaults play the complete file at its original pitch.</td>
+</tr>
+<tr>
+<td><strong>AEG</strong></td>
+<td>Attack and decay. The defaults play the original onset and full tail. Shortening decay trims the tail.</td>
+</tr>
+<tr>
+<td>Lower <strong>MOD</strong></td>
+<td>Pitch Amount (center 64) and Pitch Decay.</td>
+</tr>
+<tr>
+<td><strong>FILTER</strong> and <strong>MIX</strong></td>
+<td>Standard voice filter, volume, pan, routing and send levels.</td>
+</tr>
+</tbody></table>
+<h3>Test the SD card</h3>
+<ol>
+<li>Play a long WAV. Retrigger it rapidly.</li>
+<li>Browse another WAV with effects active.</li>
+<li>From EDIT, press <strong>SHIFT + SAVE/LOAD</strong> twice.</li>
+<li>Select <strong>CPU / RAM Info</strong>. Press <strong>DATA</strong> and scroll.</li>
+</ol>
+<ul>
+<li><code>ASP streams</code> shows active long streams and occupied cache.</li>
+<li><code>ASP SD read max</code> shows worst DMA read time, in microseconds.</li>
+<li><strong>SD errors</strong> · WAV covers streaming and browsing. FS covers card reads and writes. Timeouts count as errors. Each counter stops at 9999.</li>
+<li><code>ASP buffer min</code> shows the lowest remaining streamed frame count. Divide by 44.14 for milliseconds at neutral pitch.</li>
+<li><strong>ASP underruns</strong> · Missing data. Audio fades while time advances. <strong>cap</strong> counts skipped hits at the stream limit.</li>
+<li><strong>CPU … PK</strong> · Current and peak load. <strong>Over</strong> counts blocks at or above budget. <strong>Miss</strong> counts unavailable blocks.</li>
+<li><code>CPU OVERLOAD</code> and <code>Reduce FX load</code> appear for 1.5 seconds after an overrun. Warnings are at least 15 seconds apart. File operations take priority.</li>
+<li><strong>Export Log</strong> includes slot types, amounts, Drive and Ducking. Mac DSP warnings measure local processing.</li>
+</ul>
+<p>Peak and count readings accumulate from power-on. Power-cycle before comparing cards or separate test runs.</p>
+<p><strong>PCM pool</strong> · 52 KiB shared by starts and streams. Up to 8,192 frames from Start can stay in RAM. Browsing or assigning files can reclaim space.</p>
+<p><strong>OSC</strong> · <code>Set</code> ready · <code>Mis</code> missing · <code>Err</code> read or decode error.</p>
+</section>
+<section id="modulation-lfo"><h2>Modulation & LFO</h2><p>The global <strong>CV Save</strong> menu retains its legacy kit/glo selector. Both settings use the modulation assignments stored in each kit.</p>
+<ol>
+<li>Press left <strong>MOD</strong>. Hold <strong>DRUM</strong> and choose a voice.</li>
+<li>Press <strong>MOD</strong> again or scroll with <strong>DATA</strong>. Each slot has three assignments.</li>
+<li>Find <code>ofs</code>, <code>wav</code> and <code>rtg</code> on the last page. Open the full LFO with <strong>SHIFT + MOD</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src</code></td>
+<td><code>cv1</code>–<code>cv5</code>, <code>lf1</code>–<code>lf6</code>, <code>ac1</code>–<code>ac6</code>, <code>DCK</code></td>
+<td>CV, internal LFO, accent or the shared ducking envelope.</td>
+</tr>
+<tr>
+<td><code>amt</code></td>
+<td>0–100</td>
+<td>Modulation depth. Zero stops modulation.</td>
+</tr>
+<tr>
+<td><code>dst</code></td>
+<td><code>Off</code> or an available destination</td>
+<td>Changes with the assigned engine. Press <strong>DATA</strong> for the full destination name.</td>
+</tr>
+<tr>
+<td><code>frq</code></td>
+<td>0–127</td>
+<td>LFO rate, up to 200 Hz.</td>
+</tr>
+<tr>
+<td><code>ofs</code></td>
+<td>0–127</td>
+<td>Starting phase when retriggered.</td>
+</tr>
+<tr>
+<td><code>wav</code></td>
+<td><code>sin</code>, <code>tri</code>, <code>sup</code>, <code>sdn</code>, <code>sqr</code>, <code>rnd</code>, <code>xup</code>, <code>xdn</code></td>
+<td>Sine, triangle, rising and falling saw, square, stepped random, and rising and falling exponential shapes.</td>
+</tr>
+<tr>
+<td><code>rtg</code></td>
+<td><code>off</code>, <code>v1</code>–<code>v6</code></td>
+<td>Reset the LFO phase on hits from the selected slot. Both hat inputs can retrigger <code>v6</code>.</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Destination group</th>
+<th>Detail names shown where available</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Common</td>
+<td><code>Volume</code>, <code>Pan</code>, <code>Sample rate</code>, <code>Mixer Drive</code>, <code>Send A</code> and <code>Send B</code> (<code>SnA</code>, <code>SnB</code>), <code>1V/Oct</code></td>
+</tr>
+<tr>
+<td>Filter</td>
+<td><code>Cutoff</code>, <code>Resonance</code>, <code>Filter Drive</code>, <code>Cutoff Offset</code>, <code>Env Attack</code> (<code>EAt</code>), <code>Env Decay</code> (<code>EDc</code>), <code>Env Amount</code> (<code>EAm</code>)</td>
+</tr>
+<tr>
+<td>Stock synthesis</td>
+<td><code>Pitch</code>, <code>Fine tune</code>, <code>Pulse width</code>, <code>Attack</code>, <code>Decay</code>, <code>Amp slope</code>, <code>Pitch decay</code>, <code>Pitch slope</code>, <code>Pitch amount</code>, <code>FM amount</code>, <code>FM pitch</code>, <code>Transient level</code>, <code>Transient pitch</code>, <code>Noise pitch</code>, <code>Noise mix</code>, <code>Repeat</code>, <code>Mod 1 pitch</code>, <code>Mod 2 pitch</code>, <code>Mod 1 gain</code>, <code>Mod 2 gain</code>, <code>Closed decay</code>, <code>Open decay</code></td>
+</tr>
+<tr>
+<td>Custom synthesis</td>
+<td>Continuous AV Kick, AV Simple Bass, AV Hi-Hat, AV Clap or AV Snare controls from their sound pages.</td>
+</tr>
+</tbody></table>
+<h3>Filter sweep</h3>
+<ol>
+<li>Choose an LFO for <code>src</code>. Set <code>dst</code> to <code>Cutoff</code>.</li>
+<li>Raise <code>amt</code>. Use <code>rtg</code> and <code>ofs</code> to restart at the same phase.</li>
+</ol>
+<h3>Pitch CV</h3>
+<ol>
+<li>Patch 0 to +5 V pitch CV. Select the input in <code>src</code>.</li>
+<li>Set <code>dst</code> to <code>1V/Oct</code> and <code>amt</code> to 100.</li>
+<li>Patch triggers separately. Check tuning.</li>
+</ol>
+</section>
+<section id="mixer-routing"><h2>Mixer & Routing</h2><p><strong>Init</strong> · AV Kick, AV Simple Bass, Drum 3, AV Snare, AV Clap and AV Hi-Hat. Ducking starts on Tr1 at zero depth.</p>
+<p><strong>Startup</strong> · Last saved selection → slot 00 → Init. Existing kits keep their assignments and ducking.</p>
+<p>Repeat <strong>MIX</strong> or turn <strong>DATA</strong> to browse three screens. Scroll past Send B for DCK on MIX 3, knob 1. Press <strong>DATA</strong> to toggle editing.</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>vol</code></td>
+<td>0–127</td>
+<td>Slot level, including the signal feeding sends.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>pan</code></td>
+<td>−63…+64</td>
+<td>Stereo position. Mono voice routes ignore pan.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>srt</code></td>
+<td>0–127</td>
+<td>Slot sample rate. Lower values sound grainier. At 127 it runs at the global rate.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>drv</code></td>
+<td>0–127</td>
+<td>Slot waveshaping.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>out</code></td>
+<td><code>St1</code>, <code>St2</code>, <code>L1</code>, <code>R1</code>, <code>L2</code>, <code>R2</code>, <code>FX A</code>, <code>FX B</code></td>
+<td>Route directly to an output or through a Send FX bus.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Eng</code></td>
+<td><a href="#sound-engines">Sound Engines</a></td>
+<td>Assign the slot’s sound engine.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>SdA</code>, <code>SdB</code></td>
+<td>0–100 each</td>
+<td>Level sent to FX A and B. <code>Dir</code> marks a directly routed bus.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>DCK</code></td>
+<td>0–100%</td>
+<td>Ducking depth for the voice. Selection changes <code>dck</code> to <code>DCK</code>. Knob turns keep detail open.</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Output</th>
+<th>Master FX</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>St1</code></td>
+<td>OUT1 + OUT2</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><code>St2</code></td>
+<td>OUT3 + OUT4</td>
+<td>Bypassed</td>
+</tr>
+<tr>
+<td><code>L1</code> / <code>R1</code></td>
+<td>OUT1 / OUT2</td>
+<td>Bypassed</td>
+</tr>
+<tr>
+<td><code>L2</code> / <code>R2</code></td>
+<td>OUT3 / OUT4</td>
+<td>Bypassed</td>
+</tr>
+<tr>
+<td><code>FX A</code>, <code>FX B</code></td>
+<td>Bus <code>out</code></td>
+<td>On St1 only</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Per pair</strong> · Stereo or two mono outputs. The menu hides conflicts. Even bypassed returns reserve routes.</li>
+<li><strong>Example</strong> · Move other sources off St1 before switching the kick to L1.</li>
+<li><strong>All outputs</strong> · Sends and strip ducking work. A missing cable can redirect to a compatible output.</li>
+<li><strong>Test</strong> · Patch all four jacks. Check older kits for overlaps.</li>
+</ul>
+</section>
+<section id="send-fx"><h2>Send FX</h2><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Select bus</td>
+<td><strong>FX → 1</strong> for A or <strong>FX → 2</strong> for B</td>
+</tr>
+<tr>
+<td>More controls</td>
+<td>Press <strong>FX</strong> again</td>
+</tr>
+<tr>
+<td>Mix, output, bypass</td>
+<td>Scroll past the effect with <strong>DATA</strong>. Turn back to return.</td>
+</tr>
+<tr>
+<td>Quick access</td>
+<td><strong>SHIFT + FX</strong> once for mix/output, twice for bypass, three times for pan</td>
+</tr>
+<tr>
+<td>Return pan</td>
+<td>Knob 4, −63 to +64</td>
+</tr>
+<tr>
+<td>Ducking</td>
+<td><strong>FX → 3</strong></td>
+</tr>
+</tbody></table>
+<p>Returns go straight to their outputs.</p>
+<ul>
+<li>Share a bus across voices.</li>
+<li>Use up to one Delay and one Reverb per kit. The selector and Load FX skip assigned types.</li>
+<li>Bypass keeps the assignment. Choose <code>off</code> or change type to free it.</li>
+</ul>
+<h3>Send controls</h3>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fxa</code>, <code>fxb</code></td>
+<td><code>off</code>, <code>drv</code>, <code>rng</code>, <code>cmp</code>, <code>del</code>, <code>rev</code></td>
+<td>Select one effect for the chosen bus.</td>
+</tr>
+<tr>
+<td><code>dck</code></td>
+<td>0–100%</td>
+<td>Ducking depth for this return.</td>
+</tr>
+<tr>
+<td><code>rta</code>, <code>rtb</code></td>
+<td>0–100</td>
+<td>Level of the wet return.</td>
+</tr>
+<tr>
+<td><code>mxa</code>, <code>mxb</code></td>
+<td>0–100</td>
+<td>Dry/wet balance for voices sent directly to that bus via <strong>MIX</strong> <code>out</code>.</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><code>St1</code>, <code>St2</code>, <code>L1</code>, <code>R1</code>, <code>L2</code>, <code>R2</code></td>
+<td>Send mixer knob 4. Sets the output for the selected bus.</td>
+</tr>
+<tr>
+<td><code>bya</code>, <code>byb</code></td>
+<td><code>off</code>, <code>on</code></td>
+<td>Bypass the corresponding effect. Direct routes can still carry dry sound.</td>
+</tr>
+</tbody></table>
+<h3>Using Send FX</h3>
+<table>
+<thead>
+<tr>
+<th>Routing</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Parallel</td>
+<td>Keep a physical output. Raise <code>SdA</code> or <code>SdB</code> and the matching return. Patch its output.</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td>Set <code>out</code> to <code>FX A</code> or <code>FX B</code>. Set wet/dry with bus mix. The other send stays available.</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drv</code> Drive</td>
+<td><code>typ</code></td>
+<td><code>tub</code>, <code>fld</code>, <code>clp</code></td>
+<td>Tube-style saturation, wavefolding or pedal-style clipping.</td>
+</tr>
+<tr>
+<td><code>drv</code></td>
+<td><code>drv</code>, <code>col</code>, <code>ton</code>, <code>vol</code></td>
+<td>0–127 each</td>
+<td>Drive, character, tone and effect output. <code>col</code> changes the curve or feedback depending on type.</td>
+</tr>
+<tr>
+<td><code>rng</code> Ring modulation</td>
+<td><code>wav</code>, <code>frq</code></td>
+<td>Oscillator waveforms, 0–127</td>
+<td>Multiply the input by an oscillator. Raise its rate up to 880 Hz for metallic tones.</td>
+</tr>
+<tr>
+<td><code>cmp</code> Compression</td>
+<td><code>rat</code></td>
+<td><code>1:1</code>, <code>2:1</code>, <code>3:1</code>, <code>4:1</code>, <code>6:1</code>, <code>8:1</code></td>
+<td>Sets how strongly the bus is compressed.</td>
+</tr>
+<tr>
+<td><code>cmp</code></td>
+<td><code>atk</code>, <code>dec</code>, <code>tre</code>, <code>gai</code></td>
+<td>0–127 each</td>
+<td>Attack (about 0.03–100 ms), release (25–200 ms), threshold (−96 to 0 dB) and makeup gain. Use on a drum group for parallel compression.</td>
+</tr>
+<tr>
+<td><code>del</code> Delay</td>
+<td><code>typ</code></td>
+<td><code>Del</code>, <code>Pp</code></td>
+<td>Standard delay or Ping Pong. Stereo echoes alternate left and right, even with centered input. Raise feedback to hear the repeats.</td>
+</tr>
+<tr>
+<td><code>del</code></td>
+<td><code>tim</code>, <code>ton</code>, <code>fbk</code></td>
+<td>ms, 0–127, 0–127</td>
+<td>Delay time in milliseconds, repeat brightness and feedback.</td>
+</tr>
+<tr>
+<td>Delay</td>
+<td>STR</td>
+<td>0–30 ms</td>
+<td>Stereo spacing of the wet taps. Zero keeps normal Delay centered.</td>
+</tr>
+<tr>
+<td><code>rev</code> Reverb</td>
+<td><code>pre</code>, <code>dec</code>, <code>dmp</code>, <code>siz</code></td>
+<td>0–127 each</td>
+<td>Pre-delay (up to 70 ms), decay (about 0.25–12 s), high-frequency damping and room size.</td>
+</tr>
+<tr>
+<td>Reverb</td>
+<td><code>lcf</code></td>
+<td>Off, 80, 120, 180, 250, 400 Hz</td>
+<td>Low Cut on the reverb input.</td>
+</tr>
+</tbody></table>
+<h3>Delay</h3>
+<p>Press <strong>FX</strong> for TIM / TON / FBK / STR.</p>
+<ul>
+<li><strong>TIM</strong> covers the full range with finer steps at short times. Older kits keep TIM and RNG until you adjust TIM.</li>
+<li><strong>STR</strong> sets stereo spacing in 1 ms steps. Older five-control presets start at zero.</li>
+<li><strong>Normal</strong> · Right follows left. The pair moves earlier at the buffer limit.</li>
+<li><strong>Ping Pong</strong> · Right repeats shift later. Short times limit the shift to preserve order.</li>
+<li>Dry signal and feedback timing stay the same.</li>
+</ul>
+<h3>Reverb</h3>
+<p>Press <strong>FX</strong> again.</p>
+<ul>
+<li><strong>LCF</strong> · Knob 4 cuts bass into the reverb. Off, 80, 120, 180, 250 or 400 Hz. Try 120–180 Hz for a clear kick.</li>
+<li><strong>Default</strong> · Off for new and older presets. Each bus stores its choice in the shared Compressor Ratio selector.</li>
+<li><strong>Dry signal</strong> stays unchanged.</li>
+<li><strong>Mono</strong> · Left wet channel to avoid cancellation.</li>
+<li><strong>St1 and St2</strong> · Stereo return. External summing can change the tone.</li>
+<li><strong>SIZ</strong> · Knob 3 sets reflection spacing. Try 96 for a hall or 127 for maximum width. Changes crossfade.</li>
+<li><strong>DEC</strong> · Tail length. <strong>DMP</strong> · Raise for softer highs.</li>
+<li><strong>Default</strong> · 96 per bus for new assignments and three-control presets. Existing kits use the fourth FX value, usually 0.</li>
+</ul>
+</section>
+<section id="master-fx"><h2>Master FX</h2><h3>Master controls</h3>
+<p><strong>St1 only</strong> · OUT1 + OUT2. The audio buffer is 64 frames.</p>
+<p>Press <strong>PERFORM</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Effect</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>DJ Filter · DJF</td>
+<td>−100 low-pass · 0 dry · +100 high-pass</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Drive · DRV</td>
+<td>0–100</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Crush · CRS</td>
+<td>0–100%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ducking · DCK</td>
+<td>0–100%</td>
+</tr>
+</tbody></table>
+<p><strong>Toggle DJF or CRS</strong> · Select with <strong>DATA</strong>. Press, turn, then press again.</p>
+<ul>
+<li><strong>DJF</strong> uses fixed resonance. The kit sets the order of DJF and CRS. Drive follows both.</li>
+<li><strong>DCK</strong> sets minimum depth for voices and returns on St1.</li>
+<li><strong>Edit Scene</strong> · Move an active knob to add a target.</li>
+</ul>
+</section>
+<section id="ducking"><h2>Ducking</h2><ol>
+<li>Press <strong>FX → 3</strong>.</li>
+<li>Press <strong>FX</strong> again or scroll to tempo and exclusion.</li>
+<li>Press <strong>DATA</strong> for details. Turn to adjust.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src</code></td>
+<td><code>Off</code>, <code>Tr1</code>–<code>Tr7</code>, <code>CV1</code>–<code>CV5</code></td>
+<td>Init selects Tr1. Choose which hit or CV rising edge starts the shared envelope. Trigger numbers follow the seven lower voice buttons.</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>TRIG</code>, <code>BPM</code></td>
+<td>Estimate the interval between incoming events or use a manual tempo. The selected source starts the envelope in either mode.</td>
+</tr>
+<tr>
+<td><code>shp</code></td>
+<td>0–100%</td>
+<td>Move from a rising saw-shaped recovery to a square-shaped dip.</td>
+</tr>
+<tr>
+<td><code>ofs</code></td>
+<td>−100…+100</td>
+<td>Move the recovery earlier or later inside the beat. Zero is centered.</td>
+</tr>
+<tr>
+<td><code>bpm</code></td>
+<td>30–300 in <code>BPM</code></td>
+<td>Manual tempo, default 160. In <code>TRIG</code>, the value is estimated and shows <code>---</code> until enough regular hits arrive.</td>
+</tr>
+<tr>
+<td><code>excl</code></td>
+<td><code>None</code>, <code>V1</code>–<code>V6</code></td>
+<td>Exclude one voice from Master <code>DCK</code>. Its own <code>DCK</code> remains active.</td>
+</tr>
+<tr>
+<td><code>DCK</code> / <code>dck</code></td>
+<td>0–100%</td>
+<td>Depth on each voice in <strong>MIX</strong>, each return in <strong>FX</strong>, and knob 4 on the Master FX page.</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trigger</td>
+<td>Choose the kick trigger in <code>src</code>.</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>Patch repeated gates. Select the input in <code>src</code>. Each rising edge triggers once. Return low before the next gate.</td>
+</tr>
+<tr>
+<td>BPM</td>
+<td>Set one-beat recovery for irregular hits.</td>
+</tr>
+</tbody></table>
+<h3>Keep the kick clear</h3>
+<ol>
+<li>Route the kick on V1 to a physical output.</li>
+<li>Set Master <code>DCK</code> to 40% and <code>excl</code> to V1.</li>
+<li>Check St1. Other voices and returns use the higher of their own depth and the master depth.</li>
+</ol>
+<p>Returns still duck when fed by V1. Choose <code>DCK</code> in the matrix to modulate cutoff or another destination.</p>
+</section>
+<section id="performance-scenes-morphing"><h2>Performance Scenes & Morphing</h2><h3>Select and play</h3>
+<ul>
+<li><strong>PERFORM</strong> toggles Master FX. Close it before opening scenes.</li>
+<li><strong>SHIFT + PERFORM</strong> opens Scene. Repeat to switch between Scene and Kit Morph.</li>
+</ul>
+<p>Each kit has seven scene slots. <strong>Scene Priority</strong> is the default.</p>
+<table>
+<thead>
+<tr>
+<th>Lower select buttons</th>
+<th>Scene Priority</th>
+<th>Mute Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tap 1–7</td>
+<td>Select Scene 1–7</td>
+<td>Toggle trigger mute</td>
+</tr>
+<tr>
+<td><strong>DRUM</strong> + 1–7</td>
+<td>Toggle trigger mute</td>
+<td>Select Scene 1–7</td>
+</tr>
+<tr>
+<td><strong>SHIFT</strong> + 1–7</td>
+<td>Play the corresponding trigger</td>
+<td>Play the corresponding trigger</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The active scene LED stays lit.</li>
+<li><strong>Scene Priority</strong> · Hold <strong>DRUM</strong> to see unmuted triggers.</li>
+<li><strong>Mute Priority</strong> · Tap mute to show them briefly.</li>
+<li>Muted voices can still trigger ducking.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Scene screen</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Scene 1</code>–<code>Scene 7</code></td>
+<td>Active scene and its name.</td>
+</tr>
+<tr>
+<td><code>Morph</code> 0–100%, <code>INT</code></td>
+<td>Turn <strong>DATA</strong> or knob 1 to blend from the working kit into the scene. Press <strong>DATA</strong> to return to 0%.</td>
+</tr>
+<tr>
+<td><code>Morph</code> 0–100%, <code>CV1</code>–<code>CV5</code></td>
+<td>CV controls the amount. Set the source, voltage range and direction in Config. Bring the CV to the zero end of the range to arm it. The first 2% of the configured range maps to zero, the last 2% to full Morph, and the middle 96% spans 0–100%.</td>
+</tr>
+<tr>
+<td><code>To S1</code>–<code>To S7</code></td>
+<td>Pending scene. With <code>INT</code> the module returns to zero and switches. With CV, bring the amount back to zero to complete the switch.</td>
+</tr>
+</tbody></table>
+<h3>Edit scene targets</h3>
+<ol>
+<li>Set <strong>Kit Morph</strong> to zero. Open <strong>SAVE/LOAD → Edit Scene</strong> with <strong>DATA</strong>.</li>
+<li>Tap <strong>1–7</strong>. The scene previews at 100%. The display shows E and the scene number. Morph CV pauses.</li>
+<li>Adjust the instrument, mixer or FX. Only changed controls become targets. The base kit stays intact.</li>
+<li>Press <strong>SAVE/LOAD</strong>. Select an action with <strong>DATA</strong> and press to apply.</li>
+<li>Save the kit to store all seven scenes. Use another slot for a copy. Loading another kit discards unsaved edits.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Del Pnnn</strong></td>
+<td>Remove the target by ID</td>
+</tr>
+<tr>
+<td><strong>Clear Scene</strong></td>
+<td>Empty the draft</td>
+</tr>
+<tr>
+<td><strong>CANCEL</strong></td>
+<td>Discard the edit</td>
+</tr>
+<tr>
+<td><strong>DONE</strong></td>
+<td>Apply to the kit in RAM</td>
+</tr>
+</tbody></table>
+<p>The scene returns to its previous Morph amount. Move CV through that value to take over. After loading or restarting, bring CV to zero first. An asterisk marks unsaved edits.</p>
+<p><strong>Targets</strong> · Continuous voice, mixer, filter, modulation amount, send and supported FX controls. Targets follow their engine or effect.</p>
+<p><strong>Kit edits</strong> · Engines, FX types and routing.</p>
+<ul>
+<li><strong>Live override</strong> · Turn an active target. Move Morph or select another scene to clear the override.</li>
+<li><strong>Keep current settings</strong> · Select the destination before moving Morph.</li>
+<li><strong>CV Morph</strong> · Scene, Master FX and parameter screens show final values when the fader stops.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>SAVE/LOAD action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Copy Scene</code> / <code>Paste Scene</code></td>
+<td>Copy or paste a single slot. Select the slot with a lower select button.</td>
+</tr>
+<tr>
+<td><code>Copy All Scenes</code> / <code>Paste All Scenes</code></td>
+<td>Copy or paste the entire bank.</td>
+</tr>
+<tr>
+<td><code>Clear Scene</code></td>
+<td>Select a slot and confirm deletion.</td>
+</tr>
+<tr>
+<td><code>Clear All Scenes</code></td>
+<td>Clear all seven scenes of the current kit. At <code>Clear 7 scenes?</code>, press <strong>DATA</strong> to confirm or turn it to cancel. The saved kit and other banks stay intact.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The clipboard stays in memory. Playback skips mismatched module IDs.</li>
+<li><code>Push=Yes Turn=No</code> · Press <strong>DATA</strong> to confirm. Turn to cancel.</li>
+<li>Paste and Clear affect RAM. Save the kit to keep changes.</li>
+</ul>
+<h3>Kit Morph</h3>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>Range</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>kmf</code></td>
+<td>0–255</td>
+<td>Blend supported legacy sound parameters toward a target kit. Return to zero to use Scene Morph.</td>
+</tr>
+<tr>
+<td><code>mtg</code></td>
+<td>0–127</td>
+<td>Target kit slot. Press <strong>DATA</strong> to see its name.</td>
+</tr>
+<tr>
+<td><code>srt</code></td>
+<td>0–127</td>
+<td>Global sample-rate reduction, combined with each slot’s <code>srt</code>. Set 127 for the full rate.</td>
+</tr>
+</tbody></table>
+<p>Scene Morph and Kit Morph use different targets. Use <strong>Edit Scene</strong> for a performance variation and <strong>Save Kit</strong> to store the base and all variations.</p>
+</section>
+<section id="randomizer"><h2>Randomizer</h2><ol>
+<li>Open <strong>RANDOMIZER</strong> with <strong>SHIFT + EDIT</strong>.</li>
+<li>Set a low amount for subtle changes.</li>
+<li>Release <strong>SHIFT</strong>. Tap <strong>1–6</strong> for one voice or <strong>7</strong> for all voices.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Display</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Voice or kit</td>
+<td>Roll applied</td>
+</tr>
+<tr>
+<td><code>Blocked by LCK</code></td>
+<td>Set LCK to OFF or pick a type with unlocked parameters.</td>
+</tr>
+<tr>
+<td><code>No change</code></td>
+<td>Check that AMT is above zero.</td>
+</tr>
+</tbody></table>
+<p>AV Sample (ASP) has no randomization. Kit rolls skip it.</p>
+<ul>
+<li><strong>Overview</strong> · Use all four knobs. Turn <strong>DATA</strong> to select a field. Capitals mark the selection.</li>
+<li><strong>AMT, TYP or LCK</strong> · Press <strong>DATA</strong> for details. Adjust with <strong>DATA</strong> or the matching knob. Press again to exit.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>Range or choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AMT</code></td>
+<td>0–100%, default 30%</td>
+<td>Set how far a roll can move eligible parameters.</td>
+</tr>
+<tr>
+<td><code>TYP</code></td>
+<td><code>VAR</code>, <code>FUL</code>, <code>RHY</code>, <code>TON</code>, <code>TEX</code></td>
+<td>Variation, full, timing, pitch or texture focus.</td>
+</tr>
+<tr>
+<td><code>LCK</code></td>
+<td><code>OFF</code>, <code>PCH</code>, <code>TIM</code>, <code>TEX</code>, <code>P+T</code>, <code>P+X</code>, <code>T+X</code>, <code>ALL</code></td>
+<td>Protect pitch, timing, texture or a combination.</td>
+</tr>
+<tr>
+<td><code>UNDO</code></td>
+<td><code>V1</code>–<code>V6</code>, <code>KIT</code></td>
+<td>Defaults to the last successful roll. Press <strong>DATA</strong> to review the target. Turn <strong>DATA</strong> or knob 4 to choose a voice, KIT or Cancel undo (past KIT). Press <strong>DATA</strong> again to confirm. The display reports Undone or Nothing to undo.</td>
+</tr>
+</tbody></table>
+<h3>Undo</h3>
+<ul>
+<li><strong>Voice</strong> · Return to the previous variation. Later manual changes to a value take priority.</li>
+<li><strong>Undo KIT</strong> · Undo the last whole-kit roll. Newer individual rolls stay in place.</li>
+<li><strong>No kit roll</strong> · Undo the last roll on each voice with history. <code>DATA 1,3</code> lists voices 1 and 3 before confirmation.</li>
+</ul>
+<h3>Revert</h3>
+<ol>
+<li>Hold <strong>SHIFT</strong> to see available targets.</li>
+<li>Tap <strong>1–6</strong> to restore a voice or <strong>7</strong> to restore the saved kit.</li>
+<li>Close with <strong>SHIFT + EDIT</strong>. Use <strong>Save Kit</strong> to keep a variation.</li>
+</ol>
+</section>
+<section id="kits-presets"><h2>Kits & Presets</h2><h3>Kits</h3>
+<p>Load an empty slot for the default kit. It includes all six voices, sends and master controls.</p>
+<table>
+<thead>
+<tr>
+<th>Kit storage</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FAT32</td>
+<td><code>/proj00</code> · slots <strong>0–127</strong></td>
+</tr>
+<tr>
+<td><code>.snd</code></td>
+<td>FK01 · base kit, sample paths, seven named scenes and checksums</td>
+</tr>
+<tr>
+<td>Base kit</td>
+<td>Six slots, mixer, modulation and FX</td>
+</tr>
+<tr>
+<td>WAV</td>
+<td>Copy referenced files separately</td>
+</tr>
+</tbody></table>
+<p>The original firmware cannot load FK01.</p>
+<table>
+<thead>
+<tr>
+<th>SAVE/LOAD action</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Load Kit</code></td>
+<td>Turn <strong>DATA</strong> to select a slot, then press to load. Public Beta 1 shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
+</tr>
+<tr>
+<td><code>Save Kit</code></td>
+<td>Select a destination then press <strong>DATA</strong>. Choose whether to edit the name.</td>
+</tr>
+</tbody></table>
+<h3>Name a kit</h3>
+<ol>
+<li>Turn <strong>DATA</strong> to move the cursor. Names have eight characters.</li>
+<li>Press and turn to change a character. Press again to move.</li>
+<li>Or use knobs 1–3 for position, case and character.</li>
+<li>Select <code>ok</code> and press <strong>DATA</strong>. Wait for <code>Save Kit</code> / <code>success!</code>.</li>
+</ol>
+<p><strong>Load Kit</strong> and <strong>Save Kit</strong> show the name. <code>Empty</code> means free. <code>Invalid</code> means unreadable. FREAKIT reads original 255-byte Eurorack kits.</p>
+<p><code>Replace Kit N?</code> · Press <strong>DATA</strong> to replace the kit and all seven scenes. Turn to cancel. Free slots save directly. Keep a separate card backup.</p>
+<h3>Backups</h3>
+<table>
+<thead>
+<tr>
+<th>Overwritten kit</th>
+<th>Automatic backup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Original LXR or other non-FK01</td>
+<td>In <code>/proj00</code> as <code>.ORG</code>, <code>.O01</code>, <code>.O02</code> and so on. Hidden from the kit list.</td>
+</tr>
+<tr>
+<td>FK01</td>
+<td>Normally none</td>
+</tr>
+</tbody></table>
+<p><strong>Restore on a computer</strong></p>
+<ol>
+<li>Move the newer kit out of the slot.</li>
+<li>Change the backup extension to <code>.SND</code>.</li>
+</ol>
+<p>Kit filenames start with the slot number, for example <code>03-KICKS.snd</code> or <code>103-KICK.snd</code>. The module also reads the older <code>pNNN.snd</code> convention.</p>
+<ul>
+<li><strong>Startup</strong> · Last selected slot and explicit save. Scene 1, Morph at zero, no manual overrides.</li>
+<li><strong>Damaged FK01</strong> · The current kit stays intact.</li>
+<li><strong>Legacy files</strong> · Old working files and separate scene files are ignored.</li>
+</ul>
+<h3>Live sound and Send FX presets</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Select first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sound</td>
+<td>Engine · ACP for AV Clap, ASN for AV Snare. Blended Clap/Snare presets are incompatible.</td>
+</tr>
+<tr>
+<td>FX</td>
+<td>Send FX algorithm</td>
+</tr>
+</tbody></table>
+<p><strong>Library</strong> · <code>/FKPRESET</code> · Banks <strong>A–H</strong> · Up to <strong>999</strong> positions per bank.</p>
+<ul>
+<li><strong>LXCP 2</strong> stores stable parameter IDs. Panel changes preserve their meaning.</li>
+<li><strong>LXCP 1</strong> also loads in this firmware, Standalone and VST3.</li>
+<li><strong>Older versions</strong> cannot read LXCP 2. Keep a copy before replacing presets.</li>
+<li><strong>AV Sample</strong> · Copy WAVs to <code>/SAMPLES</code> with their original filenames.</li>
+</ul>
+<h3>Preview and load</h3>
+<ol>
+<li>Select the voice in <strong>EDIT</strong> or bus in <strong>FX</strong>. Open <strong>SAVE/LOAD → Load Sound</strong> or <strong>Load FX</strong>.</li>
+<li>For FX, choose a type and press <strong>DATA</strong>. The active effect is preselected. You can start from Off.</li>
+<li>Turn <strong>DATA</strong> to select a bank. Press and turn to browse. Check the bank, position, name and <code>PLAY</code> or <code>LIVE</code>.</li>
+<li>Pause for a preview. Trigger with a lower button or sequencer.</li>
+<li>Press <strong>DATA</strong> to keep it. At a remembered position, press once to audition and again to confirm.</li>
+</ol>
+<p><strong>Preserved</strong> · Mixer and routing. FX previews also keep mix, pan, return level and cross-sends.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cancel and restore</td>
+<td><strong>EDIT</strong> or switch with <strong>FX</strong>, <strong>MOD</strong> or <strong>PERFORM</strong></td>
+</tr>
+<tr>
+<td>Back to banks</td>
+<td>Tap <strong>SAVE/LOAD</strong></td>
+</tr>
+<tr>
+<td>Restore effect and choose another</td>
+<td>Tap <strong>SAVE/LOAD</strong> again</td>
+</tr>
+</tbody></table>
+<p><strong>Quick browse</strong> · Hold <strong>DATA</strong> for about 0.4 seconds on a voice or Send FX page. Or hold <strong>SAVE/LOAD</strong> for about 0.5 seconds. Sound changes when you browse or audition.</p>
+<h3>Save a preset</h3>
+<ol>
+<li>Select <code>Save Sound</code> or <code>Save FX</code>. Choose a bank and slot.</li>
+<li>Enter an eight-character name. Press <strong>DATA</strong> on <code>ok</code> or tap <strong>SAVE/LOAD</strong>.</li>
+<li>At <code>Replace</code>, press <strong>DATA</strong> to confirm or turn to rename.</li>
+<li>Save the kit separately to recall these settings with it.</li>
+</ol>
+<h3>Config</h3>
+<p>Hold <strong>SHIFT</strong> and tap <strong>SAVE/LOAD</strong>. Repeat the chord to switch between global and Performance settings. Leave with another mode button to save settings to <code>glo.cfg</code>.</p>
+<table>
+<thead>
+<tr>
+<th>LCD</th>
+<th>Options</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ssv</code></td>
+<td><code>off</code>, <code>on</code></td>
+<td>Screensaver after about two minutes. Press <strong>DATA</strong> to wake the display.</td>
+</tr>
+<tr>
+<td><code>cv</code></td>
+<td><code>kit</code>, <code>glo</code></td>
+<td>Legacy selector. Both settings recall the CV matrix stored in each kit. Morph Source is global.</td>
+</tr>
+<tr>
+<td><code>Morph Source</code></td>
+<td><code>Internal</code>, <code>CV1</code>–<code>CV5</code></td>
+<td>Choose what controls Scene Morph.</td>
+</tr>
+<tr>
+<td><code>CV Range</code></td>
+<td><code>0 to +5 V</code>, <code>-5 to +5 V</code></td>
+<td>Match the voltage range of the Scene Morph source.</td>
+</tr>
+<tr>
+<td><code>CV Invert</code></td>
+<td><code>Off</code>, <code>On</code></td>
+<td>Reverse Scene Morph CV direction.</td>
+</tr>
+<tr>
+<td><code>PERF Button Mode</code></td>
+<td><code>Scene Priority</code>, <code>Mute Priority</code></td>
+<td>Choose the plain-press action of the seven lower select buttons in PERFORM.</td>
+</tr>
+<tr>
+<td><code>CPU / RAM Info</code></td>
+<td>Thirteen screens in the diagnostic build</td>
+<td>Press <strong>DATA</strong> and scroll. Check CPU and FX peaks, late blocks, overruns, memory and ASP.</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Late</strong> · One count per block with Miss, Gap or both.</li>
+<li><strong>Miss</strong> · Audio unavailable. <strong>Gap</strong> · DMA interval above 125% of normal.</li>
+<li><strong>Over</strong> · Render at or above budget.</li>
+<li><strong>Last two screens</strong> · Seconds since boot for peak CPU (PK), last Late, Over and ASP underrun. A dash means no event.</li>
+</ul>
+</section>
+<section id="freakit-editor"><h2>Freakit Editor</h2><p><strong>Eurorack profile</strong> · Freakit Editor 1.51.126 · Standalone and VST3</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Choose an instrument</td>
+<td>Select a voice in the top row. Open the engine menu.</td>
+</tr>
+<tr>
+<td>Edit sound</td>
+<td>OSC, AEG and MOD panels</td>
+</tr>
+<tr>
+<td>Modulation</td>
+<td><strong>LFO / FX</strong></td>
+</tr>
+<tr>
+<td>Routing</td>
+<td><strong>MIXER</strong></td>
+</tr>
+<tr>
+<td>Scenes and Master FX</td>
+<td><strong>PERFORM</strong></td>
+</tr>
+</tbody></table>
+<h3>Editing AV Hi-Hat</h3>
+<p>Select voice 6 → <strong>AV Hi-Hat</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AEG</td>
+<td>Hold, Decay, Open Decay</td>
+</tr>
+<tr>
+<td>MOD</td>
+<td>Body (Bdy), Closed volume (cVl), Open volume (oVl)</td>
+</tr>
+<tr>
+<td>Mixer</td>
+<td>Overall voice volume</td>
+</tr>
+</tbody></table>
+<h3>Saving and transferring kits</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Standalone</td>
+<td><strong>SAVE → SAVE KIT AS…</strong> for a new Virtual SD slot. <strong>LOAD</strong> to recall.</td>
+</tr>
+<tr>
+<td>VST3</td>
+<td>Save the DAW project to retain the instance state.</td>
+</tr>
+<tr>
+<td>Share between editors</td>
+<td><strong>LIBRARY → SAVE KIT PRESET…</strong> and <strong>LOAD KIT PRESET…</strong></td>
+</tr>
+</tbody></table>
+<h3>Export to the module</h3>
+<ol>
+<li>Finish scene edits with <strong>DONE</strong>.</li>
+<li>Choose <strong>PROJECT → EXPORT KIT FOR EURORACK…</strong>.</li>
+<li>Select a new folder. The export includes the kit, scenes and module list.</li>
+<li>Check the slot number in the <code>.snd</code> filename. Copy to a free slot in <code>PROJ00</code> on a copy of the kit card.</li>
+<li>Copy referenced WAVs to <code>SAMPLES</code> with their original filenames.</li>
+</ol>
+</section>
+<section id="shortcuts"><h2>Shortcuts</h2><h3>Button combinations</h3>
+<p>In a combination, hold the first button and tap the second.</p>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DRUM + lower select button</strong>, in <strong>EDIT</strong>, <strong>MOD</strong> or LFO view</td>
+<td>Select a voice, matrix or LFO. Both hats share the sixth matrix and LFO.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + lower select button</strong>, in <strong>EDIT</strong> or <strong>PERFORM</strong></td>
+<td>Audition that voice.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + left-side MOD</strong></td>
+<td>Open the LFO page.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + EDIT</strong></td>
+<td>Open or close the Randomizer.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + knob turn</strong></td>
+<td>Reset the displayed parameter on supported pages.</td>
+</tr>
+<tr>
+<td><strong>PERFORM</strong></td>
+<td>Toggle Master FX.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + PERFORM</strong></td>
+<td>Access Scene and Kit Morph views.</td>
+</tr>
+<tr>
+<td><strong>DRUM + lower select button</strong>, in <strong>PERFORM</strong></td>
+<td>Toggle mute in Scene Priority. Select a scene in Mute Priority.</td>
+</tr>
+<tr>
+<td><strong>FX</strong>, then lower select button <strong>1</strong>, <strong>2</strong> or <strong>3</strong></td>
+<td>Send A, Send B or DUCK.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + FX</strong></td>
+<td>Cycle through send mix/output, bypass and return pan.</td>
+</tr>
+<tr>
+<td>Repeat <strong>MIX</strong> or <strong>FILTER</strong></td>
+<td>Reach the additional controls on that page.</td>
+</tr>
+<tr>
+<td>Tap <strong>SAVE/LOAD</strong></td>
+<td>Open the file menu or advance its selected action. In the preset browser, go back to banks from the list or slot screen.</td>
+</tr>
+<tr>
+<td>Hold <strong>SAVE/LOAD</strong></td>
+<td>Quick preset browsing for the selected sound or effect.</td>
+</tr>
+<tr>
+<td>Hold <strong>DATA</strong> in <strong>EDIT</strong> or Send FX</td>
+<td>Quick preset browsing for the selected sound or effect.</td>
+</tr>
+<tr>
+<td><strong>SHIFT + SAVE/LOAD</strong></td>
+<td>Open Config. Repeat for Performance settings.</td>
+</tr>
+<tr>
+<td>Hold <strong>DATA</strong> at power-on</td>
+<td>Open the original SD updater.</td>
+</tr>
+</tbody></table>
+<h3>Panel controls</h3>
+<p>Each lower button has a page label and a trigger label.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Voice selected with <strong>DRUM</strong></th>
+<th>Page in <strong>EDIT</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OSC / DRUM1</strong></td>
+<td>1 · DRUM1</td>
+<td>Oscillator</td>
+</tr>
+<tr>
+<td><strong>AEG / DRUM2</strong></td>
+<td>2 · DRUM2</td>
+<td>Amplitude envelope</td>
+</tr>
+<tr>
+<td><strong>MOD / DRUM3</strong></td>
+<td>3 · DRUM3</td>
+<td>Voice modulation</td>
+</tr>
+<tr>
+<td><strong>FM / SNARE</strong></td>
+<td>4 · SNARE</td>
+<td>FM or extra oscillators</td>
+</tr>
+<tr>
+<td><strong>CLICK / CLP/CYM</strong></td>
+<td>5 · CLP/CYM</td>
+<td>Transient generator</td>
+</tr>
+<tr>
+<td><strong>FILTER / CL HH</strong></td>
+<td>6 · CL HH</td>
+<td>Filter</td>
+</tr>
+<tr>
+<td><strong>MIX / OP HH</strong></td>
+<td>7 · OP HH</td>
+<td>Mixer</td>
+</tr>
+</tbody></table>
+<p><strong>Left MOD</strong> opens the matrix. <strong>Lower MOD</strong> opens voice modulation in EDIT.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DATA</strong>, turn</td>
+<td>Select a field or scroll to more columns. Capitals mark the selection.</td>
+</tr>
+<tr>
+<td><strong>DATA</strong>, press</td>
+<td>Toggle detail view. Confirm a load or save choice.</td>
+</tr>
+<tr>
+<td><strong>DATA</strong>, in detail</td>
+<td>Turn slowly for single steps. Turn faster for larger changes. Reversing starts with one step. Menus, presets and targets always move one item at a time.</td>
+</tr>
+<tr>
+<td><strong>DATA</strong>, press and turn</td>
+<td>Fine adjustment on voice and Send FX pages.</td>
+</tr>
+<tr>
+<td>Four knobs</td>
+<td>Adjust the four displayed values. A deadband filters jitter. In voice, LFO or FX detail, only the selected knob works. Press <strong>DATA</strong> to exit.</td>
+</tr>
+<tr>
+<td>Repeat a page button</td>
+<td>Advance to the next screen. <code>&gt;</code>, <code>&lt;</code> or <code>*</code> marks extra columns or navigation.</td>
+</tr>
+<tr>
+<td>Hold <strong>DRUM</strong> in <strong>EDIT</strong></td>
+<td>Show <code>Selected Drum</code> and the selected voice. Tap a lower select button to change voice.</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Panel connections</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DRUM1</strong>, <strong>DRUM2</strong>, <strong>DRUM3</strong>, <strong>SNARE</strong>, <strong>CLP/CYM</strong>, <strong>CL HH</strong>, <strong>OP HH</strong></td>
+<td>Seven 5 V trigger inputs. Use an external sequencer or trigger source.</td>
+</tr>
+<tr>
+<td><strong>ACC1–ACC6</strong></td>
+<td>Six 5 V accent inputs. An accent gives velocity 127 and a normal hit gives 63. Both hat triggers use <strong>ACC6</strong>.</td>
+</tr>
+<tr>
+<td><strong>CV1–CV5</strong></td>
+<td>Five assignable CV inputs, −5 V to +5 V.</td>
+</tr>
+<tr>
+<td><strong>OUT1–OUT4</strong></td>
+<td>Four assignable audio outputs. Patch as two stereo pairs or as individual mono outputs.</td>
+</tr>
+</tbody></table>
+<p><a href="https://www.ericasynths.lv/media/LXR_eurorack_manual.pdf#page=3">Erica Synths panel and electrical specifications</a></p>
+</section>
+<section id="troubleshooting"><h2>Troubleshooting</h2><table>
+<thead>
+<tr>
+<th>Symptom or message</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A trigger makes no sound</td>
+<td>Check mute state, <code>vol</code>, <code>out</code> and the patched output. Try <strong>SHIFT</strong> plus its lower select button. If <code>Eng</code> reads <code>N/A</code>, assign an available engine.</td>
+</tr>
+<tr>
+<td>FX return is silent</td>
+<td>Select an effect, raise the send or direct mix and the return, check bypass and patch the bus’s selected output.</td>
+</tr>
+<tr>
+<td>Ducking stays silent or flat</td>
+<td>Check <code>src</code>, send depth or voice depth, and <code>time</code>. In <code>TRIG</code>, use a few evenly spaced events until the BPM estimate appears.</td>
+</tr>
+<tr>
+<td>Scene will not switch</td>
+<td>Bring external Morph CV to zero. Set Kit Morph to zero for Scene Morph playback.</td>
+</tr>
+<tr>
+<td><code>Empty - SL Banks</code> / <code>Preset invalid</code></td>
+<td>Try <strong>SAVE/LOAD</strong> to choose another bank. The library must match the selected engine or Send FX algorithm.</td>
+</tr>
+<tr>
+<td><code>No Card!</code> / <code>Disk error!</code></td>
+<td>Power off, reseat the card, or try a known-good FAT32 card.</td>
+</tr>
+<tr>
+<td><code>No FS found!</code></td>
+<td>Check the filesystem on a computer. Confirming both format prompts on the module erases the card. Back it up first. After <code>Success!</code> / <code>Please reboot.</code>, restart.</td>
+</tr>
+<tr>
+<td><code>SD write denied</code></td>
+<td>Check card permissions and free space.</td>
+</tr>
+<tr>
+<td><code>Invalid kit</code></td>
+<td>The file is damaged or unsupported. Use a known good backup.</td>
+</tr>
+<tr>
+<td><code>glo.cfg error</code> / <code>Using defaults.</code></td>
+<td>The settings file is missing or unreadable. The module starts with defaults and attempts to write a replacement.</td>
+</tr>
+<tr>
+<td>The updater reports an invalid file, size or checksum</td>
+<td>Get a fresh verified Eurorack image. Check that the update card contains one <code>LXRE*.img</code> in its root.</td>
+</tr>
+</tbody></table>
+<h3>Reducing CPU Load</h3>
+<p>If you experience audio dropouts or see a CPU OVERLOAD warning, try the following:</p>
+<ul>
+<li>Turn off unused voice filters.</li>
+<li>Switch from LP to the lighter LP2 filter where appropriate.</li>
+<li>Bypass unused Send FX, especially Reverb and Compressor.</li>
+<li>Disable unnecessary Master FX.</li>
+<li>Monitor CPU usage in CPU / RAM Info.</li>
+</ul>
+<p>Check the results after each change while playing your most demanding pattern.</p>
+<h3>Report a bug</h3>
+<p>On the <a href="https://www.freaksaver.cz/pages/freakit">FREAKIT page</a>, select <strong>Report a bug or suggest an idea</strong>.</p>
+<p>Include the firmware version, kit, steps to reproduce and a diagnostic log if available. For clicks, check CPU and sample counters during dense triggers, morphing and FX.</p>
+<h3>Export a diagnostic log</h3>
+<h3>Temperature</h3>
+<ul>
+<li><code>MCU_TEMP</code> · First, latest and highest chip readings since boot. <code>max=523</code> means 52.3 °C.</li>
+<li><code>maxMs</code> / <code>lastMs</code> · Milliseconds since boot. Compare with play windows.</li>
+<li><strong>Sampling</strong> · Eight readings averaged over about one second.</li>
+<li>Check <code>unavailable</code>, zero samples or rising errors. Readings cover the chip only.</li>
+</ul>
+<h3>Timing</h3>
+<ul>
+<li><strong>Blocks</strong> · First trigger, later triggers and blocks without triggers.</li>
+<li><code>[cost]</code> · Longest render and longest render plus wait. Read with <code>[voices]</code> and <code>[buses]</code>.</li>
+<li><strong>Voice totals</strong> include setup, punch and drive. Filters are separate. FX totals include core times.</li>
+<li><strong>RAM</strong> · Recording starts at power-on. The diagnostics screen can stay closed.</li>
+<li><strong>Snapshots</strong> · Peak render, longest DMA gap, misses, overruns and last eight sample underruns.</li>
+<li><strong>Repeated misses or overruns</strong> within one second share a snapshot. One incident can span several entries.</li>
+<li><strong>Context</strong> · Load, engines, FX, scene, menu and streams. Some audible glitches can escape capture.</li>
+</ul>
+<h3>Compare kits</h3>
+<ol>
+<li>Load a kit. Wait half a second.</li>
+<li>Play the same pattern for each kit.</li>
+<li>Export once after the last kit. The log retains 32 play windows.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[play]</code></td>
+<td>Starts at the next trigger. Counts blocks within 500 ms of each hit. Shows trigger mask, peak cycles, overruns, misses and sample shortages.</td>
+</tr>
+<tr>
+<td><code>[playPeak]</code></td>
+<td>Peak block cycles for modulation, filters, FX A and B, and St1. Other work includes synthesis and mixing.</td>
+</tr>
+<tr>
+<td><code>editing</code></td>
+<td>Scene editing</td>
+</tr>
+<tr>
+<td><code>sceneCycles</code></td>
+<td>Included in render time</td>
+</tr>
+<tr>
+<td><code>waitCycles</code></td>
+<td>Wait before rendering</td>
+</tr>
+</tbody></table>
+<p>Overall counters can include loading and idle gaps.</p>
+<h3>Write to SD</h3>
+<ol>
+<li>Optional · Press <strong>DATA</strong> on <strong>SAVE/LOAD → Mark Event</strong>. The next block replaces the previous mark.</li>
+<li>Stop triggers. Let samples finish. Exit scene editing. Select <strong>SAVE/LOAD → Export Log</strong> and press <strong>DATA</strong>.</li>
+<li>If you see <code>Stop playback</code>, wait and retry.</li>
+<li>Wait for a new filename such as <code>DIAG0001.TXT</code> at the card root. Retry incomplete writes.</li>
+<li>Power off before removing the card.</li>
+</ol>
+<p>Only export writes to SD. Power-off clears RAM. The file lists WAV names, milliseconds since boot and CPU cycles. Capture timing covers the block recorder only.</p>
+</section>
+<section id="release-notes"><h2>Release Notes</h2><h3>What&#39;s included</h3>
+<ul>
+<li>Six AV instruments alongside the original LXR engines. AV Kick, AV Simple Bass, AV Clap, AV Snare, AV Hi-Hat and AV Sample.</li>
+<li>Per-voice filter envelopes, expanded modulation and WAV streaming from SD.</li>
+<li>Two Send FX buses with direct routing, plus DJ Filter, Drive, Crush and Ducking on St1.</li>
+<li>Seven scenes per kit, manual or CV morphing, sound and FX presets with live preview, and randomization with Undo and Revert.</li>
+</ul>
+<h3>Download</h3>
+<p>FREAKIT is experimental firmware. Install and use it at your own risk. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.</p>
+<ul>
+<li><strong>Firmware ZIP</strong> contains <code>SD_CARD</code> and <code>INSTALL.txt</code>. The manual, Parameter Guide and licence notices are available on the FREAKIT website.</li>
+<li><strong>Source ZIP</strong> contains the matching firmware sources, build instructions and licence notices.</li>
+</ul>
+<p>Back up your SD card. Unzip the firmware download. Copy the contents of <code>SD_CARD</code> to an empty FAT32 card. It includes the update file, <code>PROJ00</code> for kits and <code>SAMPLES</code> for your WAVs.</p>
+<h3>Beta limits</h3>
+<ul>
+<li>One AV Sample voice is available per kit.</li>
+<li>Dense patterns, morphing and effects can cause dropouts.</li>
+<li>The Parameter Guide includes steps to reduce CPU load.</li>
+<li>Both settings of the legacy CV Save selector use the kit&#39;s CV assignments.</li>
+<li>Scene Morph has its own global CV source.</li>
+</ul>
+<p><a href="FREAKIT_Menu.html">Parameter Guide</a> · <a href="https://www.freaksaver.cz/pages/freakit">Report a bug or suggest an idea</a></p>
+<p>Adam Vandal / Freaksaver</p>
+</section>
+<section id="credits-license"><h2>Credits & License</h2><ul>
+<li><strong>FREAKIT</strong> · Independent modification by Adam Vandal / Freaksaver.</li>
+<li><strong>Original</strong> · <a href="https://github.com/erica-synths/lxr-eurorack-app">Erica Synths Eurorack firmware</a> © 2012–2026 Erica Synths.</li>
+<li><strong>AV Hi-Hat</strong> · Two recordings by Adam Vandal / Freaksaver.</li>
+</ul>
+<h3>Licence</h3>
+<ul>
+<li><a href="LICENSE">LICENSE</a> · GNU GPL version 3 only.</li>
+<li><a href="NOTICE.md">NOTICE.md</a> · Section 7 covers additional permission and terms.</li>
+<li><a href="LICENSES/CREDITS.txt">Credits</a> · Third-party components retain their own licences.</li>
+</ul>
+</section><a href="#top">Back to top ↑</a></article>
+</main>
+<script>
+const menu=document.querySelector('details')
+if(matchMedia('(max-width:780px)').matches) menu.open=false
+menu.addEventListener('click',event=>{
+  if(event.target.matches('a') && matchMedia('(max-width:780px)').matches) menu.open=false
+})
+</script>
+</html>
