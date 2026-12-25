@@ -36,7 +36,7 @@ The original firmware cannot load kits saved by FREAKIT. Contact Erica Synths if
 
 ## Beta notes
 
-Dense simultaneous triggers combined with scene morphing and effects can exceed the audio budget and cause clicks. If **CPU OVERLOAD** appears, see **Reducing CPU Load** in the Parameter Guide.
+FREAKIT is still in development. Features may change.
 
 ## Feedback
 
