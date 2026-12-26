@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "Performance/SceneStorage.h"
+#include "Preset/SdName.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -91,10 +92,14 @@ static FRESULT readWire(const char *path, UINT *n)
     return *n == size ? closed : FR_DISK_ERR;
 }
 
-int lxr_kit_is_native(const char *path)
+FRESULT lxr_kit_stored_name(const char *path, char name[8], int *native)
 {
     UINT n = 0;
-    return readWire(path, &n) == FR_OK && lxr_kit_validate(wire, n) != 0;
+    FRESULT result = readWire(path, &n);
+    if (result != FR_OK) return result;
+    *native = lxr_kit_validate(wire, n) != 0;
+    memcpy(name, wire + (*native ? 8 : 0), 8);
+    return FR_OK;
 }
 
 FRESULT lxr_kit_read(const char *path, uint8_t *kit, char *name, int activate)
@@ -163,7 +168,9 @@ FRESULT lxr_kit_stage(const char *path, const uint8_t *kit, const char *name)
     uint8_t expected[4];
     memcpy(expected, wire+n-4, 4);
     FIL file;
-    FRESULT r = f_open(&file, path, FA_WRITE | FA_CREATE_ALWAYS);
+    const char *ext = strrchr(path, '.');
+    const BYTE mode = ext && lxr_sd_equal(ext, ".KNE") ? FA_CREATE_NEW : FA_CREATE_ALWAYS;
+    FRESULT r = f_open(&file, path, FA_WRITE | mode);
     if (r != FR_OK) return r;
     UINT count = 0;
     r = f_write(&file, wire, n, &count);

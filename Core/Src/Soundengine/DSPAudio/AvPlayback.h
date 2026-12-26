@@ -20,7 +20,10 @@ static inline void sample_begin(SampleVoice *voice, const uint8_t *p, unsigned h
 {
     const float previous = voice->active ? voice->last : 0.f;
     const int note = (hit >> 8) & 127;
-    const int pitch = (p[ASP_PITCH] & 127) - 64;
+    int pitch = (p[ASP_PITCH] & 127) - 64;
+#ifdef FREAKIT_DESKTOP_RACK
+    if (hit>>24) pitch=(int)(hit>>24)-1-64;
+#endif
     const float ratio = fmaxf(.0625f, fminf(16.f, exp2f(pitch*(1.f/32.f)+(note-60)*(1.f/12.f))));
     *voice = (SampleVoice){
         .position = start, .end = end, .active = 1,

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "Preset/ComponentBank.h"
+#include "Preset/SdFiles.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -16,7 +17,7 @@ static int missing(FRESULT result)
     return result == FR_NO_FILE || result == FR_NO_PATH;
 }
 
-static int type_path(const char *id, char path[PATH_CAPACITY])
+static int legacy_path(const char *id, char path[PATH_CAPACITY])
 {
     if (!id || !id[0]) return 0;
     uint32_t hash = UINT32_C(2166136261);
@@ -37,9 +38,9 @@ static void bank_path(const char *type, unsigned bank, char path[PATH_CAPACITY])
     snprintf(path, PATH_CAPACITY, "%.*s/%c", TYPE_PATH_LENGTH, type, 'A' + (int)bank);
 }
 
-static void item_path(const char *bank, unsigned item, const char *extension, char path[PATH_CAPACITY])
+static void item_path(const char *bank, const char *file, char path[PATH_CAPACITY])
 {
-    snprintf(path, PATH_CAPACITY, "%.*s/P%03u.%.3s", BANK_PATH_LENGTH, bank, item + 1, extension);
+    snprintf(path, PATH_CAPACITY, "%.*s/%.12s", BANK_PATH_LENGTH, bank, file);
 }
 
 static FRESULT read_prefix(const char *path, void *bytes, UINT size, UINT file_size, UINT *record_size)
@@ -63,7 +64,7 @@ static FRESULT read_prefix(const char *path, void *bytes, UINT size, UINT file_s
 static FRESULT write_bytes(const char *path, const void *bytes, UINT size)
 {
     FIL file;
-    FRESULT result = f_open(&file, path, FA_CREATE_ALWAYS | FA_WRITE);
+    FRESULT result = f_open(&file, path, FA_CREATE_NEW | FA_WRITE);
     if (result != FR_OK) return result;
     UINT count = 0;
     result = f_write(&file, bytes, size, &count);
@@ -88,19 +89,6 @@ static FRESULT read_record(const char *path, const char *id, LxrComponentPreset 
     return FR_OK;
 }
 
-static FRESULT load_item(const char *id, const char *bank, unsigned item, LxrComponentPreset *preset)
-{
-    char path[PATH_CAPACITY];
-    item_path(bank, item, "CMP", path);
-    FRESULT result = read_record(path, id, preset);
-    if (!missing(result) && result != FR_INVALID_OBJECT) return result;
-
-    item_path(bank, item, "BAK", path);
-    FRESULT backup = read_record(path, id, preset);
-    if (!missing(backup)) return backup;
-    return missing(result) ? FR_NO_FILE : result;
-}
-
 static FRESULT check_type(const char *type, const char *id)
 {
     char path[PATH_CAPACITY], stored[ID_CAPACITY];
@@ -111,7 +99,7 @@ static FRESULT check_type(const char *type, const char *id)
     return memcmp(stored, id, size) ? FR_INVALID_OBJECT : FR_OK;
 }
 
-/* The directory uses an 8.3 hash alias. The marker reserves it for the full ID. */
+/* Install the identity only in a newly created type directory. */
 static FRESULT make_type(const char *type, const char *id)
 {
     FRESULT result = check_type(type, id);
@@ -119,7 +107,7 @@ static FRESULT make_type(const char *type, const char *id)
     result = f_mkdir(COMPONENT_ROOT);
     if (result != FR_OK && result != FR_EXIST) return result;
     result = f_mkdir(type);
-    if (result != FR_OK && result != FR_EXIST) return result;
+    if (result != FR_OK) return result == FR_EXIST ? FR_INVALID_OBJECT : result;
 
     char path[PATH_CAPACITY], staged[PATH_CAPACITY];
     snprintf(path, sizeof(path), "%.*s/TYPE.ID", TYPE_PATH_LENGTH, type);
@@ -129,24 +117,9 @@ static FRESULT make_type(const char *type, const char *id)
     return f_rename(staged, path);
 }
 
-static unsigned record_number(const FILINFO *entry)
+static FRESULT span(const char *type, const char *id, unsigned bank, unsigned *first, unsigned *end)
 {
-    const char *name = entry->fname;
-    if ((entry->fattrib & AM_DIR) || name[0] != 'P') return 0;
-
-    unsigned number = 0;
-    for (unsigned i = 1; i < 4; ++i) {
-        if (name[i] < '0' || name[i] > '9') return 0;
-        number = number * 10 + (unsigned)(name[i] - '0');
-    }
-    if (name[4] != '.' || (strcmp(name + 5, "CMP") && strcmp(name + 5, "BAK"))) return 0;
-    return number;
-}
-
-FRESULT lxr_component_bank_span(const char *id, unsigned bank, unsigned *first, unsigned *end)
-{
-    char type[PATH_CAPACITY], directory[PATH_CAPACITY];
-    if (!first || !end || bank >= LXR_COMPONENT_BANKS || !type_path(id, type)) return FR_INVALID_PARAMETER;
+    char directory[PATH_CAPACITY];
     bank_path(type, bank, directory);
     *first = *end = 0;
     FRESULT result = check_type(type, id);
@@ -160,7 +133,10 @@ FRESULT lxr_component_bank_span(const char *id, unsigned bank, unsigned *first, 
     unsigned lowest = LXR_COMPONENT_BANK_LIMIT + 1, highest = 0;
     FILINFO entry;
     while ((result = f_readdir(&dir, &entry)) == FR_OK && entry.fname[0]) {
-        unsigned number = record_number(&entry);
+        int role;
+        int slot = lxr_sd_record(entry.fname, LXR_SD_PRESET, &role);
+        if (slot < 0 || role == 2 || (entry.fattrib & AM_DIR)) continue;
+        unsigned number = (unsigned)slot;
         if (number && number < lowest) lowest = number;
         if (number > highest) highest = number;
     }
@@ -172,103 +148,171 @@ FRESULT lxr_component_bank_span(const char *id, unsigned bank, unsigned *first, 
     return FR_OK;
 }
 
+static int type_paths(const char *id, char named[PATH_CAPACITY], char legacy[PATH_CAPACITY])
+{
+    const char *name = lxr_component_folder(id);
+    if (!name || !legacy_path(id, legacy)) return 0;
+    snprintf(named, PATH_CAPACITY, COMPONENT_ROOT "/%s", name);
+    return 1;
+}
+
+FRESULT lxr_component_bank_span(const char *id, unsigned bank, unsigned *first, unsigned *end)
+{
+    char named[PATH_CAPACITY], legacy[PATH_CAPACITY];
+    unsigned other_first, other_end;
+    if (!first || !end || bank >= LXR_COMPONENT_BANKS || !type_paths(id, named, legacy))
+        return FR_INVALID_PARAMETER;
+    FRESULT result = span(named, id, bank, first, end);
+    if (result != FR_OK) return result;
+    result = span(legacy, id, bank, &other_first, &other_end);
+    if (result == FR_OK && other_end) {
+        if (!*end || other_first < *first) *first = other_first;
+        if (other_end > *end) *end = other_end;
+    }
+    return result;
+}
+
+/* Keep existing entries in their original type directory, including hashes. */
+static FRESULT resolve(const char *id, unsigned bank, unsigned item, char directory[PATH_CAPACITY],
+                       LxrSdFiles *files, int writing)
+{
+    char named[PATH_CAPACITY], legacy[PATH_CAPACITY];
+    if (bank >= LXR_COMPONENT_BANKS || item >= LXR_COMPONENT_BANK_LIMIT || !type_paths(id, named, legacy))
+        return FR_INVALID_PARAMETER;
+    bank_path(named, bank, directory);
+    for (unsigned side = 0; side < 2; ++side) {
+        const char *type = side ? legacy : named;
+        FILINFO info;
+        FRESULT result = f_stat(type, &info);
+        if (missing(result)) continue;
+        if (result != FR_OK) return result;
+        if (!(info.fattrib & AM_DIR)) return FR_INVALID_OBJECT;
+        result = check_type(type, id);
+        if (result != FR_OK) return missing(result) ? FR_INVALID_OBJECT : result;
+        char path[PATH_CAPACITY];
+        bank_path(type, bank, path);
+        LxrSdFiles found = {0};
+        result = lxr_sd_scan(path, LXR_SD_PRESET, item + 1, &found);
+        if (result != FR_OK) return result;
+        if (writing && found.pending) return FR_INVALID_OBJECT;
+        if (!found.live[0] && !found.backup[0]) continue;
+        if (files->live[0] || files->backup[0]) return LXR_SLOT_COLLISION;
+        *files = found;
+        strcpy(directory, path);
+    }
+    return FR_OK;
+}
+
+static FRESULT read_item(const char *id, unsigned bank, unsigned item, LxrComponentPreset *preset, char *name)
+{
+    char directory[PATH_CAPACITY], path[PATH_CAPACITY];
+    LxrSdFiles files = {0};
+    FRESULT result = resolve(id, bank, item, directory, &files, 0);
+    if (result != FR_OK) return result;
+    result = FR_NO_FILE;
+    for (unsigned i = 0; i < 2; ++i) {
+        const char *file = i ? files.backup : files.live;
+        if (!*file) continue;
+        item_path(directory, file, path);
+        if (preset) {
+            result = read_record(path, id, preset);
+        } else {
+            uint8_t header[LXR_COMPONENT_HEADER_SIZE];
+            UINT length = 0;
+            result = read_prefix(path, header, sizeof header, LXR_COMPONENT_WIRE_SIZE, &length);
+            if (result == FR_OK && ((length == LXR_COMPONENT_V1_SIZE) != (header[4] == 1) ||
+                                    !lxr_component_read_name(name, id, header))) result = FR_INVALID_OBJECT;
+        }
+        if (result == FR_OK) return FR_OK;
+        if (result != FR_INVALID_OBJECT && !missing(result)) return result;
+    }
+    return result;
+}
+
 FRESULT lxr_component_bank_load(const char *id, unsigned bank, unsigned item, LxrComponentPreset *preset)
 {
-    char type[PATH_CAPACITY], path[PATH_CAPACITY];
-    if (!preset || bank >= LXR_COMPONENT_BANKS || item >= LXR_COMPONENT_BANK_LIMIT || !type_path(id, type)) {
-        return FR_INVALID_PARAMETER;
-    }
-    bank_path(type, bank, path);
-    return load_item(id, path, item, preset);
+    return preset ? read_item(id, bank, item, preset, NULL) : FR_INVALID_PARAMETER;
 }
 
 FRESULT lxr_component_bank_name(const char *id, unsigned bank, unsigned item, char name[17])
 {
-    char type[PATH_CAPACITY], directory[PATH_CAPACITY], path[PATH_CAPACITY];
-    if (!name || bank >= LXR_COMPONENT_BANKS || item >= LXR_COMPONENT_BANK_LIMIT || !type_path(id, type)) {
-        return FR_INVALID_PARAMETER;
-    }
-    bank_path(type, bank, directory);
-    static const char *const extensions[] = {"CMP", "BAK"};
-    int corrupt = 0;
-    uint8_t header[LXR_COMPONENT_HEADER_SIZE];
-    for (unsigned i = 0; i < sizeof(extensions) / sizeof(*extensions); ++i) {
-        item_path(directory, item, extensions[i], path);
-        UINT length = 0;
-        FRESULT result = read_prefix(path, header, sizeof(header), LXR_COMPONENT_WIRE_SIZE, &length);
-        if (result == FR_OK) {
-            if ((length == LXR_COMPONENT_V1_SIZE) == (header[4] == 1) &&
-                lxr_component_read_name(name, id, header)) return FR_OK;
-            corrupt = 1;
-        } else if (result == FR_INVALID_OBJECT) {
-            corrupt = 1;
-        } else if (!missing(result)) return result;
-    }
-    return corrupt ? FR_INVALID_OBJECT : FR_NO_FILE;
-}
-
-static FRESULT record_status(const char *path)
-{
-    FILINFO entry;
-    FRESULT result = f_stat(path, &entry);
-    if (result == FR_OK && (entry.fattrib & AM_DIR)) return FR_INVALID_OBJECT;
-    return result;
-}
-
-static FRESULT install_record(const char *path, const char *staged, const char *backup, const char *id, int overwrite)
-{
-    FRESULT primary = record_status(path);
-    FRESULT previous = record_status(backup);
-    if (primary != FR_OK && !missing(primary)) return primary;
-    if (previous != FR_OK && !missing(previous)) return previous;
-    if (!overwrite && (primary == FR_OK || previous == FR_OK)) return FR_EXIST;
-    FRESULT result;
-
-    if (primary == FR_OK && previous == FR_OK) {
-        /* An interrupted save can leave the backup as the only usable copy. */
-        result = read_record(path, id, NULL);
-        if (result == FR_INVALID_OBJECT) {
-            result = f_unlink(path);
-            primary = FR_NO_FILE;
-        } else if (result == FR_OK) {
-            result = f_unlink(backup);
-            previous = FR_NO_FILE;
-        }
-        if (result != FR_OK) return result;
-    }
-    if (primary == FR_OK) {
-        result = f_rename(path, backup);
-        if (result != FR_OK) return result;
-        previous = FR_OK;
-    }
-    result = f_rename(staged, path);
-    if (previous == FR_OK) {
-        if (result == FR_OK) f_unlink(backup);
-        else f_rename(backup, path);
-    }
-    return result;
+    return name ? read_item(id, bank, item, NULL, name) : FR_INVALID_PARAMETER;
 }
 
 FRESULT lxr_component_bank_save(unsigned bank, unsigned item, const LxrComponentPreset *preset, int overwrite)
 {
-    char type[PATH_CAPACITY], path[PATH_CAPACITY];
-    if (!preset || bank >= LXR_COMPONENT_BANKS || item >= LXR_COMPONENT_BANK_LIMIT || !type_path(preset->id, type)) {
-        return FR_INVALID_PARAMETER;
-    }
+    if (!preset) return FR_INVALID_PARAMETER;
+    char directory[PATH_CAPACITY], record[PATH_CAPACITY], staged[PATH_CAPACITY];
+    char previous[PATH_CAPACITY], backup[PATH_CAPACITY], filename[13];
+    LxrSdFiles files = {0};
+    FRESULT result = resolve(preset->id, bank, item, directory, &files, 1);
+    if (result != FR_OK) return result;
+    if (!overwrite && (files.live[0] || files.backup[0])) return FR_EXIST;
     uint8_t bytes[LXR_COMPONENT_WIRE_SIZE];
     if (!lxr_component_encode(bytes, preset)) return FR_INVALID_OBJECT;
 
-    bank_path(type, bank, path);
-    FRESULT result = make_type(type, preset->id);
+    if (!files.live[0] && !files.backup[0]) {
+        char type[PATH_CAPACITY];
+        strcpy(type, directory);
+        *strrchr(type, '/') = 0;
+        result = make_type(type, preset->id);
+        if (result != FR_OK) return result;
+        result = f_mkdir(directory);
+        if (result != FR_OK && result != FR_EXIST) return result;
+    }
+    item_path(directory, files.live, previous);
+    item_path(directory, files.backup, backup);
+    /* Validate the original before risking its only rollback copy. */
+    LxrComponentPreset stored;
+    int valid = 0;
+    if (files.live[0]) {
+        result = read_record(previous, preset->id, &stored);
+        valid = result == FR_OK;
+        if (result != FR_OK && (result != FR_INVALID_OBJECT || !files.backup[0])) return result;
+    }
+    if (files.backup[0]) {
+        result = read_record(backup, preset->id, valid ? NULL : &stored);
+        if (result != FR_OK) return result;
+    }
+    lxr_sd_filename(filename, LXR_SD_PRESET, item + 1, preset->name);
+    if (valid || files.backup[0]) {
+        char leaf[13];
+        strcpy(leaf, valid ? files.live : files.backup);
+        lxr_sd_extension(leaf, ".CMP");
+        if (lxr_sd_keep_filename(LXR_SD_PRESET, item + 1, leaf, stored.name, preset->name))
+            strcpy(filename, leaf);
+    }
+    item_path(directory, filename, record);
+    strcpy(staged, record);
+    lxr_sd_extension(staged, ".NEW");
+    result = write_bytes(staged, bytes, sizeof bytes);
     if (result != FR_OK) return result;
-    result = f_mkdir(path);
-    if (result != FR_OK && result != FR_EXIST) return result;
+    result = read_record(staged, preset->id, NULL);
+    if (result != FR_OK) return result;
 
-    char record[PATH_CAPACITY], staged[PATH_CAPACITY], backup[PATH_CAPACITY];
-    item_path(path, item, "CMP", record);
-    item_path(path, item, "NEW", staged);
-    item_path(path, item, "BAK", backup);
-    result = write_bytes(staged, bytes, sizeof(bytes));
-    if (result != FR_OK) return result;
-    return install_record(record, staged, backup, preset->id, overwrite);
+    if (files.live[0]) {
+        if (files.backup[0]) {
+            if (!valid) {
+                result = f_unlink(previous);
+                if (result != FR_OK) return result;
+                files.live[0] = 0;
+            } else {
+                result = f_unlink(backup);
+                if (result != FR_OK) return result;
+            }
+        }
+        if (files.live[0]) {
+            strcpy(backup, previous);
+            lxr_sd_extension(backup, ".BAK");
+            result = f_rename(previous, backup);
+            if (result != FR_OK) return result;
+        }
+    }
+    result = f_rename(staged, record);
+    if (result != FR_OK) {
+        if (!files.live[0] || f_rename(backup, previous) == FR_OK) f_unlink(staged);
+        return result;
+    }
+    if (files.live[0] || files.backup[0]) return f_unlink(backup);
+    return FR_OK;
 }

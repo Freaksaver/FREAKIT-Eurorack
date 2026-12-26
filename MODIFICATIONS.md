@@ -1,6 +1,6 @@
 # FREAKIT modifications
 
-2026-12-25 — Adam Vandal / Freaksaver. Modified snapshot against Erica Synths e7523396af31add278cfaf5ecb34767ebeb4ca56.
+2026-12-26 — Adam Vandal / Freaksaver. Modified snapshot against Erica Synths e7523396af31add278cfaf5ecb34767ebeb4ca56.
 A = added, M = modified. Build scripts are restricted to application output.
 The original copyright notices remain in effect. See LICENSE and NOTICE.md.
 
@@ -25,8 +25,12 @@ A Core/Inc/Performance/Scenes.h
 A Core/Inc/Preset/AvSampleBrowser.h
 A Core/Inc/Preset/ComponentBank.h
 A Core/Inc/Preset/ComponentBrowser.h
+A Core/Inc/Preset/ComponentFolders.inc
 A Core/Inc/Preset/ComponentPreset.h
+A Core/Inc/Preset/KitFiles.h
 M Core/Inc/Preset/PresetManager.h
+A Core/Inc/Preset/SdFiles.h
+A Core/Inc/Preset/SdName.h
 M Core/Inc/Soundengine/DSPAudio/1PoleLp.h
 A Core/Inc/Soundengine/DSPAudio/AvClap.h
 A Core/Inc/Soundengine/DSPAudio/AvSample.h
@@ -84,6 +88,7 @@ A Core/Src/Preset/AvSampleBrowser.c
 A Core/Src/Preset/ComponentBank.c
 A Core/Src/Preset/ComponentBrowser.c
 A Core/Src/Preset/ComponentPreset.c
+A Core/Src/Preset/KitFiles.c
 M Core/Src/Preset/presetManager.c
 A Core/Src/Soundengine/AvDefaultKit.inc
 M Core/Src/Soundengine/DSPAudio/1PoleLp.c

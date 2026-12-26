@@ -13,6 +13,19 @@
 #include "Soundengine/DSPAudio/transientTables.h"
 #include "Soundengine/FxBus.h"
 
+const char *lxr_component_folder(const char *id)
+{
+    static const struct { const char *id, *folder; } names[] = {
+#define COMPONENT_FOLDER(key, name) {key, name},
+#include "Preset/ComponentFolders.inc"
+#undef COMPONENT_FOLDER
+    };
+    if (id)
+        for (unsigned i = 0; i < sizeof(names) / sizeof(*names); ++i)
+            if (!strncmp(id, names[i].id, sizeof(((LxrComponentPreset *)0)->id))) return names[i].folder;
+    return NULL;
+}
+
 enum {
     FX_KEY_OFFSET = 9,
     ASP_PRESET_KEY = 15,

@@ -416,42 +416,22 @@ adc_checkPots();
 //-----------------------
 
 sprintf(currentFolder, "/proj00");
-if(sd_card_ok)
-{
+    if (sd_card_ok && f_chdir(currentFolder) != FR_OK) {
+        preset_loadDefaultGlobals();
+    }
 
+    soundengine_init();
 
-
-
-	FRESULT res;
-	FILINFO fno;
-
-	res = f_stat(currentFolder, &fno);
-	if(res == FR_NO_FILE)
-	{
-		res = f_mkdir(currentFolder);
-		if(res == FR_OK)
-		{
-			f_chdir(currentFolder);
-		}
-	}
-	else
-	{
-		f_chdir(currentFolder);
-	}
-}
-
-	soundengine_init();
-
-	if(sd_card_ok)
-	{
-		if(!preset_loadGlobals())
+    if (sd_card_ok && f_chdir(currentFolder) == FR_OK)
+    {
+        if(!preset_loadGlobals())
 		{
 			lcd_clear();
 			lcd_home();
 			lcd_string(PSTR("glo.cfg error"));
 			lcd_setcursor(0,2);
 			lcd_string("Using defaults.");
-			preset_createGlobals();
+			preset_loadDefaultGlobals();
 			HAL_Delay(1000);
 
 		}

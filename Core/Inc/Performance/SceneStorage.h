@@ -13,7 +13,7 @@ const uint8_t *lxr_scene_reference_kit(void);
 void lxr_scene_commit(unsigned index, const LxrScene *scene);
 void lxr_scene_saved(const uint8_t *base);
 int lxr_kit_dirty(void);
-int lxr_kit_is_native(const char *path);
+FRESULT lxr_kit_stored_name(const char *path, char name[8], int *native);
 FRESULT lxr_kit_read(const char *path, uint8_t *kit, char *name, int activate);
 FRESULT lxr_kit_stage(const char *path, const uint8_t *kit, const char *name);
 FRESULT lxr_scene_copy(unsigned index);

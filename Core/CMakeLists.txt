@@ -68,6 +68,7 @@ add_library(lxr_preset OBJECT
     Src/Preset/ComponentPreset.c
     Src/Preset/AvSampleBrowser.c
     Src/Preset/ComponentBank.c
+    Src/Preset/KitFiles.c
     Src/Preset/ComponentBrowser.c
     Src/Preset/presetManager.c
     Src/Performance/SceneStorage.c

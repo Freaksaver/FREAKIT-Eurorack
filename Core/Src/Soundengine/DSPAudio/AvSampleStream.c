@@ -512,13 +512,12 @@ void diag_streams(DiagEvent *e, const uint8_t *kit)
 }
 #endif
 
-static void trigger(SampleVoice *voice, const uint8_t *kit, unsigned channel, unsigned hit)
+static void trigger(SampleVoice *voice, const uint8_t *p, unsigned channel, unsigned hit)
 {
     const int audition = preview && channel == previewVoice;
     const unsigned id = audition ? preview : bound[channel];
     if (!id || !(hit & 127u)) return;
     const SampleStart *sample = &starts[id-1];
-    const uint8_t *p = kit + PAR_RACK_VALUES + channel * 32;
     const unsigned end = (uint32_t)((uint64_t)sample->wave.frames*(p[ASP_END] & 127)/127);
     if (end <= sample->start) return;
     const int streaming = end - sample->start > PRIME * CHUNK;
@@ -546,10 +545,17 @@ static int readPCM(SampleVoice *voice, unsigned frame, int16_t *value)
     return 1;
 }
 
-void av_sample_render(const uint8_t *kit, unsigned channel, unsigned hit, float *out, unsigned count)
+#ifndef FREAKIT_DESKTOP_RACK
+static
+#endif
+void av_sample_render_slot(const uint8_t *p,unsigned channel,unsigned hit,float *out,unsigned count);
+void av_sample_render(const uint8_t *kit, unsigned channel, unsigned hit, float *out, unsigned count) {
+    av_sample_render_slot(hit ? kit+PAR_RACK_VALUES+channel*32 : NULL,channel,hit,out,count);
+}
+void av_sample_render_slot(const uint8_t *p,unsigned channel,unsigned hit,float *out,unsigned count)
 {
     SampleVoice *voice = &voices[channel];
-    if (hit) trigger(voice, kit, channel, hit);
+    if (hit) trigger(voice, p, channel, hit);
     unsigned n = 0;
     if (voice->active) {
         for (; n < count && voice->position < voice->end && voice->age < voice->duration; ++n) {

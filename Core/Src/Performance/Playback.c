@@ -51,6 +51,11 @@ typedef struct {
     unsigned v_writeBuffer;
     unsigned v_firstWord;
     uint64_t fxPreview, lastFxPreview;
+    unsigned previewSequence, audioSequence, auditionRevision;
+    uint8_t pendingSound[1 + sizeof(LxrComponentPreset)];
+    LxrComponentPreset audioSound;
+    unsigned soundSlot;
+    uint32_t auditionMask[MIDI_WORDS];
 } PlaybackHostState;
 LXR_HOST_STATE(PlaybackHostState, Playback, {
     0
@@ -75,6 +80,47 @@ int lxr_mac_preview_fx(const uint8_t *packet, unsigned size)
     }
     __atomic_store_n(&hostState()->fxPreview, packed, __ATOMIC_RELEASE);
     return 1;
+}
+
+/* Only the menu publishes. The audio thread keeps its last complete selection
+   when a menu change overlaps a render block. Disk access stays in Swift. */
+int lxr_mac_preview_sound(const uint8_t *packet, unsigned size)
+{
+    uint8_t selection[1 + sizeof(LxrComponentPreset)] = {0};
+    if (size) {
+        LxrComponentPreset preset;
+        if (!packet || size < 2 || packet[0] >= 6 ||
+            !lxr_component_decode(&preset, packet + 1, size - 1)) return 0;
+        selection[0] = packet[0] + 1;
+        memcpy(selection + 1, &preset, sizeof preset);
+    }
+    PlaybackHostState *state = hostState();
+    __atomic_add_fetch(&state->previewSequence, 1, __ATOMIC_SEQ_CST);
+    for (unsigned i = 0; i < sizeof selection; ++i)
+        __atomic_store_n(&state->pendingSound[i], selection[i], __ATOMIC_SEQ_CST);
+    __atomic_add_fetch(&state->previewSequence, 1, __ATOMIC_SEQ_CST);
+    return 1;
+}
+
+static int receiveSoundPreview(PlaybackHostState *state)
+{
+    unsigned sequence = __atomic_load_n(&state->previewSequence, __ATOMIC_SEQ_CST);
+    if ((sequence & 1u) || state->audioSequence == sequence) return 0;
+    uint8_t selection[sizeof state->pendingSound];
+    for (unsigned i = 0; i < sizeof selection; ++i)
+        selection[i] = __atomic_load_n(&state->pendingSound[i], __ATOMIC_SEQ_CST);
+    if (__atomic_load_n(&state->previewSequence, __ATOMIC_SEQ_CST) != sequence) return 0;
+    state->soundSlot = selection[0];
+    memcpy(&state->audioSound, selection + 1, sizeof state->audioSound);
+    state->audioSequence = sequence;
+    return 1;
+}
+
+// Both lookups run on the audio thread, after the preview has been applied.
+unsigned lxr_mac_audition_revision(void) { return hostState()->auditionRevision; }
+int lxr_mac_audition_masks(unsigned id)
+{
+    return id < MIDI_COUNT && (hostState()->auditionMask[id / 32] & (1u << (id % 32)));
 }
 
 #define buffers (hostState()->v_buffers)
@@ -202,8 +248,14 @@ void lxr_scene_prepare_with_overrides(const uint8_t *base, const LxrPlayScene *s
     int audition = 0;
 #ifdef LXR_HOST_INSTANCES
     const uint64_t packet = __atomic_load_n(&hostState()->fxPreview, __ATOMIC_ACQUIRE);
-    audition = packet != 0;
-    overridesChanged |= packet != hostState()->lastFxPreview;
+    int previewChanged = receiveSoundPreview(hostState());
+    previewChanged |= packet != hostState()->lastFxPreview;
+    audition = packet != 0 || hostState()->soundSlot != 0;
+    if (previewChanged) {
+        ++hostState()->auditionRevision;
+        memset(hostState()->auditionMask, 0, sizeof hostState()->auditionMask);
+    }
+    overridesChanged |= previewChanged;
     hostState()->lastFxPreview = packet;
 #endif
     const uint8_t *prior = lxr_scene_dsp_kit(base);
@@ -289,16 +341,28 @@ void lxr_scene_prepare_with_overrides(const uint8_t *base, const LxrPlayScene *s
 
 #ifdef LXR_HOST_INSTANCES
     const unsigned bus = (packet & 255) - 1, type = (packet >> 8) & 255;
-    if (audition && lxr_component_select_fx(next, bus, type)) {
+    uint32_t *mask = hostState()->auditionMask;
+    memset(mask, 0, sizeof hostState()->auditionMask);
+    if (hostState()->soundSlot) {
+        const unsigned slot = hostState()->soundSlot - 1;
+        if (lxr_component_apply(next, LXR_COMPONENT_SOUND, slot, &hostState()->audioSound)) {
+            uint16_t ids[LXR_COMPONENT_MAX_VALUES];
+            unsigned count = lxr_component_controls(next, LXR_COMPONENT_SOUND, slot, ids);
+            for (unsigned i = 0; i < count; ++i)
+                if (ids[i] < MIDI_COUNT) mask[ids[i]/32] |= 1u << (ids[i]%32);
+        }
+    }
+    if (packet && lxr_component_select_fx(next, bus, type)) {
         const FxModule *fx = FxBus_module(type);
         unsigned id = FxKit_busId(bus, PAR_FX_TYPE);
-        if (id < MIDI_COUNT) needed[id / 32] |= 1u << (id % 32);
+        if (id < MIDI_COUNT) mask[id / 32] |= 1u << (id % 32);
         for (unsigned i = 0; i < FX_MODULE_MAX_CONTROLS && fx->controls[i].id; ++i) {
             id = FxKit_busId(bus, fx->controls[i].id);
             next[id] = (uint8_t)(packet >> (16 + 8*i));
-            if (id < MIDI_COUNT) needed[id / 32] |= 1u << (id % 32);
+            if (id < MIDI_COUNT) mask[id / 32] |= 1u << (id % 32);
         }
     }
+    for (unsigned i = 0; i < MIDI_WORDS; ++i) needed[i] |= mask[i];
 #endif
     /* Bound setter traffic per audio block. Keep deferred parameters at their
        previous effective value until the existing DSP setter has run. */

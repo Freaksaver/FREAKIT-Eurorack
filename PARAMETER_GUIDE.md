@@ -1,6 +1,6 @@
 # FREAKIT · Parameter Guide
 
-FREAKIT Eurorack · Firmware 1.0.1 Public Beta 1
+FREAKIT Eurorack · Firmware 1.0.1 Public Beta 4
 
 FREAKIT is still in development. Features and controls may change over time.
 
@@ -303,7 +303,7 @@ When Save Kit shows Replace Kit N?, press DATA to confirm or turn it to cancel. 
 
 ### Hold SAVE/LOAD or DATA · Presets
 
-In EDIT, browse presets for the selected instrument. Choose ACP for Clap presets or ASN for Snare. Blended Clap/Snare presets are incompatible. In Send FX, hold for the current effect or choose Load FX to select the type first. Select bank A–H and preset 1–999. DATA accepts the preview and EDIT cancels it. Tap SAVE/LOAD to return to banks and again for FX type. Presets in /FKPRESET load as LXCP 1 or 2 and save as LXCP 2.
+Kits use PROJ00/65-DIRT1.SND. Sound and Send FX presets use FKPRESET/KICK/A/023-DEEP.CMP or the matching effect folder. Older P023.CMP files and hashed folders still load. The display uses the stored name. A save keeps the filename unless you change the stored name. Slot conflict means two files share one position.
 
 ### SHIFT + SAVE/LOAD → Config
 

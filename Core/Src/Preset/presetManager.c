@@ -39,12 +39,12 @@
 #include "Performance/Playback.h"
 #include "Performance/SceneStorage.h"
 #include "Preset/ComponentBrowser.h"
+#include "Preset/KitFiles.h"
 
 static uint8_t presetKitPresent[NUM_KIT_SLOTS];
 #ifdef LXR_EMBEDDED_DEMO
 static uint8_t demoKitActive;
 #endif
-static FRESULT preset_findKitFile(char *filename, uint8_t presetNr);
 #endif
 
 FRESULT preset_savePatternSD(uint8_t presetNr);
@@ -340,8 +340,11 @@ static FRESULT readSlot(uint8_t slot, int activate)
 {
     if (slot >= NUM_KIT_SLOTS) return FR_INVALID_PARAMETER;
     char path[13];
-    FRESULT r = preset_findKitFile(path, slot);
-    if (r == FR_NO_FILE && !presetKitPresent[slot]) {
+    FRESULT r = f_chdir(currentFolder);
+    if (r == FR_NO_PATH) r = FR_NO_FILE;
+    else if (r == FR_OK) r = lxr_kit_find(slot, path);
+    if (r == FR_NO_FILE) {
+        presetKitPresent[slot] = 0;
         preset_initKitSlot(slot);
         if (activate) lxr_scene_activate(mainParameters[slot]);
         return FR_OK;
@@ -361,8 +364,7 @@ FRESULT preset_loadDrumsetRam(uint8_t presetNr, uint8_t isMorph, uint8_t sendImm
 #if LXR_CPU_PROFILE
         diag_kit_loading();
 #endif
-        FRESULT r = f_chdir(currentFolder);
-        if (r == FR_OK) r = readSlot(presetNr, 1);
+        FRESULT r = readSlot(presetNr, 1);
         if (r != FR_OK) return r;
         lxr_random_device_reset();
         lxr_scene_clear_playback();
@@ -413,90 +415,20 @@ static FRESULT checkFxSave(uint8_t presetNr, const uint8_t *kit)
 }
 
 #else
-static void preset_kitExtension(char *path, const char *extension)
-{
-	strcpy(strrchr(path, '.'), extension);
-}
-
-static FRESULT preset_findKitFile(char *filename, uint8_t presetNr)
-{
-	FRESULT res = preset_makeFileNameLoad(filename, presetNr, FEXT_SOUND);
-	if (res != FR_NO_FILE) return res;
-
-	preset_makeFileNameOld(filename, presetNr, FEXT_SOUND);
-	res = f_stat(filename, NULL);
-	if (res != FR_NO_FILE) return res;
-
-	res = preset_makeFileNameLoad(filename, presetNr, FEXT_KIT_BACKUP);
-	if (res != FR_NO_FILE) return res;
-
-	preset_makeFileNameOld(filename, presetNr, FEXT_KIT_BACKUP);
-	return f_stat(filename, NULL);
-}
-
-/* Keep original SD data outside the slot search. Never replace an earlier archive. */
-static FRESULT archiveKit(const char *file)
-{
-    char path[13];
-    strcpy(path, file);
-    preset_kitExtension(path, ".ORG");
-    for (unsigned i = 0; i < 100; ++i) {
-        if (i) {
-            char *ext = strrchr(path, '.');
-            ext[1] = 'O';
-            ext[2] = '0' + i / 10;
-            ext[3] = '0' + i % 10;
-        }
-        FRESULT r = f_stat(path, NULL);
-        if (r == FR_NO_FILE) return f_rename(file, path);
-        if (r != FR_OK) return r;
-    }
-    return FR_DENIED;
-}
-
 FRESULT preset_savePanelKit(uint8_t presetNr, char name[8], uint8_t confirmed)
 {
     if (presetNr >= NUM_KIT_SLOTS) return FR_INVALID_PARAMETER;
     if (lxr_random_device_busy()) return FR_LOCKED;
-    char previous[13], filename[13], pending[13], backup[13];
     FRESULT res = f_chdir(currentFolder);
-    if (res != FR_OK) return res;
-    res = preset_findKitFile(previous, presetNr);
-    if (res != FR_OK && res != FR_NO_FILE) return res;
-    const int occupied = res == FR_OK;
-    int recovered = 0, protect = 0;
-    if (occupied) {
-        if (!confirmed) return FR_EXIST;
-        strcpy(backup, previous);
-        preset_kitExtension(backup, ".KBK");
-        recovered = !strcasecmp(previous, backup);
-        /* A working backup may be the only copy after an interrupted save. */
-        protect = recovered || !lxr_kit_is_native(previous);
+    if (res == FR_NO_PATH) {
+        res = f_mkdir(currentFolder);
+        if (res == FR_OK) res = f_chdir(currentFolder);
     }
-    preset_makeFileNameSave(filename, presetNr, FEXT_SOUND, name);
-    strcpy(pending, filename);
-    preset_kitExtension(pending, ".KNE");
+    if (res != FR_OK) return res;
     uint8_t saved[END_OF_SOUND_PARAMETERS];
     memcpy(saved, activeParameters, sizeof saved);
-    res = lxr_kit_stage(pending, saved, name);
+    res = lxr_kit_store(presetNr, saved, name, confirmed);
     if (res != FR_OK) return res;
-    if (occupied && !recovered) {
-        res = f_stat(backup, NULL);
-        if (res == FR_OK) res = archiveKit(backup);
-        if (res != FR_OK && res != FR_NO_FILE) return res;
-        res = f_rename(previous, backup);
-        if (res != FR_OK) return res;
-    }
-    res = f_rename(pending, filename);
-    if (res != FR_OK) {
-        if (occupied && !recovered) f_rename(backup, previous);
-        return res;
-    }
-    /* The verified replacement is live. Failed cleanup leaves a recoverable KBK. */
-    if (occupied) {
-        if (protect) archiveKit(backup);
-        else f_unlink(backup);
-    }
     presetKitPresent[presetNr] = 1;
     memmove(savefileNames[presetNr][KIT_NAMES], name, 8);
     memcpy(mainParameters[presetNr], saved, sizeof saved);
@@ -569,7 +501,17 @@ FRESULT preset_saveDrumsetSD(uint8_t presetNr)
 FRESULT preset_saveGlobals()
 {
 #if USE_SD_CARD
-	FRESULT res = f_open((FIL *)&SDFile, "glo.cfg", FA_CREATE_ALWAYS | FA_WRITE);
+	#if EURORACK_MODULE
+    FRESULT res = f_chdir(currentFolder);
+    if (res == FR_NO_PATH) {
+        res = f_mkdir(currentFolder);
+        if (res == FR_OK) res = f_chdir(currentFolder);
+    }
+    if (res != FR_OK) return res;
+#else
+    FRESULT res;
+#endif
+    res = f_open((FIL *)&SDFile, "glo.cfg", FA_CREATE_ALWAYS | FA_WRITE);
 	if (res != FR_OK) return res;
 	UINT written = 0;
 	const UINT size = NUM_PARAMS - PAR_BEGINNING_OF_GLOBALS;
@@ -750,7 +692,7 @@ FRESULT preset_loadDrumsetSD(uint8_t presetNr)
     if (r != FR_OK && presetNr < NUM_KIT_SLOTS) {
         preset_initKitSlot(presetNr);
         presetKitPresent[presetNr] = 1;
-        memcpy(savefileNames[presetNr][KIT_NAMES], "Invalid", 8);
+        memcpy(savefileNames[presetNr][KIT_NAMES], r == LXR_SLOT_COLLISION ? "Conflict" : "Invalid", 8);
     }
     return r;
 }

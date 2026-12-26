@@ -2,7 +2,7 @@
 #ifndef LXR_COMPONENT_BANK_H
 #define LXR_COMPONENT_BANK_H
 
-#include "ff.h"
+#include "Preset/SdFiles.h"
 #include "Preset/ComponentPreset.h"
 
 /* Bank and item indices are zero-based. Call from the foreground only. */

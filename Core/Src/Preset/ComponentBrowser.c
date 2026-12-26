@@ -156,7 +156,8 @@ static void move_to_item(unsigned item)
     browser.pending = browser.itemAvailable = result == FR_OK;
     browser.moved = HAL_GetTick();
     if (result == FR_OK) recent[browser.kind][browser.key] = (Position){item, browser.bank};
-    else if (!slot_missing(result)) browser.status = result == FR_INVALID_OBJECT ? "Preset invalid" : "SD read error";
+    else if (!slot_missing(result)) browser.status = result == LXR_SLOT_COLLISION ? "Slot conflict" :
+        result == FR_INVALID_OBJECT ? "Preset invalid" : "SD read error";
 }
 
 static int read_bank_span(unsigned *first)
@@ -193,7 +194,8 @@ static void select_save_slot(unsigned item)
     disk_begin();
     const FRESULT result = lxr_component_bank_name(browser.saved.id, browser.bank, item, browser.name);
     disk_end();
-    browser.saveOccupied = result == FR_OK || result == FR_INVALID_OBJECT;
+    browser.saveOccupied = result == FR_OK;
+    if (result == LXR_SLOT_COLLISION) { browser.status = "Slot conflict"; return; }
     if (!browser.saveOccupied && !slot_missing(result)) browser.status = "SD read error";
 }
 
@@ -202,9 +204,9 @@ static void begin_name(void)
     if (!browser.name[0]) memcpy(browser.name, "PRESET  ", NAME_OK + 1);
     else {
         const size_t length = strlen(browser.name);
-        for (unsigned i = 0; i < NAME_OK; ++i)
-            browser.name[i] = i < length ? menu_saveNameGlyph(menu_saveNameGlyphIndex(browser.name[i])) : ' ';
-        browser.name[NAME_OK] = 0;
+        for (unsigned i = (unsigned)length; i < NAME_OK; ++i) browser.name[i] = ' ';
+        /* Preserve an imported longer name when the visible prefix is unchanged. */
+        if (length <= NAME_OK) browser.name[NAME_OK] = 0;
     }
     memset(browser.namePots, 0, sizeof(browser.namePots));
     browser.nameCursor = browser.nameEditing = 0;
@@ -326,7 +328,7 @@ static void save_preset(int overwrite)
         browser.saveOccupied = 1;
         browser.page = OVERWRITE;
     } else {
-        browser.status = "SD write error";
+        browser.status = result == LXR_SLOT_COLLISION ? "Slot conflict" : "SD write error";
         browser.page = NAME;
     }
 }
@@ -335,7 +337,7 @@ static void finish_name(void)
 {
     char *name = browser.saved.name;
     memcpy(name, browser.name, sizeof(browser.saved.name));
-    unsigned length = NAME_OK;
+    unsigned length = (unsigned)strlen(name);
     while (length && name[length - 1] == ' ') --length;
     name[length] = 0;
     if (!length) {
@@ -382,6 +384,7 @@ static int move_name_cursor(int increment)
 
 static void step_name_character(int increment)
 {
+    browser.name[NAME_OK] = 0;
     char *value = &browser.name[browser.nameCursor];
     *value = menu_saveNameGlyph(menu_stepSaveNameGlyph(menu_saveNameGlyphIndex(*value), increment));
     browser.status = NULL;
@@ -393,6 +396,7 @@ int lxr_component_browser_name_knob(unsigned pot, int increment)
     browser.namePots[pot] = limit_position(browser.namePots[pot], increment, 128);
     uint8_t glyph = menu_saveNameGlyphIndex(browser.name[browser.nameCursor]);
     const unsigned next = menu_saveNameKnob(browser.nameCursor, &glyph, pot, browser.namePots[pot]);
+    browser.name[NAME_OK] = 0;
     browser.name[browser.nameCursor] = menu_saveNameGlyph(glyph);
     browser.nameCursor = next;
     browser.status = NULL;
@@ -506,8 +510,10 @@ void lxr_component_browser_lines(char first[17], char second[17])
     }
     case SAVE_SLOT:
         save_title(first);
-        snprintf(second, 17, "[%3u]%-11.11s", (browser.saveItem + 1u) % 1000,
-                 browser.name[0] ? browser.name : browser.saveOccupied ? "Invalid" : "Empty");
+        if (browser.name[0]) {
+            snprintf(first, 17, "Save %c %03u", 'A' + browser.bank, (browser.saveItem + 1u) % 1000);
+            snprintf(second, 17, "%s", browser.name);
+        } else snprintf(second, 17, "[%03u] Empty", (browser.saveItem + 1u) % 1000);
         break;
     case NAME:
         save_title(first);
@@ -528,5 +534,10 @@ void lxr_component_browser_lines(char first[17], char second[17])
         break;
     default: break;
     }
-    if (browser.status) snprintf(first, 17, "%s", browser.status);
+    if (browser.status) {
+        snprintf(first, 17, "%s", browser.status);
+        if (browser.page == LIST || browser.page == SAVE_SLOT)
+            snprintf(second, 17, "Bank %c / %03u", 'A' + browser.bank,
+                     (unsigned)(browser.page == LIST ? browser.item : browser.saveItem) + 1);
+    }
 }

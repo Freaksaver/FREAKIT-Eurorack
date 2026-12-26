@@ -24,6 +24,8 @@ typedef struct LxrComponentPreset {
     uint8_t count, values[LXR_COMPONENT_MAX_VALUES];
 } LxrComponentPreset;
 
+const char *lxr_component_folder(const char *id);
+
 /* Kits contain END_OF_SOUND_PARAMETERS bytes. Slots are zero-based. */
 /* Select the algorithm on a scratch kit before reading its preset. Leave the send mixer untouched. */
 int lxr_component_select_fx(uint8_t *kit, unsigned slot, unsigned type);

@@ -28,6 +28,9 @@ void av_sample_preview(unsigned voice, const char *name);
 void av_sample_cancel_preview(void);
 int av_sample_heard(unsigned voice, const char *name);
 void av_sample_reset_voice(unsigned voice);
+#ifdef FREAKIT_DESKTOP_RACK
+void av_sample_render_slot(const uint8_t *p,unsigned channel,unsigned hit,float *out,unsigned count);
+#endif
 void av_sample_render(const uint8_t *kit, unsigned voice, unsigned hit, float *out, unsigned count);
 AvSampleResult av_sample_host_load(const uint8_t *kit, const char *name);
 void av_sample_host_sync(const uint8_t *kit);

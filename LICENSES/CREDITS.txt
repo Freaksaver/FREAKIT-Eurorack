@@ -1,4 +1,4 @@
-FREAKIT modifications by Adam Vandal / Freaksaver, 2026-12-25.
+FREAKIT modifications by Adam Vandal / Freaksaver, 2026-12-26.
 Based on Erica Synths Eurorack firmware. See NOTICE.md and LICENSE.
 AV Hi-Hat uses HH1.wav and HH2.wav recorded by Adam Vandal / Freaksaver.
 InitKit comes from Core/Src/Preset/initKit.c, copyright 2012-2026 Erica Synths.

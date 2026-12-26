@@ -49,6 +49,7 @@
 #if EURORACK_MODULE
 #include "Performance/Runtime.h"
 #include "Performance/SceneStorage.h"
+#include "Preset/SdFiles.h"
 #endif
 
 
@@ -4059,6 +4060,9 @@ void menu_showSdError(uint8_t res)
 
 		case FR_DENIED:
 			lcd_string("SD write denied");
+            break;
+        case LXR_SLOT_COLLISION:
+            lcd_string("Slot conflict");
             break;
         case LXR_KIT_LIMIT:
 #ifdef FREAKIT_EURO_STANDARD
