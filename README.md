@@ -12,9 +12,10 @@ FREAKIT is experimental firmware. Install and use it at your own risk. If you re
 2. Unzip the FREAKIT firmware download.
 3. Open `SD_CARD`. Copy its contents to an empty FAT32 SD card.
 
-Copy the two folders and the update file directly onto the card.
+Copy the three folders and the update file directly onto the card.
 
 - `PROJ00` · Original LXR Eurorack kits and a FREAKIT kit.
+- `FKPRESET` · Empty folder for sound and Send FX presets. Keep your existing presets when updating.
 - `SAMPLES` · Add your WAV samples here.
 - `LXRE_FREAKIT_Eurorack_1.0.1_Public_Beta_4.img` · FREAKIT firmware update.
 
