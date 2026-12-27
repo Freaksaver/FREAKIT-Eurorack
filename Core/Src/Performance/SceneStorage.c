@@ -92,12 +92,19 @@ static FRESULT readWire(const char *path, UINT *n)
     return *n == size ? closed : FR_DISK_ERR;
 }
 
+static int requiresDocument(const char *path)
+{
+    const char *ext = strrchr(path, '.');
+    return ext && lxr_sd_equal(ext, ".FKT");
+}
+
 FRESULT lxr_kit_stored_name(const char *path, char name[8], int *native)
 {
     UINT n = 0;
     FRESULT result = readWire(path, &n);
     if (result != FR_OK) return result;
     *native = lxr_kit_validate(wire, n) != 0;
+    if (!*native && requiresDocument(path)) return FR_INVALID_OBJECT;
     memcpy(name, wire + (*native ? 8 : 0), 8);
     return FR_OK;
 }
@@ -109,6 +116,7 @@ FRESULT lxr_kit_read(const char *path, uint8_t *kit, char *name, int activate)
     if (r != FR_OK) return r;
     const size_t base = lxr_kit_validate(wire, n);
     if (!base) {
+        if (requiresDocument(path)) return FR_INVALID_OBJECT;
         /* Factory Eurorack files end before the CV matrix (8 + 247 bytes).
            Later raw kits include the matrix or a tagged LXR1 extension. */
         const unsigned payload = n - 8;

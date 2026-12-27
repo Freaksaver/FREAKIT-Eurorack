@@ -13,7 +13,7 @@ endif()
 
 option(FREAKIT_EURO_STANDARD "Build the six-voice, two-send Standard edition" OFF)
 # Standard uses major.minor.patch.beta, independent of the earlier test series.
-set(FREAKIT_STANDARD_VERSION 1.0.1.4)
+set(FREAKIT_STANDARD_VERSION 1.0.1.5)
 if(FREAKIT_EURO_STANDARD)
     project(LXR_V2_STM32F765_Eurorack VERSION ${FREAKIT_STANDARD_VERSION}
         DESCRIPTION "FREAKIT Eurorack" LANGUAGES C CXX ASM)

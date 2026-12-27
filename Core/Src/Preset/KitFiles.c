@@ -51,7 +51,7 @@ FRESULT lxr_kit_store(unsigned slot, const uint8_t *kit, const char name[8], int
         if (result != FR_OK) return result;
         protect = !files.live[0] || !native;
         strcpy(leaf, original);
-        lxr_sd_extension(leaf, ".SND");
+        lxr_sd_extension(leaf, ".FKT");
         if (lxr_sd_keep_filename(LXR_SD_KIT, slot, leaf, stored, name)) strcpy(filename, leaf);
     }
     strcpy(pending, filename);

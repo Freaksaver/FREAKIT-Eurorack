@@ -34,7 +34,8 @@ static inline int lxr_sd_short_char(char c)
 static inline int lxr_sd_slot(const char *file, LxrSdKind kind)
 {
     const char *dot = strrchr(file, '.');
-    if (!dot || dot - file > 8 || !lxr_sd_equal(dot, kind == LXR_SD_KIT ? ".SND" : ".CMP")) return -1;
+    if (!dot || dot - file > 8 || (kind == LXR_SD_KIT ?
+        !lxr_sd_equal(dot, ".SND") && !lxr_sd_equal(dot, ".FKT") : !lxr_sd_equal(dot, ".CMP"))) return -1;
     const int old = lxr_sd_upper(*file) == 'P';
     const char *p = file + old;
     unsigned number = 0, digits = 0;
@@ -76,7 +77,7 @@ static inline int lxr_sd_filename(char out[13], LxrSdKind kind, unsigned slot, c
     for (unsigned i = digits; i; --i) { out[i-1] = '0' + slot % 10; slot /= 10; }
     out[digits] = '-';
     for (unsigned i = 0; i < count; ++i) out[digits+1+i] = lxr_sd_upper(letters[i]);
-    strcpy(out + digits + 1 + count, kind == LXR_SD_KIT ? ".SND" : ".CMP");
+    strcpy(out + digits + 1 + count, kind == LXR_SD_KIT ? ".FKT" : ".CMP");
     return 1;
 }
 
@@ -86,7 +87,8 @@ static inline int lxr_sd_keep_filename(LxrSdKind kind, unsigned slot, const char
                                        const char *stored, const char *incoming)
 {
     if (!leaf || !stored || !incoming || lxr_sd_slot(leaf, kind) != (int)slot ||
-        lxr_sd_upper(*leaf) == 'P') return 0;
+        lxr_sd_upper(*leaf) == 'P' ||
+        (kind == LXR_SD_KIT && !lxr_sd_equal(strrchr(leaf, '.'), ".FKT"))) return 0;
     const unsigned limit = kind == LXR_SD_KIT ? 8 : 16;
     unsigned a = 0, b = 0;
     while (a < limit && stored[a]) ++a;

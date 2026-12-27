@@ -1,8 +1,14 @@
-# FREAKIT Eurorack 1.0.1 Public Beta 4
+# FREAKIT Eurorack 1.0.1 Public Beta 5
 
 For the Erica Synths LXR DRUM Eurorack module (STM32F765VG). This independent firmware by Adam Vandal / Freaksaver adds six AV instruments, SD sample streaming, two Send FX buses, Master FX, ducking and seven scenes per kit.
 
-The slot number selects the kit or preset. The module displays the name saved inside the file. Renaming 023-DEEP.CMP to 023-BOOM.CMP in Finder keeps Deep Kick on the display. Saving with the same name preserves the filename. Changing the name on the module generates a new abbreviation. P023.CMP and older hashed folders still load. Keep TYPE.ID in place. If two files occupy a slot, move one to a free number before saving.
+The slot number selects the kit or preset. The module displays the name saved inside the file. Renaming 023-DEEP.CMP to 023-BOOM.CMP in Finder keeps Deep Kick on the display. Saving with the same name normally preserves the filename. Changing the name on the module generates a new abbreviation. P023.CMP and older hashed folders still load. Keep TYPE.ID in place. If two files occupy a slot, move one to a free number before saving.
+
+**Public Beta 5** · Hardware testing is pending. Use Freakit Editor 1.51.175 or later for project transfers.
+
+FREAKIT now saves kits as .FKT. Original LXR Eurorack kits stay in .SND format. Beta 5 reads both, including older FREAKIT .SND kits. Save those kits again or export a fresh project to convert them. Use only one file per slot. Do not rename .FKT to .SND or use older FREAKIT .SND files with the original firmware. When updating a card, check slot 64 before copying 64-INIT.FKT.
+
+Sound presets now use LXCP 3. Older sounds still load. Send FX uses LXCP 2. AV Sample envelopes follow Start and End, and Pitch Decay reaches 2 seconds.
 
 ## Prepare the card
 
@@ -17,14 +23,14 @@ Copy the three folders and the update file directly onto the card.
 - `PROJ00` · Original LXR Eurorack kits and a FREAKIT kit.
 - `FKPRESET` · Empty folder for sound and Send FX presets. Keep your existing presets when updating.
 - `SAMPLES` · Add your WAV samples here.
-- `LXRE_FREAKIT_Eurorack_1.0.1_Public_Beta_4.img` · FREAKIT firmware update.
+- `LXRE_FREAKIT_Eurorack_1.0.1_Public_Beta_5.img` · FREAKIT firmware update.
 
 ## Install on the module
 
 1. Turn the module off and insert the card.
 2. Hold **DATA** while turning it on. Release at **LXR Updater**.
 3. Keep the power on and the card inserted until **Update OK!** appears.
-4. Restart if prompted. Look for `FREAKIT Eurorack` and `1.0.1 Public B4`.
+4. Restart if prompted. Look for `FREAKIT Eurorack` and `1.0.1 Public B5`.
 
 ## Return to the original firmware
 

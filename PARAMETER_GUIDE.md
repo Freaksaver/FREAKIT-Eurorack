@@ -1,6 +1,6 @@
 # FREAKIT · Parameter Guide
 
-FREAKIT Eurorack · Firmware 1.0.1 Public Beta 4
+FREAKIT Eurorack · Firmware 1.0.1 Public Beta 5
 
 FREAKIT is still in development. Features and controls may change over time.
 
@@ -14,7 +14,8 @@ FREAKIT is still in development. Features and controls may change over time.
 - Ducking controlled by triggers or CV
 - Seven scenes per kit with CV-controlled morphing
 - Voice and kit randomization with undo
-- Quick sound and FX preset browsing with live audition
+- LXCP 3 sound presets include voice mix and modulation. Live sound and FX previews
+- FREAKIT saves .FKT kits and reads .FKT and .SND files in the same project
 - Original LXR Eurorack kit support. Original kits are automatically backed up when overwritten, so you can restore them if you switch back to the original firmware.
 
 This guide lists the original LXR instruments by name only.
@@ -97,13 +98,13 @@ On voice 6, CL HH and OP HH play closed and open hits. An unmuted open hit wins 
 
 ### ASP · AV Sample
 
-OSC → WAV → DATA opens /SAMPLES. Press DATA to accept the preview or EDIT to cancel. Use 8.3 filenames and 44.1 or 48 kHz WAV files (16/24-bit PCM or 32-bit float). Stereo is mixed to mono. Assign one AV Sample to any of voices 1–5.
+Attack and Decay follow the Start–End range. Decay 127 plays the full tail.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
 | **OSC** | `WAV` Sample browser | `coa` Pitch, center 64 | `Sta` Start | `End` End |
 | **AEG** | `atk` Attack | `dec` Decay | – | – |
-| **MOD** | `mod` Pitch amount, center 64 | `dec` Pitch decay | – | – |
+| **MOD** | `mod` Pitch amount, center 64 | `dec` Pitch decay up to 2 s | – | – |
 | **FM** | – | – | – | – |
 | **CLICK** | – | – | – | – |
 
@@ -303,7 +304,11 @@ When Save Kit shows Replace Kit N?, press DATA to confirm or turn it to cancel. 
 
 ### Hold SAVE/LOAD or DATA · Presets
 
-Kits use PROJ00/65-DIRT1.SND. Sound and Send FX presets use FKPRESET/KICK/A/023-DEEP.CMP or the matching effect folder. Older P023.CMP files and hashed folders still load. The display uses the stored name. A save keeps the filename unless you change the stored name. Slot conflict means two files share one position.
+In EDIT, browse presets for the selected instrument. Choose ACP for Clap presets or ASN for Snare. Blended Clap/Snare presets are incompatible. In Send FX, hold for the current effect or choose Load FX to select the type first. Select bank A–H and preset 001–999. DATA accepts the preview and EDIT cancels it. Tap SAVE/LOAD to return to banks and again for FX type.
+
+- Save Sound (LXCP 3) stores the engine, Volume, Pan, S. rate, mixer Drive, velocity settings, Pitch CV and all three MOD rows. Output, send levels, DCK, shared LFOs and FX stay in the kit. Send FX uses LXCP 2.
+
+PROJ00/65-DIRT1.FKT is a FREAKIT kit. Original .SND and older FREAKIT .SND kits load too. Saving writes .FKT. Use one file per slot. Sound and Send FX presets use FKPRESET/KICK/A/023-DEEP.CMP or the matching effect folder. Older P023.CMP files and hashed folders still load. The display uses the stored name.
 
 ### SHIFT + SAVE/LOAD → Config
 

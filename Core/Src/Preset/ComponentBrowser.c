@@ -29,7 +29,7 @@ static struct {
     enum BrowserPage page;
     LxrComponentKind kind;
     uint8_t slot, fxType, key, bank, heardBank, nameCursor, saving, pending, previewing;
-    uint8_t nameEditing, namePots[3], itemAvailable, saveOccupied;
+    uint8_t nameEditing, namePots[3], itemAvailable, saveOccupied, previewEdit;
     uint16_t item, count, heardItem, saveItem;
     uint32_t moved;
     const char *status;
@@ -95,6 +95,19 @@ static void apply_legacy_parameters(int audition)
     }
 }
 
+static void set_preview_controls(const uint8_t *kit, int hasEdit)
+{
+    uint16_t ids[LXR_COMPONENT_MAX_CONTROLS];
+    unsigned count = lxr_component_controls(kit, browser.kind, browser.slot, ids);
+    if (browser.kind == LXR_COMPONENT_SOUND && !hasEdit) count -= LXR_COMPONENT_EDIT_SIZE;
+    memset(browser.parameters, 0, sizeof(browser.parameters));
+    for (unsigned i = 0; i < count; ++i)
+        browser.parameters[ids[i] / 8] |= 1u << (ids[i] % 8);
+    if (browser.kind == LXR_COMPONENT_FX && browser.slot == 0)
+        browser.parameters[PAR_FX_TYPE / 8] |= 1u << (PAR_FX_TYPE % 8);
+    browser.previewEdit = hasEdit;
+}
+
 static int apply_preview(const LxrComponentPreset *preset)
 {
     uint8_t candidate[END_OF_SOUND_PARAMETERS];
@@ -114,10 +127,14 @@ static int apply_preview(const LxrComponentPreset *preset)
             browser.changed[i / 8] |= bit;
         }
     }
+    /* A legacy audition leaves the kit's mix and modulation under scene control.
+       Restore the previous EDIT values before releasing their preview mask. */
+    if (preset->hasEdit && !browser.previewEdit) set_preview_controls(candidate, 1);
     memcpy(activeParameters, candidate, sizeof(candidate));
+    apply_legacy_parameters(1);
+    if (!preset->hasEdit && browser.previewEdit) set_preview_controls(candidate, 0);
     browser.previewing = 1;
     ++previewRevision;
-    apply_legacy_parameters(1);
     return 1;
 }
 
@@ -235,15 +252,9 @@ static int open_banks(LxrComponentKind kind, unsigned slot, int saving, int quic
     browser.status = NULL;
     browser.bank = recent[kind][key].bank;
     memset(browser.changed, 0, sizeof(browser.changed));
-    memset(browser.parameters, 0, sizeof(browser.parameters));
-    uint16_t ids[LXR_COMPONENT_MAX_VALUES];
-    const unsigned count = lxr_component_controls(source, kind, slot, ids);
-    for (unsigned i = 0; i < count; ++i)
-        browser.parameters[ids[i] / 8] |= 1u << (ids[i] % 8);
     /* Legacy morph can change the running Send A effect independently of the
        working kit. Audition uses the algorithm that owns the selected bank. */
-    if (kind == LXR_COMPONENT_FX && slot == 0)
-        browser.parameters[PAR_FX_TYPE / 8] |= 1u << (PAR_FX_TYPE % 8);
+    set_preview_controls(source, browser.saved.hasEdit);
     browser.engineCode = NULL;
     if (kind == LXR_COMPONENT_SOUND && rack_engine(activeParameters, slot) >= 6)
         browser.engineCode = rack_instrument(rack_engine(activeParameters, slot))->shortName;

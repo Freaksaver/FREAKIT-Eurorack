@@ -346,8 +346,9 @@ void lxr_scene_prepare_with_overrides(const uint8_t *base, const LxrPlayScene *s
     if (hostState()->soundSlot) {
         const unsigned slot = hostState()->soundSlot - 1;
         if (lxr_component_apply(next, LXR_COMPONENT_SOUND, slot, &hostState()->audioSound)) {
-            uint16_t ids[LXR_COMPONENT_MAX_VALUES];
+            uint16_t ids[LXR_COMPONENT_MAX_CONTROLS];
             unsigned count = lxr_component_controls(next, LXR_COMPONENT_SOUND, slot, ids);
+            if (!hostState()->audioSound.hasEdit) count -= LXR_COMPONENT_EDIT_SIZE;
             for (unsigned i = 0; i < count; ++i)
                 if (ids[i] < MIDI_COUNT) mask[ids[i]/32] |= 1u << (ids[i]%32);
         }

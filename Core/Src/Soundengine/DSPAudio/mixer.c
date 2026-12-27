@@ -941,7 +941,7 @@ IN_ITCM_RAM void mixer_calcNextSampleBlock(int16_t* output,int16_t* output2)
         const uint32_t routeStart = DWT->CYCCNT;
 #endif
         if (panMask & (1u << channel)) {
-            const unsigned pan = kit[PAR_PAN1 + channel];
+            const unsigned pan = kit[voicePanParameter(channel)];
             left = sqrtf((127 - pan) / 127.f);
             right = sqrtf(pan / 127.f);
         }

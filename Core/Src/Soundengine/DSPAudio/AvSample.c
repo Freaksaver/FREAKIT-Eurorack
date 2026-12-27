@@ -15,6 +15,7 @@ enum { ENTRIES = 8, PCM_FRAMES = ASP_PCM_BYTES / 2, MAX_SECONDS_NUM = 1, MAX_SEC
 
 typedef struct {
     char name[ASP_ROOT_LENGTH];
+    uint64_t fileRevision;
 #ifdef FREAKIT_SAFE
     int16_t *samples;
     unsigned frames;
@@ -32,7 +33,8 @@ typedef struct {
 } HostSampleVoice;
 #else
 typedef struct {
-    unsigned entry, serial, age, end, length, attack, pitchLength;
+    unsigned entry, serial, age, end, start, pitchLength;
+    AvSampleEdges edges;
     float position, step, pitchSweep, gain;
 } SampleVoice;
 #endif
@@ -183,11 +185,14 @@ void av_sample_release_host(void *instance)
 }
 #endif
 
-AvSampleResult av_sample_load(const uint8_t *kit, const char *name, AvSampleRead read, void *context)
+// Host only. Keep the published PCM until the replacement decoded successfully.
+AvSampleResult av_sample_load_revision(const uint8_t *kit, const char *name, AvSampleRead read,
+                                       void *context, uint64_t revision)
 {
     if (!av_sample_valid_name(name)) return ASP_FORMAT;
     SampleState *s = hostState();
-    if (entryFor(s, readMask(s), name) >= 0) return ASP_OK;
+    const int old = entryFor(s, readMask(s), name);
+    if (old >= 0 && (!revision || s->entries[old].fileRevision == revision)) return ASP_OK;
     AvWave wave;
     AvSampleResult result = av_wave_open(&wave,read,context);
     if (result != ASP_OK) return result;
@@ -233,8 +238,15 @@ AvSampleResult av_sample_load(const uint8_t *kit, const char *name, AvSampleRead
 #endif
     entry->frames = frames;
     entry->serial = ++s->serial;
-    __atomic_fetch_or(&s->published,1u << index,__ATOMIC_SEQ_CST);
+    entry->fileRevision = revision;
+    const unsigned retired = old >= 0 ? 1u << old : 0u;
+    __atomic_store_n(&s->published, (readMask(s) & ~retired) | (1u << index), __ATOMIC_SEQ_CST);
     return ASP_OK;
+}
+
+AvSampleResult av_sample_load(const uint8_t *kit, const char *name, AvSampleRead read, void *context)
+{
+    return av_sample_load_revision(kit, name, read, context, 0);
 }
 
 void av_sample_sync(const uint8_t *kit, AvSampleLoad load)
@@ -314,9 +326,9 @@ void av_sample_render(const uint8_t *kit, unsigned voice, unsigned hit, float *o
             v->position = start;
             v->step = exp2f((pitch * (1.f/32.f)) + (note-60) * (1.f/12.f));
             v->end = end;
-            v->length = (unsigned)((end-start)/v->step * (.05f+.95f*(p[ASP_DECAY] & 127)/127.f)) + 1u;
-            v->attack = (unsigned)(REAL_FS * .05f * (p[ASP_ATTACK] & 127)/127.f);
-            v->pitchLength = 1u + (unsigned)(REAL_FS * .2f * (p[ASP_PITCH_DECAY] & 127)/127.f);
+            v->start = start;
+            v->edges = av_sample_edges(p[ASP_ATTACK], p[ASP_DECAY], (float)(end-start));
+            v->pitchLength = 1u + (unsigned)(REAL_FS * av_sample_pitch_seconds(p[ASP_PITCH_DECAY]));
             v->pitchSweep = exp2f(((p[ASP_PITCH_AMOUNT] & 127)-64) * (1.f/32.f))-1.f;
             v->gain = (hit & 127u) / 127.f;
 #endif
@@ -328,21 +340,18 @@ void av_sample_render(const uint8_t *kit, unsigned voice, unsigned hit, float *o
 #ifdef FREAKIT_SAFE
         SampleVoice *player = &v->player;
         const int16_t *pcm = s->entries[v->entry].samples;
-        for (; n < count && player->position < player->end && player->age < player->duration; ++n) {
+        for (; n < count && player->position < player->end; ++n) {
             unsigned at = player->position;
-            sample_output(player, pcm[at], pcm[at+1 < player->end ? at+1 : at]);
+            sample_output(player, player->start, pcm[at], pcm[at+1 < player->end ? at+1 : at]);
             out[n] = player->last;
             sample_advance(player);
         }
 #else
         const int16_t *pcm = s->pcm+s->entries[v->entry].offset;
-        for (; n < count && v->position < v->end && v->age < v->length; ++n) {
+        for (; n < count && v->position < v->end; ++n) {
             const unsigned at = (unsigned)v->position;
             const float a = pcm[at], b = at+1 < v->end ? pcm[at+1] : a;
-            float gain = v->gain;
-            if (v->age < v->attack) gain *= (float)v->age/v->attack;
-            const unsigned remaining = v->length-v->age;
-            if (remaining < 45 && v->length < (unsigned)((v->end)/v->step)) gain *= remaining*(1.f/45.f);
+            const float gain = v->gain * av_sample_level(v->edges, v->position-v->start, v->end-v->position);
             out[n] = (a+(b-a)*(v->position-at)) * gain * (1.f/32768.f);
             const float sweep = v->age < v->pitchLength ? (1.f-(float)v->age/v->pitchLength)*v->pitchSweep : 0.f;
             v->position += v->step*(1.f+sweep);

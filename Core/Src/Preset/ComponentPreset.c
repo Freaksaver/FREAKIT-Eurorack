@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "Parameters.h"
+#include "menu/CcNr2Text.h"
 #include "Soundengine/DSPAudio/ChannelRack.h"
 #include "Soundengine/DSPAudio/AvSample.h"
 #include "Soundengine/DSPAudio/ModularHat.h"
@@ -35,7 +36,7 @@ enum {
 #else
     KEY_LIMIT = 17,
 #endif
-    SCHEMA = 2,
+    SCHEMA = 2, SOUND_SCHEMA = 3,
     WIRE_ID = 6, /* Magic, schema and value count. */
     WIRE_NAME = WIRE_ID + sizeof(((LxrComponentPreset *)0)->id),
     WIRE_VALUES = WIRE_NAME + sizeof(((LxrComponentPreset *)0)->name) - 1,
@@ -257,6 +258,60 @@ static unsigned layout(unsigned key, unsigned slot, Field fields[VALUE_CAPACITY]
     return count;
 }
 
+/* LXCP 3 keeps the existing keyed synthesis block and CRC. Bytes 138..157
+   are a fixed EDIT record. Byte 137 marks voice-relative legacy targets. Never reinterpret LXCP 1/2 padding as settings. */
+enum { EDIT_START = WIRE_CRC - LXR_COMPONENT_EDIT_SIZE, EDIT_MATRIX = 8 };
+_Static_assert(WIRE_VALUES + 2 * 37 < EDIT_START, "Sound payload overlap");
+
+static void editIds(unsigned slot, unsigned engine, uint16_t *ids)
+{
+    const int drive = rack_mixer_drive_parameter(slot, engine);
+    ids[0] = PAR_VOL1 + slot;
+    ids[1] = voicePanParameter(slot);
+    ids[2] = PAR_VOICE_DECIMATION1 + slot;
+    ids[3] = drive >= 0 ? (unsigned)drive : PAR_DRIVE1 + slot;
+    ids[4] = PAR_VOLUME_MOD_ON_OFF1 + slot;
+    ids[5] = PAR_VELO_MOD_AMT_1 + slot;
+    ids[6] = PAR_VEL_DEST_1 + slot;
+    ids[7] = PAR_CV_1VOCT_1 + slot;
+    for (unsigned row = 0; row < 3; ++row) {
+        const unsigned n = 3 * slot + row, offset = EDIT_MATRIX + 4 * row;
+        ids[offset] = PAR_CV_SRC_1 + n;
+        ids[offset+1] = PAR_CV_MOD_AMT_1 + n;
+        ids[offset+2] = PAR_CV_DEST_1 + n;
+        ids[offset+3] = PAR_MATRIX_VALUES + n;
+    }
+}
+
+static int validEdit(const LxrComponentPreset *p, unsigned key, unsigned count)
+{
+    if (!p->hasEdit) return 1;
+    if ((key > FX_KEY_OFFSET && key < ASP_PRESET_KEY) || p->count != count ||
+        WIRE_VALUES + 2 * count >= EDIT_START || p->localTargets > 15) return 0;
+    const uint8_t *e = p->edit;
+    for (unsigned i = 0; i < EDIT_MATRIX; ++i)
+        if (i != 6 && e[i] > (i == 4 ? 1 : 127)) return 0;
+    if (e[6] >= getNumModTargets()) return 0;
+    for (unsigned i = EDIT_MATRIX; i < LXR_COMPONENT_EDIT_SIZE; i += 4)
+        if (e[i] >= 18 || e[i+1] > 100 || e[i+2] >= getNumModTargets() ||
+            e[i+3] >= MATRIX_LIMIT || (e[i+3] && e[i+2])) return 0;
+    return 1;
+}
+
+static int prepareEdit(const uint8_t *kit, unsigned slot, const LxrComponentPreset *p, uint8_t *edit)
+{
+    memcpy(edit, p->edit, LXR_COMPONENT_EDIT_SIZE);
+    for (unsigned i = 6; i < LXR_COMPONENT_EDIT_SIZE; i += 4) {
+        if (i != 6 && edit[i+1] && !Matrix_kit_target(kit, slot, edit[i+1]).label) return 0;
+        const unsigned target = edit[i];
+        if (!(p->localTargets & (1u << ((i-6)/4))) || voiceFromModTargValue(target) == slot + 1) continue;
+        if (!voiceFromModTargValue(target)) return 0;
+        edit[i] = getModTargetIdxFromGapIdx(slot, getModTargetGapIndex(target));
+        if (!edit[i]) return 0;
+    }
+    return 1;
+}
+
 unsigned lxr_component_controls(const uint8_t *kit, LxrComponentKind kind, unsigned slot, uint16_t *ids)
 {
     const unsigned key = lxr_component_key(kit, kind, slot);
@@ -264,6 +319,10 @@ unsigned lxr_component_controls(const uint8_t *kit, LxrComponentKind kind, unsig
     Field fields[VALUE_CAPACITY];
     const unsigned count = layout(key, slot, fields);
     for (unsigned i = 0; i < count; ++i) ids[i] = fields[i].id;
+    if (kind == LXR_COMPONENT_SOUND) {
+        editIds(slot, rack_engine(kit, slot), ids + count);
+        return count + LXR_COMPONENT_EDIT_SIZE;
+    }
     return count;
 }
 
@@ -299,12 +358,27 @@ int lxr_component_capture(const uint8_t *kit, LxrComponentKind kind, unsigned sl
     memcpy(result.name, name, length < sizeof(result.name) ? length : sizeof(result.name) - 1);
     for (unsigned i = 0; i < result.count; ++i)
         result.values[i] = capturedValue(kit, kind, slot, &fields[i]);
+    if (kind == LXR_COMPONENT_SOUND) {
+        uint16_t ids[LXR_COMPONENT_EDIT_SIZE];
+        editIds(slot, rack_engine(kit, slot), ids);
+        result.hasEdit = 1;
+        for (unsigned i = 0; i < LXR_COMPONENT_EDIT_SIZE; ++i) result.edit[i] = kit[ids[i]];
+        for (unsigned i = EDIT_MATRIX; i < LXR_COMPONENT_EDIT_SIZE; i += 4) {
+            if (kit[PAR_MATRIX_TAG] != 'M') result.edit[i+3] = MATRIX_LEGACY;
+            if (result.edit[i+3]) result.edit[i+2] = 0;
+        }
+        for (unsigned i = 6; i < LXR_COMPONENT_EDIT_SIZE; i += 4)
+            if (voiceFromModTargValue(result.edit[i]) == slot + 1)
+                result.localTargets |= 1u << ((i-6)/4);
+        if (!validEdit(&result, key, result.count)) return 0;
+    }
     *preset = result;
     return 1;
 }
 
 static int validValues(const LxrComponentPreset *preset, const Field *fields, unsigned count, unsigned key)
 {
+    if (!validEdit(preset, key, count)) return 0;
     /* Reverb presets before Size (3 controls) and before Low Cut (4). */
     const int legacy =
 #ifdef FREAKIT_EURO_STANDARD
@@ -330,7 +404,9 @@ int lxr_component_apply(uint8_t *kit, LxrComponentKind kind, unsigned slot, cons
     if (!preset || !matchesId(preset, componentId(key))) return 0;
     Field fields[VALUE_CAPACITY];
     const unsigned count = layout(key, slot, fields);
-    if (!validValues(preset, fields, count, key)) return 0;
+    uint8_t edit[LXR_COMPONENT_EDIT_SIZE];
+    if (!validValues(preset, fields, count, key) ||
+        (preset->hasEdit && !prepareEdit(kit, slot, preset, edit))) return 0;
 
 #ifdef FREAKIT_SAFE
     for (unsigned i = 0; i < count && i < preset->count; ++i)
@@ -351,6 +427,16 @@ int lxr_component_apply(uint8_t *kit, LxrComponentKind kind, unsigned slot, cons
             kit[id] = value;
         } else if (FilterEnvKit_get(kit, id) != value) {
             FilterEnvKit_set(kit, id, value);
+        }
+    }
+    if (preset->hasEdit) {
+        uint16_t ids[LXR_COMPONENT_EDIT_SIZE];
+        editIds(slot, rack_engine(kit, slot), ids);
+        for (unsigned i = 0; i < LXR_COMPONENT_EDIT_SIZE; ++i) {
+            if (i >= EDIT_MATRIX && (i - EDIT_MATRIX) % 4 == 3) {
+                if (edit[i]) Matrix_set(kit, ids[i] - PAR_MATRIX_VALUES, edit[i]);
+                else if (kit[PAR_MATRIX_TAG] == 'M') kit[ids[i]] = MATRIX_LEGACY;
+            } else kit[ids[i]] = edit[i];
         }
     }
     return 1;
@@ -399,7 +485,11 @@ int lxr_component_encode(uint8_t *bytes, const LxrComponentPreset *preset)
     if (!n || !validValues(preset, fields, n, key)) return 0;
     memset(bytes, 0, LXR_COMPONENT_WIRE_SIZE);
     memcpy(bytes, "LXCP", 4);
-    bytes[4] = SCHEMA;
+    bytes[4] = preset->hasEdit ? SOUND_SCHEMA : SCHEMA;
+    if (preset->hasEdit) {
+        bytes[EDIT_START-1] = preset->localTargets;
+        memcpy(bytes + EDIT_START, preset->edit, LXR_COMPONENT_EDIT_SIZE);
+    }
     bytes[5] = preset->count;
     memcpy(bytes + WIRE_ID, preset->id, strlen(preset->id));
     memcpy(bytes + WIRE_NAME, preset->name, strlen(preset->name));
@@ -416,12 +506,17 @@ int lxr_component_encode(uint8_t *bytes, const LxrComponentPreset *preset)
 int lxr_component_decode(LxrComponentPreset *preset, const uint8_t *bytes, unsigned size)
 {
     if (!preset || !bytes || (size != LXR_COMPONENT_WIRE_SIZE && size != LXR_COMPONENT_V1_SIZE) ||
-        memcmp(bytes, "LXCP", 4) || bytes[4] != (size == LXR_COMPONENT_V1_SIZE ? 1 : SCHEMA) ||
+        memcmp(bytes, "LXCP", 4) || (size == LXR_COMPONENT_V1_SIZE ? bytes[4] != 1 : (bytes[4] != SCHEMA && bytes[4] != SOUND_SCHEMA)) ||
         bytes[5] > VALUE_CAPACITY ||
         wireCrc(bytes, size-2) != (bytes[size-2] | (uint16_t)bytes[size-1] << 8)) return 0;
 
     LxrComponentPreset result = {0};
     result.count = bytes[5];
+    if (bytes[4] == SOUND_SCHEMA) {
+        result.hasEdit = 1;
+        result.localTargets = bytes[EDIT_START-1];
+        memcpy(result.edit, bytes + EDIT_START, LXR_COMPONENT_EDIT_SIZE);
+    }
     memcpy(result.id, bytes + WIRE_ID, sizeof(result.id));
     memcpy(result.name, bytes + WIRE_NAME, sizeof(result.name) - 1);
     Field fields[VALUE_CAPACITY];
@@ -451,7 +546,7 @@ int lxr_component_decode(LxrComponentPreset *preset, const uint8_t *bytes, unsig
 int lxr_component_read_name(char name[17], const char *id, const uint8_t *header)
 {
     const unsigned idLength = strlen(id);
-    if (memcmp(header, "LXCP", 4) || (header[4] != 1 && header[4] != SCHEMA) || header[5] > VALUE_CAPACITY ||
+    if (memcmp(header, "LXCP", 4) || (header[4] != 1 && header[4] != SCHEMA && header[4] != SOUND_SCHEMA) || header[5] > VALUE_CAPACITY ||
         idLength >= WIRE_NAME - WIRE_ID || header[WIRE_ID + idLength] ||
         memcmp(header + WIRE_ID, id, idLength)) return 0;
     unsigned length = 0;

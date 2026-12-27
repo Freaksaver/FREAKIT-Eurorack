@@ -558,7 +558,7 @@ void av_sample_render_slot(const uint8_t *p,unsigned channel,unsigned hit,float 
     if (hit) trigger(voice, p, channel, hit);
     unsigned n = 0;
     if (voice->active) {
-        for (; n < count && voice->position < voice->end && voice->age < voice->duration; ++n) {
+        for (; n < count && voice->position < voice->end; ++n) {
             int16_t a, b = 0;
             int available = readPCM(voice, voice->position, &a);
             if (available && voice->fraction) {
@@ -570,7 +570,7 @@ void av_sample_render_slot(const uint8_t *p,unsigned channel,unsigned hit,float 
             }
             if (available) {
                 if (voice->starving) { voice->from = voice->last; voice->ramp = FADE; voice->starving = 0; }
-                sample_output(voice, a, b);
+                sample_output(voice, starts[voice->start-1].start, a, b);
             } else {
                 if (!voice->starving) {
                     ++underruns; minimumFrames = 0; voice->starving = 1;

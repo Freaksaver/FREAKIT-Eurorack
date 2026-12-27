@@ -16,6 +16,34 @@ typedef AvSampleResult (*AvSampleLoad)(const uint8_t *kit, const char *name);
 #ifdef __cplusplus
 extern "C" {
 #endif
+// Source-relative slopes keep the envelope aligned to the trim even during a pitch sweep.
+// Decay 127 preserves the original one-shot. Overlapping ramps meet at unity.
+typedef struct { float rise, fall; } AvSampleEdges;
+static inline AvSampleEdges av_sample_edges(unsigned attack, unsigned decay, float span)
+{
+    float rise = (attack & 127u) / 127.f;
+    rise *= rise;
+    float fall = (127u - (decay & 127u)) / 127.f;
+    const float scale = (rise + fall > 1.f ? rise + fall : 1.f) / span;
+    AvSampleEdges edges = { rise > 0.f ? scale/rise : 0.f, fall > 0.f ? scale/fall : 0.f };
+    return edges;
+}
+
+static inline float av_sample_level(AvSampleEdges edges, float elapsed, float left)
+{
+    float gain = 1.f;
+    if (edges.rise && elapsed * edges.rise < gain) gain = elapsed * edges.rise;
+    if (edges.fall && left * edges.fall < gain) gain = left * edges.fall;
+    return gain;
+}
+
+static inline float av_sample_pitch_seconds(unsigned raw)
+{
+    const unsigned value = raw & 127u;
+    const float extension = value > 63 ? (value-63)*(1.f/64.f) : 0.f;
+    return .2f*value/127.f + 1.8f*extension*extension;
+}
+
 int av_sample_valid_name(const char *name);
 int av_sample_kit_name(const uint8_t *kit, unsigned voice, char name[ASP_ROOT_LENGTH]);
 int av_sample_set_name(uint8_t *kit, unsigned voice, const char *name);

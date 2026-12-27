@@ -559,6 +559,12 @@ enum ParamEnums
 	NUM_PARAMS	
 };
 
+/* The two NRPN bytes separate PAN3 from PAN4. Voice is zero-based. */
+static inline unsigned voicePanParameter(unsigned voice)
+{
+    return voice < 3 ? PAR_PAN1 + voice : PAR_PAN4 + (voice - 3);
+}
+
 extern const uint8_t parameterOrder[END_OF_SOUND_PARAMETERS];
 
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FREAKIT Eurorack · 1.0.1 Public Beta 4 · Manual</title>
+<title>FREAKIT Eurorack · 1.0.1 Public Beta 5 · Manual</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#202427;background:#f8f8f5;font:16px/1.6 system-ui,sans-serif}
@@ -32,7 +32,7 @@ summary{cursor:pointer;font-weight:650}
 @media print{body{background:white}main{display:block}details{display:none}h2,h3{break-after:avoid}tr{break-inside:avoid}}
 </style>
 <header id="top">
-<span>FREAKIT EURORACK / 1.0.1 Public Beta 4</span>
+<span>FREAKIT EURORACK / 1.0.1 Public Beta 5</span>
 <h1>Firmware Manual</h1>
 <a href="FREAKIT_Menu.html">Parameter Guide</a> · <a href="pdf/FREAKIT_Parameter_Guide.pdf">PDF</a> · <a href="https://www.freaksaver.cz/pages/freakit">Freaksaver</a>
 </header>
@@ -270,7 +270,7 @@ summary{cursor:pointer;font-weight:650}
 <td><strong>OSC</strong></td>
 <td><code>pwm</code></td>
 <td>0–127</td>
-<td>Width of the <code>PWM</code> waveform. On the stock hat, edit this from <strong>CL HH</strong>.</td>
+<td>Width of the <code>PWM</code> waveform. On the original hi-hat, edit this from <strong>CL HH</strong>.</td>
 </tr>
 <tr>
 <td><strong>OSC</strong>, <code>Snr</code></td>
@@ -407,9 +407,9 @@ summary{cursor:pointer;font-weight:650}
 </tbody></table>
 <p><strong>Oscillator waveforms</strong> — <code>Sin</code> sine, <code>Tri</code> triangle, <code>Saw</code> sawtooth, <code>Rec</code> rectangle, <code>Noi</code> noise, <code>PWM</code> variable pulse width. The <strong>FM</strong> page is empty for <code>Snr</code>.</p>
 <ul>
-<li><strong>Stock positions</strong> · Use the signed tuning ranges above.</li>
+<li><strong>Original LXR positions</strong> · Use the signed tuning ranges above.</li>
 <li><strong>Reassigned LXR engines</strong> · Tuning can show −63…+64.</li>
-<li><strong>Slot 6</strong> · Select <strong>CL HH</strong> or <strong>OP HH</strong> for each stock hat decay.</li>
+<li><strong>Slot 6</strong> · Select <strong>CL HH</strong> or <strong>OP HH</strong> for each original hi-hat decay.</li>
 </ul>
 <p><strong>LP and HP</strong> use optimized feedback in all kits. High resonance may sound slightly different. Saved values, LP2 and the internal AV Hi-Hat filter stay the same.</p>
 <h3>AV Simple Bass</h3>
@@ -469,7 +469,7 @@ summary{cursor:pointer;font-weight:650}
 <td>At gate end. Assign pitch CV to <strong>1V/Oct</strong> and patch the trigger. Gate length sets Sustain.</td>
 </tr>
 <tr>
-<td>Editor or VST3</td>
+<td>Editor</td>
 <td>Chromatic Note Off releases the last note. Drum MIDI and sequencer steps use timed hits.</td>
 </tr>
 </tbody></table>
@@ -755,11 +755,11 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 <tr>
 <td><strong>AEG</strong></td>
-<td>Attack and decay. The defaults play the original onset and full tail. Shortening decay trims the tail.</td>
+<td>Attack fades in from Start. The defaults play the original onset and full tail. Attack and Decay follow the selected Start–End range. Lower Decay from 127 to extend a fade backwards from End. Earlier firmware trims the tail instead.</td>
 </tr>
 <tr>
 <td>Lower <strong>MOD</strong></td>
-<td>Pitch Amount (center 64) and Pitch Decay.</td>
+<td>Pitch Amount (center 64) and Pitch Decay. Beta 5 extends the upper half of Pitch Decay to 2 s. Earlier firmware reaches 200 ms.</td>
 </tr>
 <tr>
 <td><strong>FILTER</strong> and <strong>MIX</strong></td>
@@ -853,7 +853,7 @@ summary{cursor:pointer;font-weight:650}
 <td><code>Cutoff</code>, <code>Resonance</code>, <code>Filter Drive</code>, <code>Cutoff Offset</code>, <code>Env Attack</code> (<code>EAt</code>), <code>Env Decay</code> (<code>EDc</code>), <code>Env Amount</code> (<code>EAm</code>)</td>
 </tr>
 <tr>
-<td>Stock synthesis</td>
+<td>Original LXR synthesis</td>
 <td><code>Pitch</code>, <code>Fine tune</code>, <code>Pulse width</code>, <code>Attack</code>, <code>Decay</code>, <code>Amp slope</code>, <code>Pitch decay</code>, <code>Pitch slope</code>, <code>Pitch amount</code>, <code>FM amount</code>, <code>FM pitch</code>, <code>Transient level</code>, <code>Transient pitch</code>, <code>Noise pitch</code>, <code>Noise mix</code>, <code>Repeat</code>, <code>Mod 1 pitch</code>, <code>Mod 2 pitch</code>, <code>Mod 1 gain</code>, <code>Mod 2 gain</code>, <code>Closed decay</code>, <code>Open decay</code></td>
 </tr>
 <tr>
@@ -1520,7 +1520,11 @@ summary{cursor:pointer;font-weight:650}
 <td><code>/proj00</code> · slots <strong>0–127</strong></td>
 </tr>
 <tr>
-<td><code>.snd</code></td>
+<td><code>.SND</code></td>
+<td>Original Eurorack kit or older FREAKIT document</td>
+</tr>
+<tr>
+<td><code>.FKT</code></td>
 <td>FK01 · base kit, sample paths, seven named scenes and checksums</td>
 </tr>
 <tr>
@@ -1542,7 +1546,7 @@ summary{cursor:pointer;font-weight:650}
 </thead>
 <tbody><tr>
 <td><code>Load Kit</code></td>
-<td>Turn <strong>DATA</strong> to select a slot, then press to load. Public Beta 4 shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
+<td>Turn <strong>DATA</strong> to select a slot, then press to load. Beta 5 shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
 </tr>
 <tr>
 <td><code>Save Kit</code></td>
@@ -1580,7 +1584,8 @@ summary{cursor:pointer;font-weight:650}
 <li>Move the newer kit out of the slot.</li>
 <li>Change the backup extension to <code>.SND</code>.</li>
 </ol>
-<p>Kit filenames start with the slot number, for example <code>65-DIRT1.SND</code> or <code>103-KICK.SND</code>. The module also reads the older <code>pNNN.snd</code> convention.</p>
+<p>Kit filenames start with the slot number, for example <code>65-DIRT1.FKT</code>. Beta 5 reads original .SND files, older FREAKIT .SND files and .FKT files, including older pNNN names. Saving a kit writes .FKT. Use a single file per slot, including slot 64 when updating the supplied INIT kit.</p>
+<p>The original firmware and earlier FREAKIT betas do not load .FKT. Keep older FREAKIT .SND files off cards used with the original firmware. Export a fresh project with Editor 1.51.175 or save those kits in Beta 5. Never change .FKT to .SND.</p>
 <ul>
 <li><strong>Startup</strong> · Last selected slot and explicit save. Scene 1, Morph at zero, no manual overrides.</li>
 <li><strong>Damaged FK01</strong> · The current kit stays intact.</li>
@@ -1618,17 +1623,17 @@ summary{cursor:pointer;font-weight:650}
 <tbody><tr>
 <td>Dirtbag1</td>
 <td>65</td>
-<td><code>65-DIRT1.SND</code></td>
+<td><code>65-DIRT1.FKT</code></td>
 </tr>
 <tr>
 <td>Dirtbag2</td>
 <td>64</td>
-<td><code>64-DIRT2.SND</code></td>
+<td><code>64-DIRT2.FKT</code></td>
 </tr>
 <tr>
 <td>InitkitN</td>
 <td>67</td>
-<td><code>67-INITN.SND</code></td>
+<td><code>67-INITN.FKT</code></td>
 </tr>
 <tr>
 <td>Deep Kick</td>
@@ -1645,9 +1650,9 @@ summary{cursor:pointer;font-weight:650}
 <p><strong>Slot conflict</strong> means two files claim the same position, including old and new names. Keep both and move one to a free position. A successful replacement leaves one active file. Original LXR kit archives remain available. After an interrupted save, keep the backup (<code>.KBK</code> or <code>.BAK</code>). If an unfinished <code>.KNE</code> or <code>.NEW</code> remains, copy the folder to your computer and move the unfinished file aside before retrying.</p>
 <p>Sound folders are KICK, DRUM2, DRUM3, SNARE, CYMBAL, HIHAT, AVHIHAT, AVKICK, AVCLPSNR, AVBASS and AVSAMPLE. AV Clap and AV Snare share AVCLPSNR and retain their existing compatibility checks. Send FX folders are DISTORT, RINGMOD, COMP, DELAY and REVERB. Master FX settings are stored in the kit.</p>
 <ul>
-<li><strong>LXCP 2</strong> stores stable parameter IDs. Panel changes preserve their meaning.</li>
-<li><strong>LXCP 1</strong> also loads in this firmware, Standalone and VST3.</li>
-<li><strong>Older versions</strong> cannot read LXCP 2. Keep a copy before replacing presets.</li>
+<li><strong>Save Sound</strong> writes LXCP 3 (160 bytes). It stores engine settings, Volume, Pan, S. rate, mixer Drive, Velocity → Volume, velocity amount and destination, Pitch CV and all three modulation rows, including disabled rows.</li>
+<li><strong>Load Sound</strong> applies the stored voice settings. A modulation row can target a send. The kit keeps the base send levels, Output, DCK, shared LFO settings and effects. A preset using LFO 2 follows the current kit’s LFO 2.</li>
+<li><strong>Send FX</strong> still uses LXCP 2. Sound presets in LXCP 1 or 2 retain the kit settings for fields missing from the file.</li>
 <li><strong>AV Sample</strong> · Copy WAVs to <code>/SAMPLES</code> with their original filenames.</li>
 </ul>
 <h3>Preview and load</h3>
@@ -1658,7 +1663,7 @@ summary{cursor:pointer;font-weight:650}
 <li>Pause for a preview. Trigger with a lower button or sequencer.</li>
 <li>Press <strong>DATA</strong> to keep it. At a remembered position, press once to audition and again to confirm.</li>
 </ol>
-<p><strong>Preserved</strong> · Mixer and routing. FX previews also keep mix, pan, return level and cross-sends.</p>
+<p><strong>Preview</strong> · A sound preview includes its saved mix and modulation. Cancel restores the original voice. FX previews keep mix, pan, return level and cross-sends.</p>
 <table>
 <thead>
 <tr>
@@ -1740,8 +1745,8 @@ summary{cursor:pointer;font-weight:650}
 <li><strong>Last two screens</strong> · Seconds since boot for peak CPU (PK), last Late, Over and ASP underrun. A dash means no event.</li>
 </ul>
 </section>
-<section id="freakit-editor"><h2>Freakit Editor</h2><p><strong>Eurorack profile</strong> · Freakit Editor Standalone 1.51.140 · last built VST3 1.51.133</p>
-<p>Standalone 1.51.140 uses the Public Beta 4 filename rules. For the new preset filenames, use the module or Standalone.</p>
+<section id="freakit-editor"><h2>Freakit Editor</h2><p><strong>Eurorack profile</strong> · Freakit Editor for Mac</p>
+<p>Editor 1.51.175 uses the Beta 5 filename rules. In LOCAL, open the kit menu and move from a project to its kits. The arrows browse the selected project. The kit format sets the editor mode automatically.</p>
 <table>
 <thead>
 <tr>
@@ -1779,32 +1784,44 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 <tr>
 <td>Audition a sound preset</td>
-<td>Highlight a preset in <strong>LOAD SOUND</strong> (VST3 1.51.133 uses <strong>Load SD Sound</strong>). Select it to apply, or close the menu to restore the previous sound.</td>
+<td>Highlight a preset in <strong>LOAD SOUND</strong>. Select it to apply, or close the menu to restore the previous sound.</td>
 </tr>
 </tbody></table>
 <h3>Standalone step sequencer</h3>
-<p>Expand <strong>SEQUENCER</strong> and press a step. Starting on an empty step adds notes as you drag. Starting on an active step erases notes. Hold the mouse or trackpad down to continue across steps or tracks. Release to end the stroke. <strong>SAVE PATTERN</strong> stores the rhythm and tempo separately from the kit. Drag the BPM value up or right to increase tempo, down or left to decrease it. Click to type or use the arrows for single BPM changes. Standalone restores the last pattern and tempo, including unsaved edits, with playback stopped. In VST3, sequence the notes in your DAW.</p>
+<p>Use the simple 16-step sequencer to hear how your kit sounds in a groove. Expand <strong>SEQUENCER</strong> and press a step. Starting on an empty step adds notes as you drag. Starting on an active step erases notes. Hold the mouse or trackpad down to continue across steps or tracks. Release to end the stroke. <strong>SAVE PATTERN</strong> stores the rhythm and tempo separately from the kit. Drag the BPM value up or right to increase tempo, down or left to decrease it. Click to type or use the arrows for single BPM changes. Standalone restores the last pattern and tempo, including unsaved edits, with playback stopped.</p>
 <h3>Editing a kit for the original Erica Synths Eurorack firmware</h3>
-<p>Click <strong>LOAD FOLDER…</strong> to open an SD root, PROJ00 or a folder of stock and FREAKIT SND files. Choose a kit by name or use <strong>‹ / ›</strong>. The arrow keys work with the selector focused or its list open. Enter or Escape closes the list.</p>
-<p>For one file choose <strong>LOAD</strong>. A native kit opens in <strong>STOCK EURORACK</strong> with the original six voices. <strong>TOOLS → NEW STOCK EURORACK KIT</strong> starts from the original Initkit. The voice grid, LFO / FX page and mixer use the same layout in both modes. FREAKIT features such as Send B and Performance Scenes are locked in place. MORE in OSC opens Pitch CV, and MORE in MOD opens velocity modulation. Each LFO has MORE for amount, voice, destination and sync. The audio preview uses FREAKIT DSP.</p>
-<h3>Standalone 1.51.140</h3>
-<p><strong>SAVE</strong> keeps the current slot and updates the current SND after you confirm the replacement. Check the slot, kit name and path before choosing <strong>Replace</strong>. Cancel is the default in the slot dialog. A confirmed FREAKIT slot save updates the abbreviation. STOCK keeps the original file path on replacement and uses the original short prefix for new slots. A new kit starts with <strong>SAVE AS…</strong>. Creating a kit keeps the open folder and your browsing position.</p>
-<p><strong>SAVE AS…</strong> selects a destination for a new copy. Separate files use a name without a slot number. Choose a kit name (1–8 printable ASCII characters) and destination. In a loaded folder the first free slot is selected. You can also choose an occupied slot and confirm replacement. When all 128 slots are occupied, select a destination manually. <strong>Save Separate File…</strong> opens the macOS file dialog. Without a loaded folder you go straight to that dialog. The saved kit becomes active. Back up your card before testing.</p>
-<p>Click a voice name to hear it. Use <strong>SAVE SOUND</strong> to store the selected voice in bank A–H (1–16 printable ASCII characters). <strong>LOAD SOUND</strong> and the adjacent arrows browse compatible LXCP presets, including during playback. STOCK omits presets that require FREAKIT extensions. The stock module reads complete SND kits. Older local sounds remain under <strong>LIBRARY</strong> in FREAKIT mode. <strong>TOOLS → EDITOR STATUS</strong> shows the firmware mode, path and save state.</p>
-<p><strong>Finder and SD.</strong> Use FREAKIT Public Beta 4 for named files. In PROJ00, the editor and module show Dirtbag1 for <code>65-DIRT1.SND</code>, Dirtbag2 for <code>64-DIRT2.SND</code> or the older <code>64-Dirtb.snd</code>, and InitkitN for <code>67-INITN.SND</code>. Change only the number to move a kit. Use <strong>LOAD FOLDER…</strong> again after moving, copying or deleting files. A copied kit needs a free number.</p>
-<p><strong>Sound banks.</strong> Choose A–H next to <strong>LOAD SOUND</strong>. Hover to preview, click to load or click outside to cancel. Arrows browse compatible sounds in the same bank. Each instrument and Send FX type has 999 slots per bank. In <code>FKPRESET/KICK/A</code>, <code>023-DEEP.CMP</code> shows Deep Kick and <code>024-DEE2.CMP</code> shows Deep Kick2. A move to <code>KICK/B/999-BOOM.CMP</code> keeps Deep Kick. The abbreviation is a Finder label. Only a name change in the editor or on the module changes the stored name.</p>
-<p><strong>LIBRARY → IMPORT…</strong> opens a file or, in FREAKIT, a bank from SD. Choose a destination letter. A single .CMP imports only that slot. <strong>LIBRARY → EXPORT…</strong> offers all sound banks, the selected sound bank as .fkbank, and a selected saved sound or Send FX as .CMP. Legacy .fkbank names stay in the archive metadata. They never select a destination.</p>
+<p>Click the project name to browse local projects and their kits. Choose <strong>Open External Project…</strong> for a disk folder, SD root or PROJ00. Click the kit name to search, or use <strong>‹ / ›</strong> within the active project.</p>
+<p>A native kit opens in <strong>LXR ORIGINAL</strong> with the original six voices. <strong>TOOLS → NEW LXR ORIGINAL KIT</strong> starts from the original Initkit. The voice grid, LFO / FX page and mixer use the same layout in both modes. FREAKIT features such as Send B and Performance Scenes are locked in place. MORE in OSC opens Pitch CV, and MORE in MOD opens velocity modulation. Each LFO has MORE for amount, voice, destination and sync. The audio preview uses FREAKIT DSP.</p>
+<h3>Kit and preset controls</h3>
+<p>The editor checks for updates in the background after opening, at most once a day per product. When a newer version is available, choose <strong>GET UPDATE</strong> at the bottom to visit the Freakit page or <strong>LATER</strong> to hide the notice. <strong>TOOLS → CHECK FOR UPDATES…</strong> checks immediately. Nothing is installed automatically. In <strong>MIDI CONFIG</strong>, use <strong>DONE</strong> at the bottom right or press Escape to return.</p>
+<p><strong>TOOLS</strong> also offers kit and status commands. <strong>NEW LXR ORIGINAL KIT</strong> starts the original Initkit. <strong>NEW FREAKIT KIT</strong> starts Init Kit with empty scenes. Both keep the open folder and ask before discarding edits. <strong>EDITOR STATUS…</strong> shows the mode, file path and save state. To keep the current LXR ORIGINAL kit and edit it in FREAKIT mode, choose <strong>Unlock FREAKIT… → Create FREAKIT Copy</strong>. Use <strong>SAVE AS…</strong> to save to a free slot or a new file. To return to LXR ORIGINAL, reopen the original file with <strong>LOAD</strong>.</p>
+<p><strong>SAVE SOUND</strong> writes LXCP 3. It saves the engine settings, Volume, Pan, S. rate, mixer Drive, velocity response, velocity amount and destination, Pitch CV and the three modulation rows, including disabled rows. A row can control a send. Its base send level stays in the destination kit.</p>
+<p>The kit keeps its output routing, send levels, ducking, shared LFO settings and effects. A preset using LFO 2 follows LFO 2 in the new kit. External CV, accents and master processing can also change the result. For the original mix, save the whole kit.</p>
+<p><strong>Compatibility.</strong> The editor reads older LXCP 1 and 2 sounds and retains current values for missing settings. Saving a sound writes LXCP 3. Send FX use LXCP 2. Public Beta 4 cannot load LXCP 3 sounds. For the original LXR firmware, transfer the complete LXR ORIGINAL kit.</p>
+<p><strong>SAVE</strong> updates the current slot after confirmation. Original LXR kits use .SND and FREAKIT kits use .FKT. Check the slot, kit name and path before choosing <strong>Replace</strong>.</p>
+<p><strong>SAVE AS…</strong> creates a copy. Enter a name (1–8 ASCII characters). Choose a local project or stay in the open external project. The editor suggests a free slot. If all 128 slots are occupied, choose a slot to replace or cancel. Use <strong>LIBRARY → KITS</strong> to transfer kits between local and external projects or export a project with its WAVs.</p>
+<p>Click a voice name to select it silently. Use Space in Standalone or play a MIDI note to hear it. Use <strong>SAVE SOUND</strong> to store the selected voice in bank A–H (1–16 printable ASCII characters). <strong>LOAD SOUND</strong> and the adjacent arrows browse compatible LXCP presets, including during playback. LXR ORIGINAL omits presets that require FREAKIT extensions. The original LXR module reads complete SND kits. <strong>TOOLS → EDITOR STATUS</strong> shows the firmware mode, path and save state.</p>
+<p><strong>Save Sound and Save FX.</strong> Save keeps the selected slot in its bank. The number is read-only. Confirm Replace to update that file or choose Save Copy for the first free slot. Changing banks also creates a copy. Cancel leaves the original intact.</p>
+<p>If you rename <code>023-DEEP.CMP</code> to <code>023-BOOM.CMP</code> in Finder, the editor still shows Deep Kick. Save keeps <code>023-BOOM.CMP</code> until you change the stored name. Enter New Kick and confirm Replace to get <code>023-NEWK.CMP</code>. Confirming a save of an old Pnnn file converts it to the new short filename.</p>
+<p><strong>Finder and SD.</strong> Use a free slot number to move a kit in PROJ00. Reopen the project after copying or moving files. The editor and module display the name inside the kit.</p>
+<p><strong>Sound banks.</strong> Choose A–H under <strong>BANK</strong> beside <strong>LOAD SOUND</strong>. Hover to preview, click to load or click outside to cancel. Arrows browse compatible sounds in the same bank. Each instrument and Send FX type has 999 slots per bank. In <code>FKPRESET/KICK/A</code>, <code>023-DEEP.CMP</code> shows Deep Kick and <code>024-DEE2.CMP</code> shows Deep Kick2. A move to <code>KICK/B/999-BOOM.CMP</code> keeps Deep Kick. The abbreviation is a Finder label. Only a name change in the editor or on the module changes the stored name.</p>
+<p><strong>LIBRARY → PRESET MANAGER.</strong> The left tree shows editor presets. Use Location on the right to open Downloads, a mounted volume, a recent location or a folder. Use the up arrow in External or Cmd-Up to browse the parent directory. Each panel scrolls and searches independently. Expand a type and bank to see preset names and slot numbers.</p>
+<p>Select a preset, bank or type and press F5 to copy it to the opposite library. Missing type folders and banks are created automatically. Drop on empty list space to copy to the opposite library root. Its presets keep their original types, banks and slots, including when you release over a different type. Drop an individual preset on <strong>Library root</strong> for automatic routing, or on a compatible bank or slot for a specific destination. Cmd-C copies the selection. Switch panels with Tab and press Cmd-V to paste. Click the library drop area before pasting to clear a previous target selection. F6 moves the selection. Drag the panel heading for all presets. Occupied slots offer Replace, Keep Both, Skip or Cancel. A move removes each source after its destination has been verified. A stopped batch retains completed transfers. Referenced WAV files accompany presets; a missing or conflicting sample stops that transfer.</p>
+<p>Turn on <strong>Autoplay</strong> to hear a two-second preview when you click a sound in either library. Each hit uses a separate Eurorack engine instance and the Mac audio output. Send FX and folders are silent. Right-click a row to see the actions available for that selection.</p>
+<p>Tab switches panels. Use F2 to rename, F7 for a new external folder and F8 to delete. Delete or F8 asks before removing the selection. Selected preset folders move to Trash as folders. A folder containing unrelated files or samples requires review in Finder. Cmd-Z restores the last deletion if the original paths and slots are available. Done closes the manager from the bottom right. Hold Space to preview a compatible sound on the selected voice. In Tools, Find duplicates compares preset settings and sample contents. Select copies manually to delete them. Existing editor backup folders open read-only.</p>
+<p><strong>Tools → Import library…</strong> merges a raw FKPRESET and SAMPLES or restores an editor backup. <strong>Tools → Export library…</strong> saves the full local library to a new folder. Use these commands for MIDI presets and saved library projects.</p>
+<p><strong>Import file or bank…</strong> opens the existing .CMP, .fkbank and sound bank importer. Choose FKPRESET or its parent, then a source letter A–H. Choosing FKPRESET/KICK/B selects B across all sound engines.</p>
+<p>Review the counts by engine and choose the destination letter. A folder selection alone writes nothing. In an occupied bank, use <strong>Merge</strong> to keep existing sounds. <strong>Replace</strong> can also remove sounds from engines absent in the incoming bank. Effects and WAV files stay in place. Copy referenced WAV files separately.</p>
+<p><strong>More exports…</strong> also offers all sound banks, one bank or a selected saved preset. Bank transfers leave FX and WAV files separate.</p>
 <ul>
 <li><strong>Merge</strong> appends after the last used slot for each instrument. It skips identical settings, adds a numeric suffix to conflicting names and preserves existing files. If there is insufficient room, choose another bank.</li>
 <li><strong>Replace</strong> compares each existing slot. Confirm each replacement or removal individually. Cancelling leaves the destination bank intact. <strong>Cancel</strong> is the default in the confirmation window.</li>
 </ul>
-<p><strong>LIBRARY → EXPORT… → All sound banks</strong> writes presets from all nonempty banks A–H into FKPRESET, preserving instrument IDs and slot numbers. Choose a local folder, the card root, PROJ00 or FKPRESET. On the card the editor creates FKPRESET beside PROJ00 if missing. The original STOCK firmware only reads complete kits. Use FREAKIT firmware for individual sounds.</p>
-<p><strong>BACKUP LIBRARY…</strong> includes the preset folders and their TYPE.ID markers. <strong>RESTORE LIBRARY…</strong> preserves compatible slots, skips identical files and asks before each replacement. Keep a separate copy of referenced WAV files. A transfer stops if a bank contains pending .BAK or .NEW files. Back up these files before resolving the interrupted save.</p>
+<p><strong>PRESET MANAGER → More exports… → All sound banks</strong> writes presets from all nonempty banks A–H into FKPRESET, preserving instrument IDs and slot numbers. Choose a local folder, the card root, PROJ00 or FKPRESET. On the card the editor creates FKPRESET beside PROJ00 if missing. The original LXR firmware only reads complete kits. Use FREAKIT firmware for individual sounds.</p>
 <p>Review the path and counts. Identical files are skipped. Approve each replacement individually. Cancelling a replacement stops the entire operation before writing. Unrelated presets, kits, FX and WAV files stay in place. Copy referenced WAV files separately to SAMPLES. Wait for verification and eject the card in Finder.</p>
 <p>If interrupted, reconnect the same card on the same Mac. Choose <strong>EXPORT… → All sound banks</strong> and select the original destination again. <strong>Restore</strong> uses the local recovery copy to undo the interrupted transfer. If a target has since changed, recovery stops. Keep an independent backup of the card.</p>
-<p>In FREAKIT mode, use <strong>LIBRARY → EXPORT… → Sound bank → SD</strong> to transfer the selected bank. Choose the card root or FKPRESET, then the destination letter. <strong>IMPORT… → Sound bank from SD</strong> lets you select the source and local destination separately. The module uses bank letters. Copy referenced WAV files separately to SAMPLES. Back up the card before testing. The original STOCK firmware loads complete kits only.</p>
-<p><strong>VST3 1.51.133</strong> still uses the previous dialog. SAVE offers a free slot or replacement of the loaded file. SAVE AS… creates a copy.</p>
-<p><strong>Unlock FREAKIT…</strong> carries edits into a separate FREAKIT kit (FK01). The original stock firmware cannot load FK01. Keep the original SND by saving to a different destination. Use <strong>TOOLS → EDIT CURRENT KIT FOR STOCK…</strong> to check compatibility.</p>
+<p>Use <strong>PRESET MANAGER → More exports… → Sound bank → SD</strong> to transfer one bank. Choose the card root or FKPRESET and then the destination letter. The original LXR module reads complete kits only.</p>
+<p><strong>Unlock FREAKIT…</strong> carries edits into a separate FREAKIT kit (FK01). The original LXR firmware cannot load FK01. Keep the original SND by choosing a free slot.</p>
 <h3>Editing AV Hi-Hat</h3>
 <p>Select voice 6 → <strong>AV Hi-Hat</strong>.</p>
 <table>
@@ -1836,25 +1853,20 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 </thead>
 <tbody><tr>
-<td>Standalone</td>
-<td>Open a kit or folder. Use <strong>SAVE AS…</strong> for a copy.</td>
+<td>Save a copy</td>
+<td>Use <strong>SAVE AS…</strong> in a local project or in the current external project.</td>
 </tr>
 <tr>
-<td>VST3</td>
-<td>Save the DAW project to retain the instance state. Choose a destination again after reopening.</td>
-</tr>
-<tr>
-<td>Share between editors</td>
-<td><strong>LIBRARY → SAVE KIT PRESET…</strong> and <strong>LOAD KIT PRESET…</strong></td>
+<td>Share a kit</td>
+<td>Open <strong>LIBRARY → KITS</strong>. Choose the source and destination projects, then copy the kit.</td>
 </tr>
 </tbody></table>
 <h3>Export to the module</h3>
 <ol>
-<li>Finish scene edits with <strong>DONE</strong>.</li>
-<li>Choose <strong>TOOLS → EXPORT KIT FOR EURORACK…</strong>.</li>
-<li>Select a new folder. The export includes the kit, scenes and module list.</li>
-<li>Check the slot number in the <code>.snd</code> filename. Copy to a free slot in <code>PROJ00</code> on a copy of the kit card.</li>
-<li>Copy referenced WAVs to <code>SAMPLES</code> with their original filenames.</li>
+<li>Finish scene edits with <strong>DONE</strong> and save the kit.</li>
+<li>In <strong>LIBRARY → KITS</strong>, select a local project and choose <strong>Export Project…</strong>.</li>
+<li>Choose an empty folder or a backed-up card. Review any conflicts. Check the slot numbers in PROJ00.</li>
+<li>Keep the exported WAV files in SAMPLES. Use Beta 5 for .FKT files and only genuine .SND kits with original firmware.</li>
 </ol>
 </section>
 <section id="shortcuts"><h2>Shortcuts</h2><h3>Button combinations</h3>
@@ -2170,7 +2182,10 @@ summary{cursor:pointer;font-weight:650}
 </section>
 <section id="release-notes"><h2>Release Notes</h2><h3>What&#39;s new</h3>
 <ul>
-<li>On the SD card, kits and presets have numbered filenames such as <code>65-DIRT1.SND</code> and <code>023-DEEP.CMP</code>. Banks A–H apply to sounds and Send FX.</li>
+<li>FREAKIT saves .FKT kits and reads both .FKT and .SND. Older FREAKIT .SND files convert on save. Keep one file per slot. Check slot 64 before copying 64-INIT.FKT.</li>
+<li>The original firmware needs genuine LXR .SND kits. Never rename .FKT to .SND. Use Freakit Editor 1.51.175 or later for transfers.</li>
+<li>LXCP 3 sound presets include voice mix, pitch, velocity and modulation. Earlier sounds still load. Send FX stays on LXCP 2. Pan modulation now addresses voices 4–6 correctly.</li>
+<li>AV Sample attack and decay follow the selected Start–End range. Pitch Decay reaches 2 seconds.</li>
 <li>Each replacement requires confirmation. Conflicting files remain available for manual sorting.</li>
 <li>This beta passed simulated FAT32 tests and a reproducible ARM build. Physical module testing is pending.</li>
 </ul>

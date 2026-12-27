@@ -94,7 +94,7 @@ const uint8_t *CV_process(const uint8_t *kit, unsigned *panMask)
         if (route->key != key) {
             route->target = Matrix_target(channel, engine, Matrix_code(kit, i));
             const unsigned id = route->target.id;
-            route->pan = id == PAR_PAN1 + channel;
+            route->pan = id == voicePanParameter(channel);
             route->filter = FilterEnvKit_control(id);
             route->fx = FxKit_control(id);
             route->send = id == PAR_SEND_A + channel || id == PAR_SEND_B + channel ||
