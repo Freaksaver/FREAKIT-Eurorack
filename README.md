@@ -4,7 +4,7 @@ For the Erica Synths LXR DRUM Eurorack module (STM32F765VG). This independent fi
 
 [Download Public Beta 5](https://github.com/Freaksaver/FREAKIT-Eurorack/releases/tag/v1.0.1-beta.5) · [Firmware Manual](https://www.freaksaver.cz/pages/freakit?view=firmware-manual) · [Parameter Guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide)
 
-**Hardware testing is pending.** The firmware runs independently of the Mac editor, which is still in development.
+The firmware runs independently of the Mac editor, which is still in development.
 
 ## What's new in Public Beta 5
 
@@ -15,7 +15,7 @@ For the Erica Synths LXR DRUM Eurorack module (STM32F765VG). This independent fi
 
 ## Prepare the card
 
-FREAKIT is experimental firmware. Install and use it at your own risk. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.
+FREAKIT is experimental firmware. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.
 
 1. Back up everything on your original SD card.
 2. Unzip the FREAKIT firmware download.
