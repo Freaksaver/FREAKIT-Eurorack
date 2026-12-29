@@ -2,6 +2,12 @@
 
 [Download](https://www.freaksaver.cz/pages/freakit) · [Report a bug or suggest an idea](https://github.com/Freaksaver/FREAKIT-Eurorack/issues) · [Firmware Manual](https://www.freaksaver.cz/pages/freakit?view=firmware-manual) · [Parameter Guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide)
 
+## Freakit Editor
+
+A standalone Mac editor for creating, previewing and organizing kits and sounds. Compatible with both original LXR and FREAKIT firmware.
+
+[Download for Mac](https://www.freaksaver.cz/pages/freakit#editor) · [Editor Manual](https://www.freaksaver.cz/pages/freakit?view=editor-manual)
+
 ## Install on the LXR DRUM Eurorack
 
 1. Back up your original SD card. Unzip the firmware download.
