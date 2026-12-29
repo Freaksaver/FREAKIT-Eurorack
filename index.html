@@ -104,7 +104,7 @@ summary{cursor:pointer;font-weight:650}
 <li>Remove any older <code>LXRE*.img</code> files from the card. Download the <a href="https://www.ericasynths.lv/news/lxr-module-15">original Erica Synths Eurorack firmware</a> and copy its <code>.img</code> file to the root of the card.</li>
 <li>Follow steps 1–3 under Install. Restart if prompted and check the original firmware version on startup.</li>
 </ol>
-<p>The original firmware requires genuine LXR .SND kits. Keep .FKT and older FREAKIT .SND kits on a separate card. Contact Erica Synths if the updater fails to start or repeatedly fails with the official file.</p>
+<p>The original firmware requires genuine LXR .SND kits. Keep .FKT and older FREAKIT .SND kits off this card. Contact Erica Synths if the updater fails to start or repeatedly fails with the official file.</p>
 <p><a href="https://www.ericasynths.lv/media/LXR_eurorack_manual.pdf#page=20">Erica Synths update procedure</a></p>
 <p><a href="https://github.com/erica-synths/lxr-eurorack-app#installing-the-update">Official update instructions</a></p>
 </section>
@@ -1750,7 +1750,7 @@ summary{cursor:pointer;font-weight:650}
 <li><strong>Last two screens</strong> · Seconds since boot for peak CPU (PK), last Late, Over and ASP underrun. A dash means no event.</li>
 </ul>
 </section>
-<section id="freakit-editor"><h2>Freakit Editor</h2><p><strong>Standalone for Mac · In development</strong> · Apple Silicon, macOS 14 or later · <a href="https://www.freaksaver.cz/pages/freakit#editor">Editor availability and notifications</a></p>
+<section id="freakit-editor"><h2>Freakit Editor</h2><p><strong>Freakit Editor 1.0.0 Beta · Standalone for Mac</strong> · Apple Silicon, macOS 14 or later · <a href="https://www.freaksaver.cz/pages/freakit#editor">Download for Mac</a></p>
 <p>The editor lets you audition a kit on your Mac, change individual voices and transfer saved kits to the module by SD card. The firmware download contains the module update. You can use the module without the editor.</p>
 <h3>Choose the right kit</h3>
 <p>You can edit original LXR kits and use them with the original firmware. Kits that use new Freakit features require Freakit firmware.</p>
@@ -2096,7 +2096,7 @@ summary{cursor:pointer;font-weight:650}
 <section id="release-notes"><h2>Release Notes</h2><h3>What&#39;s new</h3>
 <ul>
 <li>FREAKIT saves .FKT kits and reads both .FKT and .SND. Supported older FREAKIT .SND kits convert on save. Choose a free slot to keep the original. Keep one file per slot. Check slot 64 before copying 64-INIT.FKT.</li>
-<li>The original firmware needs genuine LXR .SND kits. Never rename .FKT to .SND. The Mac editor is in development. You can install and use this firmware without it.</li>
+<li>The original firmware needs genuine LXR .SND kits. Never rename .FKT to .SND. The first public release of Freakit Editor for Mac is available as 1.0.0 Beta. You can use the firmware without the editor.</li>
 <li>LXCP 3 sound presets include voice mix, pitch, velocity and modulation. Earlier sounds still load. Send FX stays on LXCP 2. Pan modulation now addresses voices 4–6 correctly.</li>
 <li>AV Sample attack and decay follow the selected Start–End range. Pitch Decay reaches 2 seconds. Older kits may sound different.</li>
 <li>Each replacement requires confirmation. Conflicting files remain available for manual sorting.</li>
