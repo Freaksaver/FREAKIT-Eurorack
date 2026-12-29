@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FREAKIT Eurorack · 1.0.1 Public Beta 5 · Manual</title>
+<title>FREAKIT Eurorack · 1.0.5 BETA · Manual</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#202427;background:#f8f8f5;font:16px/1.6 system-ui,sans-serif}
@@ -32,7 +32,7 @@ summary{cursor:pointer;font-weight:650}
 @media print{body{background:white}main{display:block}details{display:none}h2,h3{break-after:avoid}tr{break-inside:avoid}}
 </style>
 <header id="top">
-<span>FREAKIT EURORACK / 1.0.1 Public Beta 5</span>
+<span>FREAKIT EURORACK / 1.0.5 BETA</span>
 <h1>Firmware Manual</h1>
 <a href="FREAKIT_Menu.html">Parameter Guide</a> · <a href="pdf/FREAKIT_Parameter_Guide.pdf">PDF</a> · <a href="https://www.freaksaver.cz/pages/freakit">Freaksaver</a>
 </header>
@@ -53,12 +53,12 @@ summary{cursor:pointer;font-weight:650}
 <a href="#release-notes">Release Notes</a>
 <a href="#credits-license">Credits & License</a></details></nav>
 <article><section id="installation-recovery"><h2>Installation & Recovery</h2><p>For the <strong>Erica Synths LXR DRUM Eurorack</strong> only. No editor required.</p>
-<h3>Moving to Public Beta 5</h3>
+<h3>Moving to 1.0.5 BETA</h3>
 <ul>
 <li><strong>Kits.</strong> Open original .SND kits and compatible older FREAKIT kits. Save as .FKT in a free slot to keep your original file.</li>
 <li><strong>Presets.</strong> LXCP 3 adds voice mix and modulation. Older sounds still load. Send FX uses LXCP 2.</li>
 <li><strong>AV Sample.</strong> Attack and decay follow the selected range. Pitch Decay reaches 2 seconds.</li>
-<li><strong>Pan modulation.</strong> Beta 5 corrects the destination for voices 4–6.</li>
+<li><strong>Pan modulation.</strong> 1.0.5 BETA corrects the destination for voices 4–6.</li>
 </ul>
 <h3>Prepare the card</h3>
 <p>FREAKIT is experimental firmware. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.</p>
@@ -88,7 +88,7 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 <tr>
 <td>Update file</td>
-<td><code>LXRE_FREAKIT_Eurorack_1.0.1_Public_Beta_5.img</code></td>
+<td><code>LXRE_FREAKIT_Eurorack_1.0.5_BETA.img</code></td>
 </tr>
 </tbody></table>
 <h3>Install</h3>
@@ -96,7 +96,7 @@ summary{cursor:pointer;font-weight:650}
 <li>Turn the module off and insert the card.</li>
 <li>Hold <strong>DATA</strong> while turning it on. Release at <strong>LXR Updater</strong>.</li>
 <li>Keep the power on and the card inserted until <strong>Update OK!</strong> appears.</li>
-<li>Restart if prompted. Look for <code>FREAKIT Eurorack</code> and <code>1.0.1 Public B5</code>.</li>
+<li>Restart if prompted. Look for <code>FREAKIT Eurorack</code> and <code>1.0.5 BETA</code>.</li>
 </ol>
 <h3>Recovery</h3>
 <ol>
@@ -765,7 +765,7 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 <tr>
 <td>Lower <strong>MOD</strong></td>
-<td>Pitch Amount (center 64) and Pitch Decay. Beta 5 extends the upper half of Pitch Decay to 2 s. Earlier firmware reaches 200 ms.</td>
+<td>Pitch Amount (center 64) and Pitch Decay. 1.0.5 BETA extends the upper half of Pitch Decay to 2 s. Earlier firmware reaches 200 ms.</td>
 </tr>
 <tr>
 <td><strong>FILTER</strong> and <strong>MIX</strong></td>
@@ -1552,7 +1552,7 @@ summary{cursor:pointer;font-weight:650}
 </thead>
 <tbody><tr>
 <td><code>Load Kit</code></td>
-<td>Turn <strong>DATA</strong> to select a slot, then press to load. Beta 5 shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
+<td>Turn <strong>DATA</strong> to select a slot, then press to load. 1.0.5 BETA shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
 </tr>
 <tr>
 <td><code>Save Kit</code></td>
@@ -1590,8 +1590,8 @@ summary{cursor:pointer;font-weight:650}
 <li>Move the newer kit out of the slot.</li>
 <li>Change the backup extension to <code>.SND</code>.</li>
 </ol>
-<p>Kit filenames start with the slot number, for example <code>65-DIRT1.FKT</code>. Beta 5 reads original .SND files, older FREAKIT .SND files and .FKT files, including older pNNN names. Saving a kit writes .FKT. Use a single file per slot, including slot 64 when updating the supplied INIT kit.</p>
-<p>The original firmware and earlier FREAKIT betas do not load .FKT. Keep older FREAKIT .SND files off cards used with the original firmware. Save each supported legacy kit in Beta 5 to write a .FKT file. Never change .FKT to .SND.</p>
+<p>Kit filenames start with the slot number, for example <code>65-DIRT1.FKT</code>. 1.0.5 BETA reads original .SND files, older FREAKIT .SND files and .FKT files, including older pNNN names. Saving a kit writes .FKT. Use a single file per slot, including slot 64 when updating the supplied INIT kit.</p>
+<p>The original firmware and earlier FREAKIT betas do not load .FKT. Keep older FREAKIT .SND files off cards used with the original firmware. Save each supported legacy kit in 1.0.5 BETA to write a .FKT file. Never change .FKT to .SND.</p>
 <ul>
 <li><strong>Startup</strong> · Last selected slot and explicit save. Scene 1, Morph at zero, no manual overrides.</li>
 <li><strong>Damaged FK01</strong> · The current kit stays intact.</li>
@@ -1767,7 +1767,7 @@ summary{cursor:pointer;font-weight:650}
 <td>Genuine LXR ORIGINAL .SND kits</td>
 </tr>
 <tr>
-<td>FREAKIT 1.0.1 Public Beta 5</td>
+<td>FREAKIT 1.0.5 BETA</td>
 <td>Original .SND kits, supported older FREAKIT .SND kits and new .FKT kits</td>
 </tr>
 </tbody></table>
@@ -1781,7 +1781,7 @@ summary{cursor:pointer;font-weight:650}
 <li>Eject the card on the Mac. With the module off, insert it. Power on, select <strong>Load Kit</strong> and choose the destination slot.</li>
 </ol>
 <h3>Compatibility</h3>
-<p>Use Public Beta 5 for .FKT kits, LXCP 3 sound presets and the updated AV Sample envelope. Send FX presets use LXCP 2. The editor’s firmware reminder cannot detect which version is installed on the module. Check the version on the startup display.</p>
+<p>Use 1.0.5 BETA for .FKT kits, LXCP 3 sound presets and the updated AV Sample envelope. Send FX presets use LXCP 2. The editor’s firmware reminder cannot detect which version is installed on the module. Check the version on the startup display.</p>
 </section>
 <section id="shortcuts"><h2>Shortcuts</h2><h3>Button combinations</h3>
 <p>In a combination, hold the first button and tap the second.</p>
@@ -2118,7 +2118,7 @@ summary{cursor:pointer;font-weight:650}
 <li><strong>Source ZIP</strong> contains the matching firmware sources, build instructions and licence notices.</li>
 </ul>
 <p>Back up your SD card. Unzip the firmware download. Copy the contents of <code>SD_CARD</code> to the root of an empty FAT32 card. It includes the update file, <code>PROJ00</code> for kits, <code>FKPRESET</code> for sound and Send FX presets and <code>SAMPLES</code> for your WAVs.</p>
-<p>After the update, check for <code>FREAKIT Eurorack</code> and <code>1.0.1 Public B5</code> on startup.</p>
+<p>After the update, check for <code>FREAKIT Eurorack</code> and <code>1.0.5 BETA</code> on startup.</p>
 <h3>Beta limits</h3>
 <p>FREAKIT is still in development. Features may change.</p>
 <p><a href="https://www.freaksaver.cz/pages/freakit?view=firmware-manual">Firmware Manual</a> · <a href="FREAKIT_Menu.html">Parameter Guide</a> · <a href="https://www.freaksaver.cz/pages/freakit">Report a bug or suggest an idea</a></p>

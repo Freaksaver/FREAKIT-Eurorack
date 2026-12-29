@@ -1,6 +1,6 @@
 # FREAKIT · Parameter Guide
 
-FREAKIT Eurorack · Firmware 1.0.1 Public Beta 5
+FREAKIT Eurorack · Firmware 1.0.5 BETA
 
 FREAKIT is still in development. Features and controls may change over time.
 

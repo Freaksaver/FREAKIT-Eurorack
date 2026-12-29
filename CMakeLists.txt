@@ -12,15 +12,13 @@ if(NOT CMAKE_TOOLCHAIN_FILE)
 endif()
 
 option(FREAKIT_EURO_STANDARD "Build the six-voice, two-send Standard edition" OFF)
-# Standard uses major.minor.patch.beta, independent of the earlier test series.
-set(FREAKIT_STANDARD_VERSION 1.0.1.5)
+# Standard uses major.minor.patch, independent of the earlier test series.
+set(FREAKIT_STANDARD_VERSION 1.0.5)
 if(FREAKIT_EURO_STANDARD)
     project(LXR_V2_STM32F765_Eurorack VERSION ${FREAKIT_STANDARD_VERSION}
         DESCRIPTION "FREAKIT Eurorack" LANGUAGES C CXX ASM)
-    set(freakit_series "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
-    set(freakit_beta ${PROJECT_VERSION_TWEAK})
-    set(freakit_version "${freakit_series} Public Beta ${freakit_beta}")
-    set(freakit_image_name LXRE_FREAKIT_Eurorack_${freakit_series}_Public_Beta_${freakit_beta})
+    set(freakit_version "${PROJECT_VERSION} BETA")
+    set(freakit_image_name LXRE_FREAKIT_Eurorack_${PROJECT_VERSION}_BETA)
     # Keep the complete, tested OPT5 configuration. The public name is independent.
     add_compile_definitions(FREAKIT_EURO_RAM=1 FREAKIT_EURO_STANDARD=1 FREAKIT_DUO_TEST=1 FREAKIT_FIXED_DJF=1
         FREAKIT_SAFE=3 FREAKIT_LAYOUT_TEST=2 FREAKIT_SAFE4=1 FREAKIT_CRS85=1

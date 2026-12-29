@@ -13,9 +13,6 @@ def check(ok, reason):
     if not ok:
         raise SystemExit('STOP: ' + reason)
 
-def standard_splash(version):
-    return version.replace(' Public Beta ', ' Public B')
-
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -54,7 +51,7 @@ def build(src, out, standard=False):
     cache=dict(re.findall(r'^(\w+):\w+=(.*)$',(out/'CMakeCache.txt').read_text(),re.M))
     version=cache['CMAKE_PROJECT_VERSION']
     check(cache['FREAKIT_EURO_STANDARD']==('ON' if standard else 'OFF'),'edition')
-    check(re.fullmatch(r'\d+\.\d+\.\d+\.\d+' if standard else r'\d+\.\d+\.\d+',version)
+    check(re.fullmatch(r'\d+\.\d+\.\d+',version)
           and cache['CMAKE_PROJECT_NAME']==TARGET,'target/version')
     for key in ('BOOTLOADER_DIR','BOOTLOADER_HEX','STARTUP_KIT','DEMO_KIT','DEMO_SCENES','ITCM_OPT'):
         check(cache['LXR_'+key]=='','unexpected '+key)
@@ -64,16 +61,14 @@ def build(src, out, standard=False):
     print('Preflight OK. STM32F765VG, application only, max payload',END-BASE,flush=True)
     subprocess.run(['cmake','--build',out,'--target',TARGET],check=True)
     elf=out/TARGET
-    series,beta=version.rsplit('.',1)
-    version=series+(' Public Beta ' if standard else ' beta ')+beta
+    version=version+' BETA' if standard else ' beta '.join(version.rsplit('.',1))
     product='FREAKIT Eurorack' if standard else 'FREAKIT Euro'
     img=out/('LXRE_'+(product+' '+version).replace(' ','_')+'.img')
     payload,reset=validate(img)
     check(payload==(out/(TARGET+'.bin')).read_bytes() and (product+'\0').encode() in payload
           and version.encode()+b'\0' in payload,'BIN or splash')
     if standard:
-        check((standard_splash(version) + '\0').encode() in payload and
-              b'FREAKIT Eurorack %s diag=1' in payload, 'Standard splash and diagnostics')
+        check(len(version)<=16 and b'FREAKIT Eurorack %s diag=1' in payload, 'Standard splash and diagnostics')
     mapping=(out/(TARGET+'.map')).read_text()
     high={}
     for name,(start,size) in REGIONS.items():

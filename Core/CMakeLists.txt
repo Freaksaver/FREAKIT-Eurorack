@@ -38,7 +38,7 @@ endif()
 
 # Shown on the boot splash screen; comes from project(VERSION) in the top-level CMakeLists.txt.
 set_source_files_properties(Src/main.c Src/Soundengine/DiagnosticLog.c PROPERTIES
-    COMPILE_DEFINITIONS "FIRMWARE_VERSION=\"${freakit_version}\";FIRMWARE_SHORT_VERSION=\"${freakit_series} Public B${freakit_beta}\""
+    COMPILE_DEFINITIONS "FIRMWARE_VERSION=\"${freakit_version}\";FIRMWARE_SHORT_VERSION=\"${freakit_version}\""
 )
 
 # Hardware inputs/outputs: shift-register buttons/LEDs, pots and CV inputs.

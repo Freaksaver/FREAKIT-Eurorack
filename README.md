@@ -1,4 +1,4 @@
-# FREAKIT Eurorack 1.0.1 Public Beta 5
+# FREAKIT Eurorack 1.0.5 BETA
 
 [Download and support](https://www.freaksaver.cz/pages/freakit) · [Firmware Manual](https://www.freaksaver.cz/pages/freakit?view=firmware-manual) · [Parameter Guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide)
 
@@ -8,7 +8,7 @@
 2. Copy the contents of `SD_CARD` to the root of an empty FAT32 card.
 3. With the module off, insert the card. Hold **DATA** while powering on. Release at **LXR Updater**.
 4. Keep the module powered on and the card inserted until **Update OK!** appears.
-5. Restart if prompted. Check for `1.0.1 Public B5` on startup.
+5. Restart if prompted. Check for `1.0.5 BETA` on startup.
 
 ## Restore the original firmware
 
