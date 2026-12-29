@@ -1,6 +1,6 @@
 # FREAKIT Eurorack 1.0.5 BETA
 
-[Download and support](https://www.freaksaver.cz/pages/freakit) · [Firmware Manual](https://www.freaksaver.cz/pages/freakit?view=firmware-manual) · [Parameter Guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide)
+[Download](https://www.freaksaver.cz/pages/freakit) · [Report a bug or suggest an idea](https://github.com/Freaksaver/FREAKIT-Eurorack/issues) · [Firmware Manual](https://www.freaksaver.cz/pages/freakit?view=firmware-manual) · [Parameter Guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide)
 
 ## Install on the LXR DRUM Eurorack
 
@@ -12,10 +12,9 @@
 
 ## Restore the original firmware
 
-1. Download the [official Eurorack firmware](https://www.ericasynths.lv/news/lxr-module-15).
-2. Copy only the official update file to the root of a separate empty FAT32 card.
-3. Repeat steps 3–5 above and check for the original version on startup.
-4. Turn the module off and reinsert your original SD card.
+1. Restore your original SD card contents from your backup to an empty FAT32 card.
+2. Remove any older `LXRE*.img` files from the card. Download the [original Erica Synths Eurorack firmware](https://www.ericasynths.lv/news/lxr-module-15) and copy its `.img` file to the root of the card.
+3. Follow steps 3–4 above. Restart if prompted and check the original firmware version on startup.
 
 ## Build from source
 
