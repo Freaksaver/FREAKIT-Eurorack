@@ -1,0 +1,36 @@
+Standalone editor for LXR DRUM Eurorack
+
+An independent project by Adam Vandal / Freaksaver. It is not an official
+Erica Synths product. All trademarks belong to their respective owners.
+
+This editor is distributed under the GNU General Public License, version 3
+only (GPL-3.0-only), without any warranty, including the implied warranties
+of merchantability or fitness for a particular purpose. See LICENSE for
+the full terms. Keep these notices with redistributed copies.
+
+The editor adapts the Eurorack engine for macOS. Changes include native
+audio rendering and MIDI, host file access, a project library and a graphical
+interface. The app does not contain a firmware updater or bootloader.
+
+LXR DRUM Eurorack firmware and InitKit
+Copyright (C) 2012-2026 Erica Synths
+https://github.com/erica-synths/lxr-eurorack-app
+See NOTICE.md for the original terms, including the applicable
+additional terms under section 7. The firmware notice also lists components
+of the full hardware project that are not included in this editor.
+
+Freakit Editor for macOS
+Copyright (C) 2026 Adam Vandal / Freaksaver. Modified 2026-12-29.
+The editor uses the firmware InitKit. Factory SD kits are not included.
+
+FREAKIT firmware changes, AV instruments and processing
+Adam Vandal / Freaksaver. See FREAKIT.txt for the firmware contributions.
+AV Kick and AV Simple Bass include work from TECHNO KICK and Modular Drums.
+The AV Hi-Hat uses two recordings by Adam Vandal / Freaksaver.
+
+Host compatibility headers for STM32 and HAL
+Copyright (C) 2026 LXR-02 Emu contributors, GPL-3.0-only
+https://github.com/bg1eym/lxr-desktop-app/tree/emu/emu/shim
+
+For the source and build instructions, use the source archive matching
+the version and build number shown in About on the editor download page.

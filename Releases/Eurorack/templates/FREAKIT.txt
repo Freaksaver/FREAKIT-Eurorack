@@ -1,0 +1,14 @@
+FREAKIT firmware contributions
+Copyright (C) 2026 Adam Vandal / Freaksaver
+
+To the extent that I hold the necessary rights, I license my original
+contributions to this firmware under the GNU General Public License,
+version 3 only (GPL-3.0-only). I also grant, for those contributions,
+the additional permission under section 7 set out in NOTICE.md under
+"Additional permission under GNU GPL version 3 section 7", including
+the permission to combine with STMicroelectronics software and the
+corresponding source requirement stated there.
+
+See LICENSE and NOTICE.md for the complete terms. This grant does not
+change the terms of third-party material or grant rights to trademarks
+or hardware.

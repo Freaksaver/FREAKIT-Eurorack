@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>LXRPerformanceScenes</string>
+<key>CFBundleIdentifier</key><string>cz.freaksaver.lxr-bass-drum</string>
+<key>CFBundleName</key><string>Freakit Editor</string>
+<key>CFBundleDisplayName</key><string>Freakit Editor</string>
+<key>CFBundleIconFile</key><string>LXRStandalone.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>157</string>
+<key>FreakitBeta</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+</dict></plist>

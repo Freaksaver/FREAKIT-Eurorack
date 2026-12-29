@@ -1,0 +1,28 @@
+# The device preset manager also owns FatFs and the hardware project bank.
+# Compile its two DSP routines against an instance-local target on the Mac.
+set(preset_source "${FW}/Core/Src/Preset/presetManager.c")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${preset_source}")
+file(READ "${preset_source}" preset_manager)
+function(read_preset_routine signature output)
+    string(FIND "${preset_manager}" "${signature}\n{" start)
+    if(start LESS 0)
+        message(FATAL_ERROR "Missing firmware routine: ${signature}")
+    endif()
+    string(SUBSTRING "${preset_manager}" ${start} -1 tail)
+    string(FIND "${tail}" "\n}" end)
+    if(end LESS 0)
+        message(FATAL_ERROR "Incomplete firmware routine: ${signature}")
+    endif()
+    math(EXPR length "${end} + 2")
+    string(SUBSTRING "${tail}" 0 ${length} routine)
+    set(${output} "${routine}" PARENT_SCOPE)
+endfunction()
+read_preset_routine("static uint8_t interpolate(uint8_t a, uint8_t b, uint8_t x)" interpolation)
+read_preset_routine("void preset_morph_tick()" tick)
+# Each dispatch is independent. Device scratch must not be shared by plug-in instances.
+string(REPLACE "static MidiMsg msg" "MidiMsg msg" tick "${tick}")
+string(REPLACE "void preset_morph_tick()" "static inline void host_morph_tick(unsigned morph_state, unsigned morph_index, uint8_t preset_morphValue, const uint8_t *base, const uint8_t *target)" tick "${tick}")
+string(REPLACE "mainParameters[activeParameters[PAR_MORPH_TARGET]][morph_index]" "target[morph_index]" tick "${tick}")
+string(REPLACE "activeParameters[morph_index]" "base[morph_index]" tick "${tick}")
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/FirmwareKitMorph.inc"
+    CONTENT "@interpolation@\n@tick@\n" @ONLY)
