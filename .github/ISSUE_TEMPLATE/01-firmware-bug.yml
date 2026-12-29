@@ -1,0 +1,31 @@
+name: Report a firmware bug
+description: Something went wrong on your LXR DRUM Eurorack module.
+labels: ["Firmware", "Bug"]
+body:
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: Check the version shown when the module starts.
+      placeholder: "e.g. 1.0.5 BETA"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      description: Which kit, voice or effect were you using? If it happened only once, describe what you did just before it happened.
+    validations:
+      required: true
+  - type: input
+    id: editor
+    attributes:
+      label: Editor version
+      description: Only if you used the editor to prepare or transfer the kit.

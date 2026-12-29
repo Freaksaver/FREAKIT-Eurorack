@@ -1,0 +1,38 @@
+name: Report an editor bug
+description: Something went wrong in Freakit Editor on your Mac.
+labels: ["Editor", "Bug"]
+body:
+  - type: input
+    id: editor
+    attributes:
+      label: Editor version
+      description: In Freakit Editor, open TOOLS → CREDITS.
+      placeholder: "e.g. 1.0.0 Beta"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Check the Apple menu → About This Mac.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      description: List the steps you took. If relevant, mention the kit format (LXR ORIGINAL or FREAKIT) and whether you used a local project or an SD card.
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Module firmware version
+      description: Only if the problem involves the module or a kit transfer.

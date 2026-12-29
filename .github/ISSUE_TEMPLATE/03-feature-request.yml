@@ -1,0 +1,21 @@
+name: Suggest a feature
+description: Share an idea for the firmware, Freakit Editor or both.
+labels: ["Feature request"]
+body:
+  - type: dropdown
+    id: product
+    attributes:
+      label: Where would you use this feature?
+      options:
+        - Firmware
+        - Editor
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: Describe your idea and how it would help you make music or manage your kits.
+    validations:
+      required: true
