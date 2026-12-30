@@ -8,6 +8,8 @@ A standalone Mac editor for creating, previewing and organizing kits and sounds.
 
 [Download for Mac](https://www.freaksaver.cz/pages/freakit#editor) · [Editor Manual](https://www.freaksaver.cz/pages/freakit?view=editor-manual)
 
+If you enjoy FREAKIT, you can [buy me a coffee on Ko-fi](https://ko-fi.com/freaksaver).
+
 ## Install on the LXR DRUM Eurorack
 
 1. Back up your original SD card. Unzip the firmware download.
