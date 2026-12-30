@@ -47,25 +47,16 @@ summary{cursor:pointer;font-weight:650}
 <a href="#performance-scenes-morphing">Performance Scenes & Morphing</a>
 <a href="#randomizer">Randomizer</a>
 <a href="#kits-presets">Kits & Presets</a>
-<a href="#freakit-editor">Freakit Editor</a>
 <a href="#shortcuts">Shortcuts</a>
 <a href="#troubleshooting">Troubleshooting</a>
-<a href="#release-notes">Release Notes</a>
-<a href="#credits-license">Credits & License</a></details></nav>
+<a href="#diagnostics">Diagnostics</a></details></nav>
 <article><section id="installation-recovery"><h2>Installation & Recovery</h2><p>For the <strong>Erica Synths LXR DRUM Eurorack</strong> only. No editor required.</p>
-<h3>Moving to 1.0.5 BETA</h3>
-<ul>
-<li><strong>Kits.</strong> Open original .SND kits and compatible older FREAKIT kits. Save as .FKT in a free slot to keep your original file.</li>
-<li><strong>Presets.</strong> LXCP 3 adds voice mix and modulation. Older sounds still load. Send FX uses LXCP 2.</li>
-<li><strong>AV Sample.</strong> Attack and decay follow the selected range. Pitch Decay reaches 2 seconds.</li>
-<li><strong>Pan modulation.</strong> 1.0.5 BETA corrects the destination for voices 4–6.</li>
-</ul>
 <h3>Prepare the card</h3>
 <p>FREAKIT is experimental firmware. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.</p>
 <ol>
 <li>Back up your original SD card and unzip the firmware download.</li>
 <li>Copy the contents of <code>SD_CARD</code> to the root of an empty FAT32 card.</li>
-<li>Before restoring your kits, check slot 64. Keep one kit file per slot.</li>
+<li>Slot 64 contains the FREAKIT Init Kit. If you already have a kit in this slot, keep only one of them.</li>
 </ol>
 <table>
 <thead>
@@ -102,17 +93,17 @@ summary{cursor:pointer;font-weight:650}
 <ol>
 <li>Restore your original SD card contents from your backup to an empty FAT32 card.</li>
 <li>Remove any older <code>LXRE*.img</code> files from the card. Download the <a href="https://www.ericasynths.lv/news/lxr-module-15">original Erica Synths Eurorack firmware</a> and copy its <code>.img</code> file to the root of the card.</li>
-<li>Follow steps 1–3 under Install. Restart if prompted and check the original firmware version on startup.</li>
+<li>Follow steps 1–3 under <strong>Install</strong>. Restart if prompted and check the original firmware version on startup.</li>
 </ol>
-<p>The original firmware requires genuine LXR .SND kits. Keep .FKT and older FREAKIT .SND kits off this card. Contact Erica Synths if the updater fails to start or repeatedly fails with the official file.</p>
-<p><a href="https://www.ericasynths.lv/media/LXR_eurorack_manual.pdf#page=20">Erica Synths update procedure</a></p>
+<p>The original firmware requires genuine LXR .SND kits. Keep .FKT and older FREAKIT .SND kits off this card.</p>
+<p><a href="https://www.ericasynths.lv/service/file/download/product_id/1099/file_id/465/#page=32">Erica Synths update procedure</a></p>
 <p><a href="https://github.com/erica-synths/lxr-eurorack-app#installing-the-update">Official update instructions</a></p>
 </section>
 <section id="sound-engines"><h2>Sound Engines</h2><ul>
 <li><strong>Six slots, seven triggers.</strong> CL HH and OP HH share slot 6, its mixer and matrix.</li>
 <li><strong>LXR Hi-Hat and AV Hi-Hat</strong> both have separate decay controls for closed and open hits.</li>
 <li><strong>AV Hi-Hat</strong> also has separate volume controls for closed and open hits.</li>
-<li><strong>Simultaneous triggers</strong> play the open hit on both engines. The next closed hit cuts it off.</li>
+<li><strong>Open Hi-Hat takes priority</strong> when both triggers arrive simultaneously. A subsequent closed hi-hat trigger cuts it off.</li>
 </ul>
 <h3>Assign an engine</h3>
 <ol>
@@ -122,6 +113,7 @@ summary{cursor:pointer;font-weight:650}
 <li>Save the kit. For <code>N/A</code>, choose an available engine.</li>
 </ol>
 <p>The menu accounts for the other five voices. The table shows all possible positions. On voice 6, Cymbal uses both hat inputs for the same sound.</p>
+<p>These limits help keep CPU and memory usage within the module’s capacity.</p>
 <table>
 <thead>
 <tr>
@@ -510,11 +502,6 @@ summary{cursor:pointer;font-weight:650}
 <td><code>*** EMPTY ***</code></td>
 </tr>
 </tbody></table>
-<ul>
-<li><strong>New voices</strong> · Fuller, shorter envelope. Older ATK kits keep their envelope.</li>
-<li><strong>All kits</strong> · +3 dB before limiting and transient shaping. Same velocity curve.</li>
-<li>Check the mix with strong transients or Drive.</li>
-</ul>
 <table>
 <thead>
 <tr>
@@ -638,20 +625,9 @@ summary{cursor:pointer;font-weight:650}
 <td>Filter the hat.</td>
 </tr>
 </tbody></table>
-<ul>
-<li><strong>Older sounds</strong> keep their curve, including bypass at 127 where supported.</li>
-<li><strong>hpf</strong> switches to the continuous curve on the next hit.</li>
-<li><strong>Bdy</strong> enables whole-hat processing on early kits with the old curve.</li>
-<li>Save the kit or sound to keep the change.</li>
-</ul>
-<h3>AV Clap and AV Snare</h3>
-<p>Choose <strong>MIX 2 → Eng</strong> on voices 1–5.</p>
-<ul>
-<li><strong>No snare</strong> · Up to two claps.</li>
-<li><strong>Snr, ASN or both</strong> · One clap.</li>
-<li>Each engine has its own controls, scene targets, modulation and randomization.</li>
-</ul>
-<p>Knobs run left to right. A dash marks an unused knob.</p>
+<h3>AV Clap (ACP)</h3>
+<p>On voices 1–5, choose <strong>MIX 2 → Eng → ACP</strong>. You can use up to two claps per kit. If you use Snare (Snr), AV Snare (ASN) or both, you can use one clap.</p>
+<p>Knobs run from left to right.</p>
 <table>
 <thead>
 <tr>
@@ -677,6 +653,9 @@ summary{cursor:pointer;font-weight:650}
 <td><code>GtA</code> Gate amount</td>
 </tr>
 </tbody></table>
+<h3>AV Snare (ASN)</h3>
+<p>On voices 1–5, choose <strong>MIX 2 → Eng → ASN</strong>. You can use one AV Snare per kit, even if another voice uses Snare (Snr).</p>
+<p>Knobs run from left to right. A dash marks an unused knob.</p>
 <table>
 <thead>
 <tr>
@@ -745,8 +724,9 @@ summary{cursor:pointer;font-weight:650}
 <li>Pause on a file. The previous WAV plays until the preview is ready. An empty voice prepares the first file automatically.</li>
 <li>Audition with a trigger or the lower voice button.</li>
 <li>Press <strong>DATA</strong> to assign. Press <strong>EDIT</strong> to cancel.</li>
-<li>Save the kit or sound preset to keep the relative path. Copy the WAV with it. The editor uses <code>SAMPLES</code> at the Virtual SD root.</li>
+<li>Save the kit or sound preset to keep the relative path. Copy the WAV with it.</li>
 </ol>
+<p><strong>OSC</strong> · <code>Set</code> Sample ready · <code>Mis</code> Sample file missing · <code>Err</code> Sample file cannot be read.</p>
 <table>
 <thead>
 <tr>
@@ -760,37 +740,17 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 <tr>
 <td><strong>AEG</strong></td>
-<td>Attack fades in from Start. The defaults play the original onset and full tail. Attack and Decay follow the selected Start–End range. Lower Decay from 127 to extend a fade backwards from End. Earlier firmware trims the tail instead.</td>
+<td>Attack fades in from Start. The defaults play the original onset and full tail. Attack and Decay follow the selected Start–End range. Lower Decay from 127 to extend a fade backwards from End.</td>
 </tr>
 <tr>
 <td>Lower <strong>MOD</strong></td>
-<td>Pitch Amount (center 64) and Pitch Decay. 1.0.5 BETA extends the upper half of Pitch Decay to 2 s. Earlier firmware reaches 200 ms.</td>
+<td>Pitch Amount (center 64) and Pitch Decay. Pitch Decay ranges up to 2 seconds.</td>
 </tr>
 <tr>
 <td><strong>FILTER</strong> and <strong>MIX</strong></td>
 <td>Standard voice filter, volume, pan, routing and send levels.</td>
 </tr>
 </tbody></table>
-<h3>Test the SD card</h3>
-<ol>
-<li>Play a long WAV. Retrigger it rapidly.</li>
-<li>Browse another WAV with effects active.</li>
-<li>From EDIT, press <strong>SHIFT + SAVE/LOAD</strong> twice.</li>
-<li>Select <strong>CPU / RAM Info</strong>. Press <strong>DATA</strong> and scroll.</li>
-</ol>
-<ul>
-<li><code>ASP streams</code> shows active long streams and occupied cache.</li>
-<li><code>ASP SD read max</code> shows worst DMA read time, in microseconds.</li>
-<li><strong>SD errors</strong> · WAV covers streaming and browsing. FS covers card reads and writes. Timeouts count as errors. Each counter stops at 9999.</li>
-<li><code>ASP buffer min</code> shows the lowest remaining streamed frame count. Divide by 44.14 for milliseconds at neutral pitch.</li>
-<li><strong>ASP underruns</strong> · Missing data. Audio fades while time advances. <strong>cap</strong> counts skipped hits at the stream limit.</li>
-<li><strong>CPU … PK</strong> · Current and peak load. <strong>Over</strong> counts blocks at or above budget. <strong>Miss</strong> counts unavailable blocks.</li>
-<li><code>CPU OVERLOAD</code> and <code>Reduce FX load</code> appear for 1.5 seconds after an overrun. Warnings are at least 15 seconds apart. File operations take priority.</li>
-<li><strong>Export Log</strong> includes slot types, amounts, Drive and Ducking. Mac DSP warnings measure local processing.</li>
-</ul>
-<p>Peak and count readings accumulate from power-on. Power-cycle before comparing cards or separate test runs.</p>
-<p><strong>PCM pool</strong> · 52 KiB shared by starts and streams. Up to 8,192 frames from Start can stay in RAM. Browsing or assigning files can reclaim space.</p>
-<p><strong>OSC</strong> · <code>Set</code> ready · <code>Mis</code> missing · <code>Err</code> read or decode error.</p>
 </section>
 <section id="modulation-lfo"><h2>Modulation & LFO</h2><p>The global <strong>CV Save</strong> menu retains its legacy kit/glo selector. Both settings use the modulation assignments stored in each kit.</p>
 <ol>
@@ -1551,7 +1511,7 @@ summary{cursor:pointer;font-weight:650}
 </thead>
 <tbody><tr>
 <td><code>Load Kit</code></td>
-<td>Turn <strong>DATA</strong> to select a slot, then press to load. 1.0.5 BETA shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
+<td>Turn <strong>DATA</strong> to select a slot, then press to load. The display shows <code>Unsupported kit</code> for an incompatible instrument combination, effect or route. The file stays unchanged. Edit a copy in the earlier version before importing.</td>
 </tr>
 <tr>
 <td><code>Save Kit</code></td>
@@ -1589,8 +1549,8 @@ summary{cursor:pointer;font-weight:650}
 <li>Move the newer kit out of the slot.</li>
 <li>Change the backup extension to <code>.SND</code>.</li>
 </ol>
-<p>Kit filenames start with the slot number, for example <code>65-DIRT1.FKT</code>. 1.0.5 BETA reads original .SND files, older FREAKIT .SND files and .FKT files, including older pNNN names. Saving a kit writes .FKT. Use a single file per slot, including slot 64 when updating the supplied INIT kit.</p>
-<p>The original firmware and earlier FREAKIT betas do not load .FKT. Keep older FREAKIT .SND files off cards used with the original firmware. Save each supported legacy kit in 1.0.5 BETA to write a .FKT file. Never change .FKT to .SND.</p>
+<p>Kit filenames start with the slot number, for example <code>65-DIRT1.FKT</code>. FREAKIT reads original .SND files, older FREAKIT .SND files and .FKT files, including older pNNN names. Saving a kit writes .FKT. Use a single file per slot, including slot 64 when updating the supplied INIT kit.</p>
+<p>The original firmware does not load .FKT. Keep older FREAKIT .SND files off cards used with the original firmware. Save each supported legacy kit in 1.0.5 BETA to write a .FKT file. Never change .FKT to .SND.</p>
 <ul>
 <li><strong>Startup</strong> · Last selected slot and explicit save. Scene 1, Morph at zero, no manual overrides.</li>
 <li><strong>Damaged FK01</strong> · The current kit stays intact.</li>
@@ -1655,10 +1615,10 @@ summary{cursor:pointer;font-weight:650}
 <p><strong>Slot conflict</strong> means two files claim the same position, including old and new names. Keep both and move one to a free position. A successful replacement leaves one active file. Original LXR kit archives remain available. After an interrupted save, keep the backup (<code>.KBK</code> or <code>.BAK</code>). If an unfinished <code>.KNE</code> or <code>.NEW</code> remains, copy the folder to your computer and move the unfinished file aside before retrying.</p>
 <p>Sound folders are KICK, DRUM2, DRUM3, SNARE, CYMBAL, HIHAT, AVHIHAT, AVKICK, AVCLPSNR, AVBASS and AVSAMPLE. AV Clap and AV Snare share AVCLPSNR and retain their existing compatibility checks. Send FX folders are DISTORT, RINGMOD, COMP, DELAY and REVERB. Master FX settings are stored in the kit.</p>
 <ul>
-<li><strong>Save Sound</strong> writes LXCP 3 (160 bytes). It stores engine settings, Volume, Pan, S. rate, mixer Drive, Velocity → Volume, velocity amount and destination, Pitch CV and all three modulation rows, including disabled rows.</li>
-<li><strong>Load Sound</strong> applies the stored voice settings. A modulation row can target a send. The kit keeps the base send levels, Output, DCK, shared LFO settings and effects. A preset using LFO 2 follows the current kit’s LFO 2.</li>
-<li><strong>Send FX</strong> still uses LXCP 2. Sound presets in LXCP 1 or 2 retain the kit settings for fields missing from the file.</li>
-<li><strong>AV Sample</strong> · Copy WAVs to <code>/SAMPLES</code> with their original filenames.</li>
+<li><strong>Save Sound</strong> saves the voice’s engine settings, volume, pan, sample rate, drive, velocity settings, pitch CV and modulation.</li>
+<li><strong>Load Sound</strong> applies the preset to the selected voice. The kit keeps its send levels, output routing, ducking, shared LFOs and effects.</li>
+<li><strong>Save FX / Load FX</strong> – Save and recall individual Send FX presets. Master FX settings are saved with the kit.</li>
+<li><strong>AV Sample</strong> – Copy the WAV files to <code>/SAMPLES</code> and keep their original filenames.</li>
 </ul>
 <h3>Preview and load</h3>
 <ol>
@@ -1739,48 +1699,10 @@ summary{cursor:pointer;font-weight:650}
 </tr>
 <tr>
 <td><code>CPU / RAM Info</code></td>
-<td>Thirteen screens in the diagnostic build</td>
-<td>Press <strong>DATA</strong> and scroll. Check CPU and FX peaks, late blocks, overruns, memory and ASP.</td>
+<td>Diagnostics</td>
+<td>Press <strong>DATA</strong> and scroll. See <a href="#diagnostics">Diagnostics</a>.</td>
 </tr>
 </tbody></table>
-<ul>
-<li><strong>Late</strong> · One count per block with Miss, Gap or both.</li>
-<li><strong>Miss</strong> · Audio unavailable. <strong>Gap</strong> · DMA interval above 125% of normal.</li>
-<li><strong>Over</strong> · Render at or above budget.</li>
-<li><strong>Last two screens</strong> · Seconds since boot for peak CPU (PK), last Late, Over and ASP underrun. A dash means no event.</li>
-</ul>
-</section>
-<section id="freakit-editor"><h2>Freakit Editor</h2><p><strong>Freakit Editor 1.0.0 Beta · Standalone for Mac</strong> · Apple Silicon, macOS 14 or later · <a href="https://www.freaksaver.cz/pages/freakit#editor">Download for Mac</a></p>
-<p>The editor lets you audition a kit on your Mac, change individual voices and transfer saved kits to the module by SD card. The firmware download contains the module update. You can use the module without the editor.</p>
-<h3>Choose the right kit</h3>
-<p>You can edit original LXR kits and use them with the original firmware. Kits that use new Freakit features require Freakit firmware.</p>
-<table>
-<thead>
-<tr>
-<th>Module firmware</th>
-<th>Files to use</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Original LXR DRUM Eurorack</td>
-<td>Genuine LXR ORIGINAL .SND kits</td>
-</tr>
-<tr>
-<td>FREAKIT 1.0.5 BETA</td>
-<td>Original .SND kits, supported older FREAKIT .SND kits and new .FKT kits</td>
-</tr>
-</tbody></table>
-<p>Use <strong>Unlock FREAKIT… → Create FREAKIT Copy</strong> for the extended instruments and effects. Use <strong>SAVE AS…</strong> in a free slot to keep the original. To return to LXR ORIGINAL, reopen the original kit. Changing the file extension cannot convert a kit.</p>
-<h3>Transfer a kit from the Mac</h3>
-<ol>
-<li>Save your kit in <strong>LOCAL</strong>. Back up the card before changing its contents.</li>
-<li>Open <strong>LIBRARY MANAGER → KITS</strong>. Choose the local project in one pane and the external card in the other.</li>
-<li>Select the kit and choose <strong>Copy</strong>. Check any occupied slots before replacing them. The editor copies the kit to <strong>PROJ00</strong> and required WAV files to <strong>SAMPLES</strong>.</li>
-<li>To transfer individual sounds or Send FX presets, use <strong>PRESETS</strong>. Keep <strong>FKPRESET</strong> alongside <strong>PROJ00</strong> and <strong>SAMPLES</strong>.</li>
-<li>Eject the card on the Mac. With the module off, insert it. Power on, select <strong>Load Kit</strong> and choose the destination slot.</li>
-</ol>
-<h3>Compatibility</h3>
-<p>Use 1.0.5 BETA for .FKT kits, LXCP 3 sound presets and the updated AV Sample envelope. Send FX presets use LXCP 2. The editor’s firmware reminder cannot detect which version is installed on the module. Check the version on the startup display.</p>
 </section>
 <section id="shortcuts"><h2>Shortcuts</h2><h3>Button combinations</h3>
 <p>In a combination, hold the first button and tap the second.</p>
@@ -1963,7 +1885,7 @@ summary{cursor:pointer;font-weight:650}
 <td>Four assignable audio outputs. Patch as two stereo pairs or as individual mono outputs.</td>
 </tr>
 </tbody></table>
-<p><a href="https://www.ericasynths.lv/media/LXR_eurorack_manual.pdf#page=3">Erica Synths panel and electrical specifications</a></p>
+<p><a href="https://www.ericasynths.lv/service/file/download/product_id/1099/file_id/465/#page=6">Erica Synths panel</a> · <a href="https://www.ericasynths.lv/service/file/download/product_id/1099/file_id/465/#page=37">Electrical specifications</a></p>
 </section>
 <section id="troubleshooting"><h2>Troubleshooting</h2><table>
 <thead>
@@ -2030,110 +1952,24 @@ summary{cursor:pointer;font-weight:650}
 <h3>Report a bug</h3>
 <p><a href="https://github.com/Freaksaver/FREAKIT-Eurorack/issues">Report a bug or suggest an idea on GitHub</a>.</p>
 <p>Include the firmware version, kit, steps to reproduce and a diagnostic log if available. For clicks, check CPU and sample counters during dense triggers, morphing and FX.</p>
-<h3>Export a diagnostic log</h3>
-<h3>Temperature</h3>
-<ul>
-<li><code>MCU_TEMP</code> · First, latest and highest chip readings since boot. <code>max=523</code> means 52.3 °C.</li>
-<li><code>maxMs</code> / <code>lastMs</code> · Milliseconds since boot. Compare with play windows.</li>
-<li><strong>Sampling</strong> · Eight readings averaged over about one second.</li>
-<li>Check <code>unavailable</code>, zero samples or rising errors. Readings cover the chip only.</li>
-</ul>
-<h3>Timing</h3>
-<ul>
-<li><strong>Blocks</strong> · First trigger, later triggers and blocks without triggers.</li>
-<li><code>[cost]</code> · Longest render and longest render plus wait. Read with <code>[voices]</code> and <code>[buses]</code>.</li>
-<li><strong>Voice totals</strong> include setup, punch and drive. Filters are separate. FX totals include core times.</li>
-<li><strong>RAM</strong> · Recording starts at power-on. The diagnostics screen can stay closed.</li>
-<li><strong>Snapshots</strong> · Peak render, longest DMA gap, misses, overruns and last eight sample underruns.</li>
-<li><strong>Repeated misses or overruns</strong> within one second share a snapshot. One incident can span several entries.</li>
-<li><strong>Context</strong> · Load, engines, FX, scene, menu and streams. Some audible glitches can escape capture.</li>
-</ul>
-<h3>Compare kits</h3>
-<ol>
-<li>Load a kit. Wait half a second.</li>
-<li>Play the same pattern for each kit.</li>
-<li>Export once after the last kit. The log retains 32 play windows.</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>Row</th>
-<th>Contents</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>[play]</code></td>
-<td>Starts at the next trigger. Counts blocks within 500 ms of each hit. Shows trigger mask, peak cycles, overruns, misses and sample shortages.</td>
-</tr>
-<tr>
-<td><code>[playPeak]</code></td>
-<td>Peak block cycles for modulation, filters, FX A and B, and St1. Other work includes synthesis and mixing.</td>
-</tr>
-<tr>
-<td><code>editing</code></td>
-<td>Scene editing</td>
-</tr>
-<tr>
-<td><code>sceneCycles</code></td>
-<td>Included in render time</td>
-</tr>
-<tr>
-<td><code>waitCycles</code></td>
-<td>Wait before rendering</td>
-</tr>
-</tbody></table>
-<p>Overall counters can include loading and idle gaps.</p>
-<h3>Write to SD</h3>
-<ol>
-<li>Optional · Press <strong>DATA</strong> on <strong>SAVE/LOAD → Mark Event</strong>. The next block replaces the previous mark.</li>
-<li>Stop triggers. Let samples finish. Exit scene editing. Select <strong>SAVE/LOAD → Export Log</strong> and press <strong>DATA</strong>.</li>
-<li>If you see <code>Stop playback</code>, wait and retry.</li>
-<li>Wait for a new filename such as <code>DIAG0001.TXT</code> at the card root. Retry incomplete writes.</li>
-<li>Power off before removing the card.</li>
-</ol>
-<p>Only export writes to SD. Power-off clears RAM. The file lists WAV names, milliseconds since boot and CPU cycles. Capture timing covers the block recorder only.</p>
 </section>
-<section id="release-notes"><h2>Release Notes</h2><h3>What&#39;s new</h3>
-<ul>
-<li>FREAKIT saves .FKT kits and reads both .FKT and .SND. Supported older FREAKIT .SND kits convert on save. Choose a free slot to keep the original. Keep one file per slot. Check slot 64 before copying 64-INIT.FKT.</li>
-<li>The original firmware needs genuine LXR .SND kits. Never rename .FKT to .SND. The first public release of Freakit Editor for Mac is available as 1.0.0 Beta. You can use the firmware without the editor.</li>
-<li>LXCP 3 sound presets include voice mix, pitch, velocity and modulation. Earlier sounds still load. Send FX stays on LXCP 2. Pan modulation now addresses voices 4–6 correctly.</li>
-<li>AV Sample attack and decay follow the selected Start–End range. Pitch Decay reaches 2 seconds. Older kits may sound different.</li>
-<li>Each replacement requires confirmation. Conflicting files remain available for manual sorting.</li>
-<li>This beta passed simulated FAT32 tests and a reproducible ARM build.</li>
-</ul>
-<h3>What&#39;s included</h3>
-<ul>
-<li>Filenames set the slot. The display shows the name stored in the file. Keep TYPE.ID in place and use one file per slot. Older P023.CMP filenames and hashed folders still load.</li>
-<li>Six AV instruments alongside the original LXR engines. AV Kick, AV Simple Bass, AV Clap, AV Snare, AV Hi-Hat and AV Sample.</li>
-<li>Per-voice filter envelopes, expanded modulation and WAV streaming from SD.</li>
-<li>Two Send FX buses with direct routing, plus DJ Filter, Drive, Crush and Ducking on St1.</li>
-<li>Seven scenes per kit, manual or CV morphing, sound and FX presets with live preview, and randomization with Undo and Revert.</li>
-</ul>
-<h3>Download</h3>
-<p>FREAKIT is experimental firmware. If you rely on your module for live performances, recording sessions or other important work, please test it thoroughly before using it.</p>
-<ul>
-<li><strong>Firmware ZIP</strong> contains <code>SD_CARD</code> and <code>INSTALL.txt</code>. The manual, Parameter Guide and licence notices are available on the FREAKIT website.</li>
-<li><strong>Source ZIP</strong> contains the matching firmware sources, build instructions and licence notices.</li>
-</ul>
-<p>Back up your SD card. Unzip the firmware download. Copy the contents of <code>SD_CARD</code> to the root of an empty FAT32 card. It includes the update file, <code>PROJ00</code> for kits, <code>FKPRESET</code> for sound and Send FX presets and <code>SAMPLES</code> for your WAVs.</p>
-<p>After the update, check for <code>FREAKIT Eurorack</code> and <code>1.0.5 BETA</code> on startup.</p>
-<h3>Beta limits</h3>
-<p>FREAKIT is still in development. Features may change.</p>
-<p><a href="https://www.freaksaver.cz/pages/freakit?view=firmware-manual">Firmware Manual</a> · <a href="FREAKIT_Menu.html">Parameter Guide</a> · <a href="https://github.com/Freaksaver/FREAKIT-Eurorack/issues">Report a bug or suggest an idea</a></p>
-<p>Adam Vandal / Freaksaver</p>
-</section>
-<section id="credits-license"><h2>Credits & License</h2><ul>
-<li><strong>FREAKIT</strong> · Independent modification by Adam Vandal / Freaksaver.</li>
-<li><strong>Original</strong> · <a href="https://github.com/erica-synths/lxr-eurorack-app">Erica Synths Eurorack firmware</a> © 2012–2026 Erica Synths.</li>
-<li><strong>AV Hi-Hat</strong> · Two recordings by Adam Vandal / Freaksaver.</li>
-</ul>
-<h3>Licence</h3>
-<ul>
-<li><a href="LICENSE">LICENSE</a> · GNU GPL version 3 only.</li>
-<li><a href="NOTICE.md">NOTICE.md</a> · Section 7 covers additional permission and terms.</li>
-<li><a href="LICENSES/CREDITS.txt">Credits</a> · Third-party components retain their own licences.</li>
-</ul>
+<section id="diagnostics"><h2>Diagnostics</h2><p>From <strong>EDIT</strong>, press <strong>SHIFT + SAVE/LOAD</strong> twice. Select <strong>CPU / RAM Info</strong>, press <strong>DATA</strong> and turn it to browse the readings.</p>
+<h3>CPU &amp; RAM</h3>
+<p><strong>CPU</strong> shows how much processing power the module is using. <strong>PK</strong> shows the highest load since startup. <strong>RAM free</strong> shows how much memory is available.</p>
+<p><strong>Late</strong> counts audio blocks that were unavailable (<strong>Miss</strong>) or arrived after a delay (<strong>Gap</strong>). <strong>Over</strong> counts blocks that took too long to process. The last two screens show when the peak and the most recent problems occurred, in seconds since startup. A dash means no event was recorded.</p>
+<h3>SD card</h3>
+<p><strong>SD errors</strong> counts problems with sample playback and browsing (<strong>WAV</strong>) or reading and writing files (<strong>FS</strong>). If the numbers keep rising, back up your files and try another FAT32 card.</p>
+<h3>Sample streaming</h3>
+<p><strong>ASP streams</strong> shows how many samples are playing from the card. If you hear gaps, check <strong>ASP underruns</strong>. A rising count means the module ran out of sample data during playback. Try the same sample on another card.</p>
+<h3>CPU overload</h3>
+<p>If you see <strong>CPU OVERLOAD</strong> or <strong>Reduce FX load</strong>, turn off one effect at a time and replay the pattern.</p>
+<h3>Export Log</h3>
+<ol>
+<li>Reproduce the problem. To mark the moment in the log, select <strong>SAVE/LOAD → Mark Event</strong> and press <strong>DATA</strong>.</li>
+<li>Stop playback, let samples finish and exit scene editing. Export before switching off the module.</li>
+<li>Select <strong>SAVE/LOAD → Export Log</strong> and press <strong>DATA</strong>. If you see <code>Stop playback</code>, wait and try again.</li>
+<li>Wait for a filename such as <code>DIAG0001.TXT</code>. Switch off the module before removing the card. The log is in the root of the card.</li>
+</ol>
 </section><a href="#top">Back to top ↑</a></article>
 </main>
 <script>
