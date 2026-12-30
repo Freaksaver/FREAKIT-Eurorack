@@ -14,7 +14,7 @@ FREAKIT is still in development. Features and controls may change over time.
 - Ducking controlled by triggers or CV
 - Seven scenes per kit with CV-controlled morphing
 - Voice and kit randomization with undo
-- LXCP 3 sound presets include voice mix and modulation. Live sound and FX previews
+- Sound presets include voice mix and modulation. Live sound and FX previews
 - FREAKIT saves .FKT kits and reads .FKT and .SND files in the same project
 - Original LXR Eurorack kit support. Original kits are automatically backed up when overwritten, so you can restore them if you switch back to the original firmware.
 
@@ -22,13 +22,13 @@ This guide lists the original LXR instruments by name only.
 
 Columns 1–4 correspond to the four knobs from left to right. A dash marks an unused position. The LCD shows the selected parameter in uppercase.
 
-[Interactive guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide) · [Original Erica Synths manual](https://www.ericasynths.lv/media/LXR_eurorack_manual.pdf)
+[Interactive guide](https://www.freaksaver.cz/pages/freakit?view=parameter-guide) · [Original Erica Synths manual](https://www.ericasynths.lv/service/file/download/product_id/1099/file_id/465/)
 
 ## EDIT · Instruments
 
 ### EDIT → DRUM + 1–7 → MIX 2 → Eng
 
-Init loads AV Kick, AV Simple Bass, Drum 3, AV Snare, AV Clap and AV Hi-Hat in order. Eng shows choices compatible with the other five voices. The table lists possible positions across all kits. CL HH and OP HH share voice 6. Both play the same sound when Cymbal is selected. AV Clap and AV Snare share Dec, GtT and GtA. Modulation, scenes and randomization use only the selected instrument’s controls.
+Eng shows only instruments compatible with the other voices in the kit.
 
 | Eng | Voice positions and limits per kit |
 | --- | --- |
@@ -45,8 +45,6 @@ Init loads AV Kick, AV Simple Bass, Drum 3, AV Snare, AV Clap and AV Hi-Hat in o
 
 ### AKK · AV Kick
 
-AV Kick applies a 3 dB gain boost before transient shaping, including on saved kits.
-
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
 | **OSC** | `coa` Tuning 30–90 Hz | `wav` Sin / Saw / Squ | – | – |
@@ -57,7 +55,7 @@ AV Kick applies a 3 dB gain boost before transient shaping, including on saved k
 
 ### ACP · AV Clap
 
-Select ACP on MIX 2 → Eng. The LCD shows 0–100. Centered controls are neutral at 50.
+Select ACP on MIX 2 → Eng.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -66,7 +64,7 @@ Select ACP on MIX 2 → Eng. The LCD shows 0–100. Centered controls are neutra
 
 ### ASN · AV Snare
 
-Select ASN on MIX 2 → Eng. Use the lower MOD button for noise, wires, snap and tone. The LCD shows 0–100. Centered controls are neutral at 50. AV Snare includes a 3 dB gain boost.
+Select ASN on MIX 2 → Eng. Use the lower MOD button for noise, wires, snap and tone.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -76,7 +74,7 @@ Select ASN on MIX 2 → Eng. Use the lower MOD button for noise, wires, snap and
 
 ### ASB · AV Simple Bass
 
-One bass per kit. Short Attack adds punch, fading out as Attack reaches 25 ms. SUB shapes bass around 70 Hz after channel Drive and before the voice filter. Center is flat. Panel hits release after Attack + Decay. With a 1V/Oct matrix destination on the bass voice, its trigger jack gates Sustain and the falling gate starts Release.
+One bass per kit.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -86,7 +84,7 @@ One bass per kit. Short Attack adds punch, fading out as Attack reaches 25 ms. S
 
 ### AHH · AV Hi-Hat
 
-On voice 6, CL HH and OP HH play closed and open hits. An unmuted open hit wins simultaneous triggers. A later closed hit cuts it off. Voices 1–5 have one trigger each. Lower MOD sets both levels for the next hit. Older kits and presets default to 100%.
+On voice 6, CL HH and OP HH play closed and open hits. An unmuted open hit wins simultaneous triggers. A later closed hit cuts it off. Voices 1–5 have one trigger each. Lower MOD sets both levels for the next hit.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -98,7 +96,7 @@ On voice 6, CL HH and OP HH play closed and open hits. An unmuted open hit wins 
 
 ### ASP · AV Sample
 
-Attack and Decay follow the Start–End range. Decay 127 plays the full tail.
+OSC → WAV → DATA opens /SAMPLES. Press DATA to accept the preview or EDIT to cancel. Use WAV filenames with up to 8 characters before the extension, e.g. KICK01.WAV. Use 44.1 or 48 kHz WAV files (16/24-bit PCM or 32-bit float). Stereo is mixed to mono. Assign one AV Sample to any of voices 1–5.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -107,6 +105,8 @@ Attack and Decay follow the Start–End range. Decay 127 plays the full tail.
 | **MOD** | `mod` Pitch amount, center 64 | `dec` Pitch decay up to 2 s | – | – |
 | **FM** | – | – | – | – |
 | **CLICK** | – | – | – | – |
+
+Attack and Decay follow the Start–End range. Decay 127 plays the full tail.
 
 ## MIX · Voice filter and mixer
 
@@ -121,7 +121,7 @@ AV voices use knobs 1–3 on FILTER 1. FILTER 2 is shared. LP2 is a lighter low-
 
 ### EDIT → MIX
 
-Press MIX to cycle pages. Dir marks a direct FX route. Only the last voice or return on a pair can switch between stereo and mono. Inactive returns count.
+Press MIX to cycle pages. Dir marks a direct FX route. Only the last voice or return on a pair can switch between stereo and mono. Even when an effect is off, its assigned output remains reserved.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -193,7 +193,7 @@ Bus B uses fxb and rtb. Return level ranges from 0 to 100 and ducking from 0 to 
 
 ### SHIFT + FX · Mix, bypass and return pan
 
-On send A or B, turn DATA past the effect controls to reach mix, output and bypass. Turn back to revisit the effect controls.
+Select A or B with FX and button 1 or 2. Press SHIFT + FX once for mix and output, twice for bypass and three times for return pan (−63 to +64). The returns feed the selected outputs directly.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -201,9 +201,11 @@ On send A or B, turn DATA past the effect controls to reach mix, output and bypa
 | **2×** | `bya` Bypass A | `byb` Bypass B | – | – |
 | **3×** | – | – | – | `PAN` Selected return pan |
 
+On send A or B, turn DATA past the effect controls to reach mix, output and bypass. Turn back to revisit the effect controls.
+
 ### FX → 3 · Ducking
 
-Init uses Tr1 with all depths at zero. Master DCK sets a minimum on St1. An excluded voice keeps its own depth. Its wet signal still follows the FX return depth and Master DCK.
+An excluded voice keeps its own depth. Its wet signal still follows the FX return depth and Master DCK.
 
 | Page | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
@@ -304,11 +306,16 @@ When Save Kit shows Replace Kit N?, press DATA to confirm or turn it to cancel. 
 
 ### Hold SAVE/LOAD or DATA · Presets
 
-In EDIT, browse presets for the selected instrument. Choose ACP for Clap presets or ASN for Snare. Blended Clap/Snare presets are incompatible. In Send FX, hold for the current effect or choose Load FX to select the type first. Select bank A–H and preset 001–999. DATA accepts the preview and EDIT cancels it. Tap SAVE/LOAD to return to banks and again for FX type.
+Sound presets · In EDIT, browse presets for the selected instrument.
 
-- Save Sound (LXCP 3) stores the engine, Volume, Pan, S. rate, mixer Drive, velocity settings, Pitch CV and all three MOD rows. Output, send levels, DCK, shared LFOs and FX stay in the kit. Send FX uses LXCP 2.
+- FX presets · In Send FX, browse presets for the current effect. Use Load FX to select a different effect type.
+- Browse and preview · Turn DATA to browse banks A–H and presets 001–999. Press DATA to confirm a preview or EDIT to cancel.
+- For a remembered preset, press DATA once to preview and again to confirm.
+- Tap SAVE/LOAD to return to bank selection. For FX, tap again to select the effect type.
+- Save Sound · Saves the instrument settings, volume, pan, sample rate, drive, velocity, pitch CV and modulation. Output routing, send levels, ducking, shared LFOs and effects remain part of the kit.
+- Save FX · Saves the selected Send FX preset.
 
-PROJ00/65-DIRT1.FKT is a FREAKIT kit. Original .SND and older FREAKIT .SND kits load too. Saving writes .FKT. Use one file per slot. Sound and Send FX presets use FKPRESET/KICK/A/023-DEEP.CMP or the matching effect folder. Older P023.CMP files and hashed folders still load. The display uses the stored name.
+SD card · Kits – /PROJ00/ · Sound and FX presets – /FKPRESET/
 
 ### SHIFT + SAVE/LOAD → Config
 
